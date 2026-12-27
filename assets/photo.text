@@ -1,0 +1,1776 @@
+bar.file name File
+bar.edit name Edit
+bar.image name Image
+bar.layer name Layer
+bar.type name Type
+bar.select name Select
+bar.filter name Filter
+bar.view name View
+bar.window name Window
+bar.help name Help
+door.open.hint tooltip Open a picture ({})
+door.open.key row File Open
+door.save.hint tooltip Save the picture ({})
+door.save.key row File Save
+door.undo.hint tooltip Undo the last edit ({})
+door.redo.hint tooltip Redo the last undone edit ({})
+door.export.hint tooltip Export the picture as PNG, JPEG or PSD ({})
+door.export.key row File Export
+edit.undo row Undo
+edit.redo row Redo
+edit.settings row Settings
+view.mode row Screen mode
+window.hide row Hide panels
+window.reset row Reset panels
+help.shortcuts row Shortcuts
+help.about row About
+about.text notice Imaginarius is an image editor on the Islands Engine. It is free software under the GNU Affero General Public License, version 3 or later.
+about.close name Close
+start.open name Open
+start.new name New
+start.sample name Sample picture
+start.recent name Recent files
+start.drop name Drop images here
+help.sample row Sample picture
+note.sample notice Making the sample picture
+sample.title name Sample picture
+sample.sky name Sky
+sample.sun name Sun
+sample.hills name Hills
+sample.lake name Lake
+sample.trees name Trees
+sample.curves name Darker edges
+sample.hue name Stronger colours
+sample.frame name Frame
+sample.glow name Sunset colours
+sample.heading name Title
+sample.words name Evening
+tab.close row Close
+tab.others row Close others
+tab.all row Close all
+leads.file.recent row Open recent
+leads.edit.transform row Transform
+leads.image.adjust row Adjustments
+leads.image.rotate row Rotate image
+leads.layer.fill row New fill layer
+leads.layer.adjust row New adjustment layer
+leads.layer.style row Layer style
+leads.layer.mask row Layer mask
+leads.layer.arrange row Arrange
+leads.layer.align row Align
+leads.layer.path row Path
+leads.select.modify row Modify
+leads.select.saved row Load selection
+leads.filter.blur row Blur
+leads.filter.distort row Distort
+leads.filter.noise row Noise
+leads.filter.pixelate row Pixelate
+leads.filter.render row Render
+leads.filter.sharpen row Sharpen
+leads.filter.stylize row Stylize
+leads.filter.other row Other
+door.settings.hint tooltip Open the settings ({})
+door.settings.key row Program Settings
+door.undo.key row Edit Undo
+door.redo.key row Edit Redo
+tools.handle.hint tooltip Drag to move the options
+view.canvas name Canvas
+canvas.place notice {}, {}
+canvas.size notice {} x {}
+foot.zoom.hint tooltip Type a zoom or drag sideways
+tool.hand.line notice Space: the hand under any tool
+tool.zoom.line notice Click: in, Alt-click: out
+view.in row Zoom in
+view.out row Zoom out
+view.fit row Fit on screen
+view.fill row Fill screen
+view.actual row 100 %
+view.double row 200 %
+foot.clear notice Transparent
+settings.title name Settings
+settings.theme.tab name Theme
+settings.follow name Follow launcher
+settings.follow.hint tooltip Use the theme of the launcher
+settings.light name Light
+settings.dark name Dark
+settings.canvas.tab name Canvas
+settings.wheel.name name Wheel zooms
+settings.wheel.hint tooltip Zoom with the wheel and scroll with Ctrl and the wheel
+settings.outline.name name Selection outline moves
+settings.outline.hint tooltip Let the outline of a selection move
+settings.shortcuts.tab name Shortcuts
+settings.reset name Reset
+settings.reset.hint tooltip Reset the settings on every page to their defaults
+settings.reset.question question Reset all settings?
+settings.reset.first name Reset
+settings.reset.cancel name Cancel
+keys.plain.name name Single-key shortcuts
+keys.plain.hint tooltip Let letters, digits and signs act without Ctrl
+keys.tools row Tools
+keys.tools.move row Move
+keys.tools.rectangular.marquee row Rectangular marquee
+keys.tools.elliptical.marquee row Elliptical marquee
+keys.tools.lasso row Lasso
+keys.tools.polygonal.lasso row Polygonal lasso
+keys.tools.magic.wand row Magic wand
+keys.tools.crop row Crop
+keys.tools.straighten.a.crop row Straighten a crop
+keys.tools.swap.sides.of.a.crop row Swap sides of a crop
+keys.tools.eyedropper row Eyedropper
+keys.tools.spot.healing.brush row Spot healing brush
+keys.tools.healing.brush row Healing brush
+keys.tools.brush row Brush
+keys.tools.pencil row Pencil
+keys.tools.clone.stamp row Clone stamp
+keys.tools.eraser row Eraser
+keys.tools.blur row Blur
+keys.tools.sharpen row Sharpen
+keys.tools.smudge row Smudge
+keys.tools.dodge row Dodge
+keys.tools.burn row Burn
+keys.tools.sponge row Sponge
+keys.tools.gradient row Gradient
+keys.tools.paint.bucket row Paint bucket
+keys.tools.rectangle row Rectangle
+keys.tools.ellipse row Ellipse
+keys.tools.line row Line
+keys.tools.polygon row Polygon
+keys.tools.type row Type
+keys.tools.pen row Pen
+keys.tools.direct.selection row Direct selection
+keys.tools.hand row Hand
+keys.tools.zoom row Zoom
+keys.tools.next.tool.of.a.button row Next tool of a button
+keys.tools.swap.colours row Swap colours
+keys.tools.default.colours row Default colours
+keys.paint row Paint
+keys.paint.larger.tip row Larger tip
+keys.paint.smaller.tip row Smaller tip
+keys.paint.fill.foreground row Fill with foreground
+keys.paint.fill.background row Fill with background
+keys.paint.fill.foreground.kept row Foreground, keep transparency
+keys.paint.fill.background.kept row Background, keep transparency
+keys.paint.harder.tip row Harder tip
+keys.paint.softer.tip row Softer tip
+keys.paint.opacity row Opacity
+keys.paint.flow row Flow
+keys.paint.straight.line.or.square row Straight line or square
+keys.paint.pick.a.colour row Pick colour
+keys.paint.set.the.source row Set source
+keys.paint.swap.dodge.and.burn row Swap Dodge and Burn
+keys.paint.swap.blur.and.sharpen row Swap Blur and Sharpen
+keys.paint.erase.to.history row Erase to history
+keys.paint.move.the.shape row Move shape
+keys.select row Select
+keys.select.all row All
+keys.select.deselect row Deselect
+keys.select.reselect row Reselect
+keys.select.inverse row Inverse
+keys.select.feather row Feather
+keys.select.remove.corner row Remove corner
+keys.select.add row Add
+keys.select.subtract row Subtract
+keys.select.intersect row Intersect
+keys.select.move.a.copy row Move copy
+keys.select.use.move row Use Move
+keys.select.nudge row Nudge
+keys.select.nudge.by.10 row Nudge by 10
+keys.select.place row Place
+keys.layers row Layers
+keys.layers.new.layer row New layer
+keys.layers.layer.via.copy row Layer via copy
+keys.layers.layer.via.cut row Layer via cut
+keys.layers.merge.down row Merge down
+keys.layers.merge.visible row Merge visible
+keys.layers.stamp.visible row Stamp visible
+keys.layers.rename row Rename
+keys.layers.layer.above row Layer above
+keys.layers.layer.below row Layer below
+keys.layers.bring.forward row Bring forward
+keys.layers.send.backward row Send backward
+keys.layers.mask.as.a.film row Mask as a red film
+keys.layers.bring.to.front row Bring to front
+keys.layers.send.to.back row Send to back
+keys.layers.group.layers row Group layers
+keys.layers.ungroup row Ungroup
+keys.layers.clipping.mask row Clipping mask
+keys.layers.lock.transparent.pixels row Lock transparent pixels
+keys.layers.show.one.alone row Show alone
+keys.view row View
+keys.view.zoom.in row Zoom in
+keys.view.zoom.out row Zoom out
+keys.view.zoom row Zoom
+keys.view.fit.on.screen row Fit on screen
+keys.view.100 row 100 %
+keys.view.hand row Hand
+keys.view.scroll.across row Scroll sideways
+keys.view.extras row Extras
+keys.view.rulers row Rulers
+keys.view.grid row Grid
+keys.view.guides row Guides
+keys.view.screen.mode row Screen mode
+keys.view.second.view row Second view
+keys.view.other.view row Other view
+keys.view.divider row Divider
+keys.file row File
+keys.file.new row New
+keys.file.open row Open
+keys.file.save row Save
+keys.file.save.as row Save as
+keys.file.export row Export
+keys.file.close row Close
+keys.file.close.all row Close all
+keys.file.quit row Quit
+keys.edit row Edit
+keys.edit.undo row Undo
+keys.edit.redo row Redo
+keys.edit.cut row Cut
+keys.edit.copy row Copy
+keys.edit.copy.merged row Copy merged
+keys.edit.paste row Paste
+keys.edit.paste.in.place row Paste in place
+keys.edit.clear row Clear
+keys.edit.fill row Fill
+keys.edit.free.transform row Free transform
+keys.edit.transform.again row Transform again
+keys.image row Image
+keys.image.invert row Invert
+keys.image.desaturate row Desaturate
+keys.image.image.size row Image size
+keys.image.canvas.size row Canvas size
+keys.image.last.filter row Last filter
+keys.panels row Panels
+keys.panels.colour row Colour
+keys.panels.layers row Layers
+keys.panels.hide.panels row Hide panels
+keys.program row Program
+keys.program.settings row Settings
+keys.program.find row Find a command
+keys.program.shortcuts row Shortcuts
+keys.program.full.screen row Full screen
+keys.sign.comma row Comma
+keys.sign.full.stop row Full stop
+keys.sign.apostrophe row '
+keys.sign.quote row "
+new.row row New
+new.title name New picture
+new.width.name name Width
+new.height.name name Height
+new.name.name name Name
+new.preset.name name Preset
+new.preset.hint tooltip Choose a common size
+new.preset.sides name {} x {}
+new.screen row Screen
+new.photo row Photo
+new.square row Square
+new.a4 row A4
+new.clipboard row Clipboard
+new.custom name Custom
+new.width.unit name pixels
+new.height.unit name pixels
+new.swap.hint tooltip Swap width and height
+new.dots.name name Resolution
+new.dots.unit name pixels/inch
+new.dots.hint tooltip Set how many pixels print on an inch
+new.white name White
+new.white.hint tooltip Fill the picture with white
+new.clear name Transparent
+new.clear.hint tooltip Leave the picture empty
+new.back name Background
+new.back.hint tooltip Fill the picture with the background colour
+new.pixels name {} megapixels
+new.create name Create
+new.create.hint tooltip Create the picture in a new tab
+file.open row Open
+file.clear row Clear recent files
+file.save row Save
+file.save.as row Save as
+file.export row Export
+file.close row Close
+file.close.all row Close all
+file.revert row Revert
+file.quit row Quit
+file.over question Replace {}?
+file.changed question {} changed on disk
+file.replace name Replace
+question.cancel name Cancel
+chooser.open name Open file
+chooser.save name Save file
+shelf.cancel name Cancel
+tab.unsaved name • {}
+leaving.save question Save {}?
+leaving.first name Save
+leaving.second name Don't save
+export.title name Export
+export.format.name name Format
+export.format.hint tooltip Choose the file type
+export.quality.name name Quality
+export.quality.hint tooltip Set the quality, lower for a smaller file
+export.quality.bar.hint tooltip Set the quality, lower for a smaller file
+export.percent.name name Scale
+export.percent.hint tooltip Set the size of the file's picture in per cent of this one
+export.percent.bar.hint tooltip Set the size of the file's picture in per cent of this one
+export.bytes name {} MB
+export.kilobytes name {} kB
+export.measuring name …
+export.name.name name Name
+export.folder.name name Folder
+export.folder.hint tooltip Choose the folder
+export.write name Export
+export.write.hint tooltip Write the file
+recover.files row Recover files
+recover.title name Recover files
+recover.facts notice {} x {}, {} edits
+recover.fact notice {} x {}, {} edit
+recover.size notice {} x {}
+recover.unsaved notice After crash
+recover.saved notice Before save
+recover.closed notice Closed unsaved
+recover.discarded notice Discarded
+recover.none notice Nothing to recover
+recover.take name Recover
+recover.drop name Discard
+recover.drop.hint tooltip Keep these in Recover files for seven days
+recover.open name Open
+sized.size row Canvas size
+sized.width.name name Width
+sized.height.name name Height
+sized.left.name name Left
+sized.top.name name Top
+sized.place.0.hint tooltip Anchor the picture here when the size changes
+sized.place.1.hint tooltip Anchor the picture here when the size changes
+sized.place.2.hint tooltip Anchor the picture here when the size changes
+sized.place.3.hint tooltip Anchor the picture here when the size changes
+sized.place.4.hint tooltip Anchor the picture here when the size changes
+sized.place.5.hint tooltip Anchor the picture here when the size changes
+sized.place.6.hint tooltip Anchor the picture here when the size changes
+sized.place.7.hint tooltip Anchor the picture here when the size changes
+sized.place.8.hint tooltip Anchor the picture here when the size changes
+sized.selection name Selection
+sized.selection.hint tooltip Fit the frame to the selection
+sized.content name Content
+sized.content.hint tooltip Fit the frame to what is drawn
+sized.apply name Apply
+sized.apply.hint tooltip Apply the new size to every layer
+picture.untitled name Untitled
+picture.copy name {} copy
+image.duplicate row Duplicate
+region.split.hint tooltip Open or shut the second view ({})
+region.split.key row View Second view
+region.more.hint tooltip Show the other pictures
+region.cross.tooltip tooltip Close the picture
+split.bar.hint tooltip Share the height between the two views ({})
+split.bar.key row View Divider
+view.trial name Test
+view.trial.tooltip tooltip Show the trial view ({})
+bucket.mode.name name Mode
+bucket.mode.hint tooltip Choose how the colour mixes with what is there
+bucket.opacity.name name Opacity
+bucket.opacity.hint tooltip Set the opacity of the fill
+bucket.tolerance.name name Tolerance
+bucket.tolerance.hint tooltip Set how far a colour may differ and still be filled
+bucket.smooth.name name Anti-alias
+bucket.smooth.hint tooltip Soften the edge of the filled area
+bucket.near.name name Contiguous
+bucket.near.hint tooltip Fill only the area around the click
+bucket.all.name name All layers
+bucket.all.hint tooltip Find the area in all visible layers and fill this one
+fill.with.name name Contents
+fill.with.hint tooltip Choose the colour of the fill
+fill.with.foreground name Foreground
+fill.with.background name Background
+fill.with.black name Black
+fill.with.white name White
+fill.with.grey name 50 % grey
+fill.mode.name name Mode
+fill.mode.hint tooltip Choose how the colour mixes with what is there
+fill.opacity.name name Opacity
+fill.opacity.hint tooltip Set the opacity of the fill
+fill.keep.name name Keep transparency
+fill.keep.hint tooltip Leave transparent pixels transparent
+fill.apply name Fill
+fill.cancel name Cancel
+edit.fill row Fill
+pick.sample.name name Sample
+pick.sample.hint tooltip Choose how many pixels are averaged
+pick.sample.point name Point
+pick.sample.3 name 3 x 3
+pick.sample.5 name 5 x 5
+pick.sample.11 name 11 x 11
+pick.sample.31 name 31 x 31
+pick.layers.name name From
+pick.layers.hint tooltip Choose which layers the colour is taken from
+pick.layers.all name All layers
+pick.layers.current name Current layer
+marquee.square.name name Square
+marquee.centred.name name From centre
+marquee.snapped.name name Snap to grid
+marquee.fixed.name name Fixed size
+marquee.width.hint tooltip Set the width of the selection
+marquee.height.hint tooltip Set the height of the selection
+gradient.linear name Linear
+gradient.radial name Radial
+gradient.steps.name name Colours
+gradient.steps.hint tooltip Set how many colours the gradient uses
+gradient.region.name name Contiguous
+gradient.region.hint tooltip Keep the gradient inside the clicked area
+shape.size.name name Thickness
+shape.size.hint tooltip Set the thickness of the line ({})
+shape.size.key row Paint Larger tip
+shape.outline name Outline
+shape.filled name Filled
+shape.even.name name Even steps
+shape.even.hint tooltip Snap the line to angles with even steps (Shift)
+shape.square name Square
+shape.square.tooltip tooltip Keep the width and the height equal (Shift)
+shape.centred.name name From centre
+shape.centred.hint tooltip Draw outward from the starting point (Alt)
+field.style.name name Style
+field.style.normal name Normal
+field.style.ratio name Fixed ratio
+field.style.fixed name Fixed size
+wand.sample.name name Sample
+wand.sample.hint tooltip Set how many pixels are averaged for the colour
+wand.sample.1 name Point
+wand.sample.3 name 3 x 3
+wand.sample.5 name 5 x 5
+wand.sample.11 name 11 x 11
+wand.sample.31 name 31 x 31
+wand.tolerance.hint tooltip Set how far a colour may differ and still be selected
+wand.smooth.hint tooltip Soften the edge of the selection
+wand.contiguous.hint tooltip Select only the area around the click
+wand.all.hint tooltip Find the area in all visible layers
+act.wand row Magic wand
+act.grow row Grow
+act.similar row Similar
+tool.quick row Quick selection
+tool.quick.hint tooltip Select an area by painting on it ({})
+act.growing row Quick selection
+tool.quick.line notice Shift: add, Alt: subtract
+quick.hardness.hint tooltip Set how much of the brush is selected outright ({ })
+quick.all.hint tooltip Find the edges in all visible layers
+keys.tools.quick.selection row Quick selection
+act.range row Colour range
+range.line notice Click: colour, Shift: add, Alt: remove
+range.mask.hint tooltip Click a colour in the small picture
+range.view.name name Show
+range.view.lines name Outline
+range.view.mask name Mask
+range.view.film name Red film
+range.view.hint tooltip Set how the canvas shows the selection
+range.fuzziness.name name Fuzziness
+range.fuzziness.hint tooltip Set how far a colour may differ from those sampled
+range.invert.hint tooltip Select the other colours instead
+note.unmatched notice No pixels match the sampled colours
+act.move row Move
+act.nudge row Nudge
+act.select.move row Move selection
+move.auto.name name Auto-select
+move.auto.hint tooltip Pick the layer under the pointer
+move.whom.name name Pick
+move.whom.hint tooltip Choose what Auto-select picks
+move.whom.layer name Layer
+move.whom.group name Group
+move.gone notice {}, {}
+note.nothing notice Nothing to move on this layer
+clip.cut row Cut
+clip.copy row Copy
+clip.visible row Copy merged
+clip.paste row Paste
+clip.home row Paste in place
+clip.delete row Clear
+layers.opacity.name name Opacity
+layers.opacity.hint tooltip Set how opaque the layer and its effects are
+layers.opacity.bar.hint tooltip Set how opaque the layer and its effects are
+layers.fill.name name Fill
+layers.fill.unit name %
+layers.fill.hint tooltip Set how opaque the pixels are, without the effects
+layers.fill.bar.hint tooltip Set how opaque the pixels are, without the effects
+layers.blend.hint tooltip Choose how the layer blends with those below
+layers.add.hint tooltip Add an empty layer above ({})
+layers.add.key row Layers New layer
+layer.eye.hint tooltip Show or hide the layer
+layer.fold.hint tooltip Fold or unfold the group
+layers.clear.hint tooltip Lock transparent pixels ({})
+layers.clear.key row Layers Lock transparent pixels
+layers.paint.hint tooltip Lock the pixels
+layers.place.hint tooltip Lock the position
+layers.locked.hint tooltip Lock everything
+layers.mask.hint tooltip Add a layer mask (Alt-click to hide all)
+layers.group.hint tooltip Group the selected layers ({})
+layers.group.key row Layers Group layers
+layers.delete.hint tooltip Delete the layer
+layers.question question Delete the group and its layers?
+layers.question.all name Group and layers
+layers.question.group name Group only
+layers.question.cancel name Cancel
+layers.question.many question Delete the groups and their layers?
+layers.question.many.all name Groups and layers
+layers.question.many.group name Groups only
+layer.new row New layer
+layer.rasterize row Rasterize
+mask.reveal row Reveal all
+mask.hide row Hide all
+mask.chosen row Reveal selection
+mask.rest row Hide selection
+mask.enable row Enable
+mask.link row Linked
+mask.grey row Show the mask
+mask.film row Show as a red film
+mask.apply row Apply
+mask.delete row Delete
+mask.load row Selection from mask
+mask.question question Apply the mask to the layer first?
+mask.question.apply name Apply
+mask.question.delete name Delete
+mask.question.cancel name Cancel
+layer.delete row Delete
+layer.clip row Clipping mask
+layer.group row Group layers
+layer.ungroup row Ungroup
+layer.rename row Rename
+layer.duplicate row Duplicate
+layer.copy row Copy
+layer.up row Bring forward
+layer.down row Send backward
+layer.top row Bring to front
+layer.bottom row Send to back
+layer.background name Background
+swatches.add.hint tooltip Add the foreground colour
+swatches.delete.hint tooltip Delete the selected swatch
+swatches.more.hint tooltip Open the swatches menu
+swatches.import row Import
+swatches.export row Export
+swatches.copy row Copy as hex
+swatches.paste row Paste hex
+swatches.reset row Reset swatches
+note.added notice Colours added: {}
+mix.hex.hint tooltip Type a hex code or a name such as teal
+mix.old.hint tooltip Go back to the colour before
+mix.first.hint tooltip Mix the foreground colour
+mix.second.hint tooltip Mix the background colour
+mix.h.name name H
+mix.s.name name S
+mix.b.name name B
+colour.first name Foreground colour
+colour.second name Background colour
+colour.swatch name Swatch
+colour.given name Colour
+colour.name.hint tooltip Name the swatch
+colour.old.hint tooltip Revert to the original colour
+colour.hex.hint tooltip Type a hex code or a name such as red
+colour.h.name name H
+colour.s.name name S
+colour.v.name name B
+colour.r.name name R
+colour.g.name name G
+colour.b.name name B
+colour.a.name name A
+act.framed row Canvas size
+act.gridded row Grid
+act.laid row Paint
+act.noted row Guides
+act.pieced row Move
+act.selected row Selection
+act.stacked row Layers
+act.swatched row Swatches
+act.blend row Blend mode
+act.clip row Clipping mask
+act.density row Mask density
+act.fill row Fill opacity
+act.group row Group layers
+act.group.new row New group
+act.layer.delete row Delete layer
+act.layer.move row Layer order
+act.layer.name row Rename layer
+act.layer.new row New layer
+act.layer.shown row Show or hide
+act.layer.twin row Duplicate layer
+act.lock row Lock
+act.mask row Layer mask
+act.mask.link row Link mask
+act.mask.apply row Apply mask
+act.mask.delete row Delete mask
+act.mask.off row Turn mask off or on
+act.opacity row Opacity
+act.rasterize row Rasterize
+act.revert row Revert
+act.style row Layer style
+act.ungroup row Ungroup
+blend.normal row Normal
+blend.dissolve row Dissolve
+blend.darken row Darken
+blend.multiply row Multiply
+blend.burn row Colour burn
+blend.linearburn row Linear burn
+blend.darker row Darker colour
+blend.lighten row Lighten
+blend.screen row Screen
+blend.dodge row Colour dodge
+blend.add row Linear dodge (Add)
+blend.lighter row Lighter colour
+blend.overlay row Overlay
+blend.soft row Soft light
+blend.hard row Hard light
+blend.vivid row Vivid light
+blend.linear row Linear light
+blend.pin row Pin light
+blend.mix row Hard mix
+blend.difference row Difference
+blend.exclusion row Exclusion
+blend.subtract row Subtract
+blend.divide row Divide
+blend.hue row Hue
+blend.saturation row Saturation
+blend.colour row Colour
+blend.luminosity row Luminosity
+blend.pass row Pass through
+note.altered notice Appearance changed
+note.applying notice Applying {} %
+note.bare notice Adjustment layers have no pixels
+note.backspace notice Delete: clear, Alt+Delete: fill
+note.backspace.clear notice Press Delete to clear
+note.colourless notice No colours found
+note.copying notice Copying
+note.deleting notice Deleting
+note.drawing notice Drawing
+note.exported notice Exported
+note.exported.as notice Exported {}
+note.exported.less notice Exported {}, some parts as pixels or left out
+note.exporting notice Exporting {} %
+note.filling notice Filling {} %
+note.folder notice That folder does not exist
+note.full notice Palette full: delete a colour first
+note.hidden notice Layer hidden: click its eye first
+note.least notice The last layer must stay
+note.limit notice Layer limit reached: merge some first
+note.mask notice Painting on the layer mask
+note.mask.moved notice Moving the layer mask
+note.deleted notice Layer deleted
+note.deleted.many notice Layers deleted
+note.masking notice Applying the mask
+note.locked notice Layer locked: click its lock first
+note.lost notice Parts were converted or left out
+note.merging notice Merging
+note.moving notice Moving
+note.newer notice Needs newer version
+note.opening notice Opening {} %
+note.outside notice You are painting outside the selection
+note.over notice Over 16384 pixels a side or 100 megapixels
+note.passed notice Lines skipped: {}
+note.pasting notice Pasting
+note.rasterize notice Shape layer: rasterize or choose another
+note.filled notice Fill layer: rasterize or choose another
+note.recovered notice Recovered
+note.resizing notice Resizing {} %
+note.same notice Same as {}
+note.saved notice Saved as {}
+note.saving notice Saving
+note.selecting notice Selecting
+note.swatch notice swatch {}
+note.undrawn notice Nothing is drawn there
+note.unprotected notice Not protected: {}
+note.unread notice File not read
+note.unwritable notice File or folder is read-only
+disk.full notice disk full
+disk.unwritable notice folder not writable
+disk.broken notice disk error
+trial.title name Trial
+trial.cancel name Cancel
+trial.apply name Apply
+trial.question question Apply the trial to every row of the list, or to the first row alone?
+trial.all name All
+trial.one name First
+trial.none name None
+trial.back row Undo
+trial.forth row Redo
+trial.idle row Idle
+trial.kept row Ticked
+invert.title name Invert
+blur.gaussian.title name Gaussian blur
+blur.box.title name Box blur
+blur.motion.title name Motion blur
+blur.radial.title name Radial blur
+blur.radial.way.name name Method
+blur.radial.way.spin name Spin
+blur.radial.way.zoom name Zoom
+blur.surface.title name Surface blur
+sharpen.title name Sharpen
+unsharp.title name Unsharp mask
+highpass.title name High pass
+column.side.hint tooltip Drag to change the width of the panels
+note.mode notice Press F or Escape to leave
+noise.title name Add noise
+noise.spread.name name Distribution
+noise.spread.uniform name Uniform
+noise.spread.gaussian name Gaussian
+noise.mono.name name Monochromatic
+despeckle.title name Despeckle
+dust.title name Dust & scratches
+field.threshold.name name Threshold
+median.title name Median
+maximum.title name Maximum
+minimum.title name Minimum
+twirl.title name Twirl
+pinch.title name Pinch
+spherize.title name Spherize
+ripple.title name Ripple
+ripple.size.name name Size
+ripple.size.small name Small
+ripple.size.medium name Medium
+ripple.size.large name Large
+offset.title name Offset
+offset.across.name name Horizontal
+offset.down.name name Vertical
+offset.edge.name name Edges
+offset.edge.transparent name Transparent
+offset.edge.repeat name Repeat
+offset.edge.wrap name Wrap
+crystallize.title name Crystallize
+halftone.title name Halftone
+field.angle.name name Angle
+field.amount.name name Amount
+field.cell.name name Cell size
+field.distance.name name Distance
+field.radius.name name Radius
+mosaic.title name Mosaic
+emboss.title name Emboss
+edges.title name Find edges
+clouds.title name Clouds
+clouds.difference.title name Difference clouds
+vignette.title name Vignette
+vignette.midpoint.name name Midpoint
+vignette.roundness.name name Roundness
+vignette.amount.hint tooltip Darken the edges below 0, lighten them above 0
+vignette.midpoint.hint tooltip Set how far from the middle the change begins
+vignette.roundness.hint tooltip Turn the shape from a rectangle into a circle
+vignette.feather.hint tooltip Set how gradually the change grows
+emboss.angle.hint tooltip Set the side that the light comes from
+emboss.height.hint tooltip Set how far the relief stands out
+emboss.amount.hint tooltip Set how strong the relief is
+mosaic.cell.hint tooltip Set the side of a cell in pixels
+field.height.name name Height
+field.feather.name name Feather
+filter.last row Last filter
+bright.title name Brightness/Contrast
+bright.brightness.name name Brightness
+bright.contrast.name name Contrast
+levels.title name Levels
+levels.black.name name Black
+levels.black.hint tooltip Set the darkest tone of the picture
+levels.middle.name name Middle
+levels.middle.hint tooltip Lighten or darken the middle tones
+levels.white.name name White
+levels.white.hint tooltip Set the lightest tone of the picture
+levels.low.name name Output black
+levels.high.name name Output white
+curves.title name Curves
+curves.graph.input.name name Input
+curves.graph.output.name name Output
+exposure.title name Exposure
+exposure.exposure.name name Exposure
+exposure.offset.name name Offset
+exposure.gamma.name name Gamma
+posterize.title name Posterize
+posterize.levels.name name Levels
+threshold.title name Threshold
+threshold.level.name name Level
+threshold.level.hint tooltip Turn lighter pixels white and darker ones black
+desaturate.title name Desaturate
+field.channel.name name Channel
+field.channel.rgb.name name RGB
+field.channel.red.name name Red
+field.channel.green.name name Green
+field.channel.blue.name name Blue
+field.red.name name Red
+field.green.name name Green
+field.blue.name name Blue
+field.saturation.name name Saturation
+field.lightness.name name Lightness
+field.auto.name name Auto
+field.auto.hint tooltip Set the numbers from the picture
+convert.import row Import image
+convert.reduce row Reduce
+convert.made notice {} x {}, {} colours
+convert.plain notice {} x {}, 1 colour
+convert.image name Image
+convert.image.hint tooltip Choose another image
+convert.width.name name Width
+convert.height.name name Height
+convert.lock.hint tooltip Keep the ratio of width to height
+convert.average name Average
+convert.average.hint tooltip Average the colours under each new pixel
+convert.detail name Detail
+convert.detail.hint tooltip Keep thin lines and small details
+convert.nearest name Nearest
+convert.nearest.hint tooltip Take one pixel for each new one
+convert.soft.name name Soft edges
+convert.soft.hint tooltip Keep partly transparent pixels at the edges
+convert.count name Limit
+convert.count.hint tooltip Limit the colours to the best ones for the image
+convert.chosen name Palette
+convert.chosen.hint tooltip Use the colours of a palette
+convert.all name All
+convert.all.hint tooltip Keep every colour
+convert.colours.name name Colours
+convert.none.tooltip tooltip Use the nearest colour without dither
+convert.diffusion name Diffusion
+convert.diffusion.hint tooltip Dither without a repeating pattern
+convert.strength.name name Strength
+convert.strength.hint tooltip Set how strong the dither is
+convert.create name Create
+convert.create.hint tooltip Open the result in a new tab
+convert.reading notice Reading
+convert.converting notice Converting
+convert.unreadable notice Unsupported file type
+convert.large notice Image too large
+vibrance.title name Vibrance
+vibrance.vibrance.name name Vibrance
+vibrance.vibrance.hint tooltip Strengthen muted colours more than strong ones
+hue.title name Hue/Saturation
+hue.range.name name Colours
+hue.range.master.name name Master
+hue.range.reds.name name Reds
+hue.range.yellows.name name Yellows
+hue.range.greens.name name Greens
+hue.range.cyans.name name Cyans
+hue.range.blues.name name Blues
+hue.range.magentas.name name Magentas
+hue.hue.name name Hue
+hue.colourize.name name Colourize
+hue.colourize.hint tooltip Give the whole picture one hue
+balance.title name Colour balance
+balance.tones.name name Tones
+balance.tones.shadows.name name Shadows
+balance.tones.midtones.name name Midtones
+balance.tones.highlights.name name Highlights
+balance.red.name name Cyan-Red
+balance.green.name name Magenta-Green
+balance.blue.name name Yellow-Blue
+balance.keep.name name Preserve luminosity
+balance.keep.hint tooltip Keep each pixel as light as it was
+grey.title name Black & white
+grey.reds.name name Reds
+grey.yellows.name name Yellows
+grey.greens.name name Greens
+grey.cyans.name name Cyans
+grey.blues.name name Blues
+grey.magentas.name name Magentas
+grey.tint.name name Tint
+grey.tint.hint tooltip Colour the greys
+grey.colour.name name Tint colour
+photofilter.title name Photo filter
+photofilter.colour.name name Colour
+photofilter.density.name name Density
+photofilter.density.hint tooltip Set how much of the light the filter colours
+photofilter.keep.name name Preserve luminosity
+photofilter.keep.hint tooltip Keep each pixel as light as it was
+mixer.title name Channel mixer
+mixer.output.name name Output
+mixer.output.red.name name Red
+mixer.output.green.name name Green
+mixer.output.blue.name name Blue
+mixer.constant.name name Constant
+mixer.constant.hint tooltip Lighten or darken the output channel evenly
+mixer.monochrome.name name Monochrome
+mixer.monochrome.hint tooltip Make the picture grey from the mixed channels
+gradientmap.title name Gradient map
+gradientmap.colours.name name Gradient
+gradientmap.reverse.name name Reverse
+gradientmap.reverse.hint tooltip Swap the ends of the gradient
+gradientmap.dither.name name Dither
+gradientmap.dither.hint tooltip Scatter pixels to hide bands
+selective.title name Selective colour
+selective.colours.name name Colours
+selective.colours.hint tooltip Choose which colours to change
+selective.colours.reds.name name Reds
+selective.colours.yellows.name name Yellows
+selective.colours.greens.name name Greens
+selective.colours.cyans.name name Cyans
+selective.colours.blues.name name Blues
+selective.colours.magentas.name name Magentas
+selective.colours.whites.name name Whites
+selective.colours.neutrals.name name Neutrals
+selective.colours.blacks.name name Blacks
+selective.cyan.name name Cyan
+selective.magenta.name name Magenta
+selective.yellow.name name Yellow
+selective.black.name name Black
+selective.method.name name Method
+selective.method.relative.name name Relative
+selective.method.relative.hint tooltip Change each ink by a share of what is there
+selective.method.absolute.name name Absolute
+selective.method.absolute.hint tooltip Add or remove a fixed amount of ink
+type.title name Type
+act.type row Type
+act.type.changed row Edit text
+act.shape.changed row Edit shape
+dock.colour name Colour
+dock.swatches name Swatches
+dock.properties name Properties
+dock.adjustments name Adjustments
+dock.history name History
+dock.layers name Layers
+dock.show.tooltip tooltip Show this panel ({})
+dock.fold.tooltip tooltip Fold this panel ({})
+dock.bar.0.hint tooltip Drag to share the height
+dock.bar.1.hint tooltip Drag to share the height
+tool.move row Move
+tool.move.hint tooltip Move the selected pixels or the layer ({})
+tool.marquee row Rectangular marquee
+tool.marquee.hint tooltip Select a rectangle ({})
+tool.elliptical row Elliptical marquee
+tool.elliptical.hint tooltip Select an ellipse ({})
+tool.lasso row Lasso
+tool.lasso.hint tooltip Select a freehand area ({})
+tool.wand row Magic wand
+tool.wand.hint tooltip Select an area of one colour ({})
+tool.pick row Eyedropper
+tool.pick.hint tooltip Pick a colour from the picture ({})
+tool.brush row Brush
+tool.brush.hint tooltip Paint soft or hard strokes ({})
+tool.pencil row Pencil
+tool.pencil.hint tooltip Draw strokes with a hard edge ({})
+tool.eraser row Eraser
+tool.eraser.hint tooltip Erase pixels ({})
+tool.gradient row Gradient
+tool.gradient.hint tooltip Drag a gradient over the picture ({})
+tool.bucket row Paint bucket
+tool.bucket.hint tooltip Fill an area with the foreground colour ({})
+tool.rectangle row Rectangle
+tool.rectangle.hint tooltip Draw a rectangle ({})
+tool.ellipse row Ellipse
+tool.ellipse.hint tooltip Draw an ellipse ({})
+tool.line row Line
+tool.line.hint tooltip Draw a straight line ({})
+tool.hand row Hand
+tool.hand.hint tooltip Move the view, or double-click to fit the picture ({})
+tool.zoom row Zoom
+tool.zoom.hint tooltip Zoom in or out, or double-click for 100 % ({})
+strip.first.hint tooltip Choose the foreground colour
+strip.second.hint tooltip Choose the background colour
+strip.swap.hint tooltip Swap the two colours ({})
+strip.swap.key row Tools Swap colours
+strip.default.hint tooltip Set black and white ({})
+strip.default.key row Tools Default colours
+find.title name Find a command
+bar.find.name name Find a command
+bar.find.hint tooltip Find a command by its name ({})
+bar.find.key row Program Find
+help.find row Find a command
+find.none name Nothing found
+find.tools row Tools
+edit.settings.also also preferences options theme dark light
+window.hide.also also show panels
+clip.delete.also also delete erase
+clip.visible.also also copy visible
+new.row.also also create document
+file.export.also also png jpeg psd photoshop save for web ctrl alt shift w
+help.shortcuts.also also keyboard keys hotkeys
+image.size.also also resize scale resolution ctrl alt i
+select.none.also also marching ants
+levels.title.also also histogram
+view.fit.also also zoom to window
+field.size.name name Size
+field.size.hint tooltip Change the size of the tip ([ ])
+field.hardness.name name Hardness
+field.hardness.hint tooltip Change how sharp the edge is ({ })
+field.opacity.name name Opacity
+field.opacity.hint tooltip Change the opacity (1 to 0)
+field.flow.name name Flow
+field.flow.hint tooltip Change how fast the paint builds up (Shift+1 to 0)
+field.smoothing.name name Smoothing
+field.smoothing.hint tooltip Steady the stroke behind the pointer
+field.mode.name name Mode
+field.mode.hint tooltip Choose how the colour blends with the layer
+field.tolerance.name name Tolerance
+field.tolerance.hint tooltip Set how much a colour may differ
+field.feather.hint tooltip Soften the edge by this many pixels
+field.strength.name name Strength
+field.strength.hint tooltip Set how strongly a stroke acts (1 to 0)
+field.width.name name Width
+field.smooth.name name Anti-alias
+field.smooth.hint tooltip Smooth the edge between pixels
+field.contiguous.name name Contiguous
+field.contiguous.hint tooltip Keep to pixels that touch
+field.all.name name All layers
+field.all.hint tooltip Read the colours of all layers together
+field.aligned.name name Aligned
+field.aligned.hint tooltip Keep the source at the same distance between strokes
+field.reverse.name name Reverse
+field.reverse.hint tooltip Swap the two ends
+field.dither.name name Dither
+field.dither.hint tooltip Break up visible bands of colour
+field.range.name name Range
+field.exposure.name name Exposure
+field.exposure.hint tooltip Set how strongly a stroke lightens or darkens (1 to 0)
+field.fill.name name Fill
+field.fill.hint tooltip Choose the colour of the area
+field.stroke.name name Stroke
+field.stroke.hint tooltip Choose the colour of the outline
+field.side.name name Side
+field.join.replace.hint tooltip Make a new selection
+field.join.add.hint tooltip Add to the selection (Shift)
+field.join.subtract.hint tooltip Subtract from the selection (Alt)
+field.join.intersect.hint tooltip Keep what both selections share (Shift+Alt)
+history.earlier row Earlier steps
+note.busy notice Apply or cancel the edit first
+act.clear row Delete
+act.cut row Cut
+act.paste row Paste
+act.piece.back row Put back
+act.piece.land row Place pixels
+act.select.all row Select all
+act.select.invert row Inverse
+act.select.last row Reselect
+act.select.none row Deselect
+
+image.size row Image size
+image.crop row Crop to selection
+image.trim row Trim
+image.rotate.half row 180°
+image.rotate.right row 90° right
+image.rotate.left row 90° left
+image.rotate.by row Rotate by
+image.flip.across row Flip horizontally
+image.flip.down row Flip vertically
+act.size row Image size
+act.rotate row Rotate image
+act.image.across row Flip image horizontally
+act.image.down row Flip image vertically
+act.trim row Trim
+act.crop row Crop
+act.crop.turned row Crop
+note.trim notice Nothing to trim
+note.pixels notice Type and shapes became pixels
+resize.title name Image size
+resize.width.name name Width
+resize.height.name name Height
+resize.linked.hint tooltip Keep the proportions
+resize.pixels name Pixels
+resize.percent name Percent
+resize.dots.name name Resolution
+resize.dots.unit name pixels/inch
+resize.dots.hint tooltip Set how many pixels print on an inch
+resize.reading.name name Resample
+resize.bicubic name Bicubic
+resize.bicubic.hint tooltip Keep the most detail, best for photographs
+resize.bilinear name Bilinear
+resize.bilinear.hint tooltip Average neighbouring pixels, softer
+resize.nearest name Nearest
+resize.nearest.hint tooltip Keep hard edges, best for pixel art
+resize.area row {} megapixels, {} MB per layer
+resize.apply name Apply
+rotate.title name Rotate image
+rotate.angle.name name Angle
+rotate.angle.hint tooltip Set the angle in degrees, positive to the right
+rotate.apply name Apply
+rotate.cancel name Cancel
+canvas.lean notice {} x {}  {}°
+rectangle.title name Rectangle
+ellipse.title name Ellipse
+line.title name Line
+path.title name Path
+tool.rectangle.line notice Shift: square, Alt: centre, Space: move
+tool.ellipse.line notice Shift: circle, Alt: centre, Space: move
+tool.line.line notice Shift: 45°, Alt: centre, Space: move
+field.mode.shape name Shape
+field.mode.shape.hint tooltip Add a shape layer
+field.mode.pixels name Pixels
+field.mode.pixels.hint tooltip Paint on the layer in hand
+field.centred.name name From centre
+field.centred.hint tooltip Draw outward from the starting point (Alt)
+type.stretch.name name Width
+type.stretch.hint tooltip Set the width of the letters in per cent
+type.slant.name name Slant
+type.slant.hint tooltip Lean the letters in per cent
+field.thickness.name name Thickness
+field.thickness.hint tooltip Set the width of the line ([ ])
+rectangle.width.hint tooltip Set the width of the outline ([ ])
+ellipse.width.hint tooltip Set the width of the outline ([ ])
+rectangle.radius.hint tooltip Round the corners
+field.side.inside name Inside
+field.side.middle name Centre
+field.side.outside name Outside
+field.way.in name Zoom in
+field.way.out name Zoom out
+field.way.in.hint tooltip Enlarge at each click
+field.way.out.hint tooltip Reduce at each click (Alt)
+field.fit.name name Fit
+field.fit.hint tooltip Show the whole picture (Ctrl+0)
+field.actual.name name 100 %
+field.actual.hint tooltip Show the picture at its own size (Ctrl+1)
+field.cover.name name Fill screen
+field.cover.hint tooltip Fill the window with the picture
+keys.image.levels row Levels
+keys.image.hue.saturation row Hue/Saturation
+keys.image.colour.balance row Colour balance
+keys.image.black.white row Black & white
+form.preview.name name Preview
+form.preview.hint tooltip Show the result on the picture (P)
+form.reset name Reset
+form.reset.hint tooltip Set the default numbers
+form.cancel name Cancel
+form.cancel.hint tooltip Leave the picture as it was (Escape)
+form.apply name Apply
+form.apply.hint tooltip Apply the numbers (Enter)
+act.border row Border
+act.smooth row Smooth
+act.expand row Expand
+act.contract row Contract
+act.feather row Feather
+field.pixels.name name Pixels
+border.width.hint tooltip Set how wide the band is, half of it on either side
+smooth.pixels.hint tooltip Set how far corners are rounded and specks removed
+expand.pixels.hint tooltip Set how far the edge moves outward
+contract.pixels.hint tooltip Set how far the edge moves inward
+feather.radius.hint tooltip Set how softly the edge fades
+note.emptied notice Nothing would be left selected
+note.unselected notice Select an area first
+act.layer.via.copy row Layer via copy
+act.layer.via.cut row Layer via cut
+act.merge.down row Merge down
+act.merge.layers row Merge layers
+act.merge.group row Merge group
+act.merge.clip row Merge clipping mask
+act.merge.visible row Merge visible
+act.merge.stamp row Stamp visible
+act.merge.flat row Flatten image
+flatten.question question Discard the hidden layers?
+flatten.first name Discard
+flatten.cancel name Cancel
+note.made notice Merge onto a pixel layer
+select.all row All
+select.none row Deselect
+select.last row Reselect
+select.rest row Inverse
+select.pixels row Layer's pixels
+act.load row Load selection
+note.faint notice No pixel is over half selected
+tool.polygonal row Polygonal lasso
+tool.polygonal.hint tooltip Select an area with straight sides ({})
+tool.polygonal.line notice Click: corner, Enter: close, Backspace: remove
+act.brush row Brush
+act.pencil row Pencil
+act.eraser row Eraser
+mode.behind row Behind
+eraser.kind.name name Edge
+eraser.kind.hint tooltip Choose the edge of the eraser
+eraser.kind.brush name Brush
+eraser.kind.pencil name Pencil
+file.place row Place image
+file.place.also also insert add import embed image layer
+act.place row Place image
+note.placing notice Placing {} %
+edit.free row Free transform
+transform.scale row Scale
+transform.rotate row Rotate
+transform.slant row Skew
+transform.distort row Distort
+transform.perspective row Perspective
+act.transform row Free transform
+act.again row Again
+act.turn.half row Rotate 180°
+act.turn.right row Rotate 90° right
+act.turn.left row Rotate 90° left
+act.flip.across row Flip horizontally
+act.flip.down row Flip vertically
+transform.x.name name X
+transform.x.hint tooltip Move the middle across
+transform.y.name name Y
+transform.y.hint tooltip Move the middle down
+transform.w.name name W
+transform.w.hint tooltip Set the width in per cent, or in pixels: 600 px
+transform.linked.name name Link
+transform.linked.hint tooltip Keep the proportions
+transform.h.name name H
+transform.h.hint tooltip Set the height in per cent, or in pixels: 600 px
+transform.angle.hint tooltip Turn about the middle, in degrees
+transform.skew.name name Skew
+transform.skew.hint tooltip Lean the upright sides, in degrees
+transform.reading.name name Resampling
+transform.reading.bicubic.name name Bicubic
+transform.reading.bilinear.name name Bilinear
+transform.reading.nearest.name name Nearest
+transform.cancel.name name Cancel
+transform.cancel.hint tooltip Leave the layer as it was (Escape)
+transform.apply.name name Apply
+transform.apply.hint tooltip Apply the transform (Enter)
+transform.numbers notice {} x {} px ({} %, {} %), {}°
+transform.line notice Shift: stretch, Alt: centre, Ctrl: distort
+transform.even.line notice Shift: stretch, Alt: centre, Ctrl: skew
+transform.question question Distort and Perspective work on pixels. Rasterize the layer? Its text or shape can then no longer be edited.
+transform.question.first name Rasterize
+transform.question.cancel name Cancel
+tool.crop row Crop
+tool.crop.hint tooltip Crop or straighten the picture ({})
+tool.crop.line notice Ctrl-drag the horizon to straighten
+crop.ratio.name name Ratio
+crop.ratio.hint tooltip Choose the shape of the frame
+crop.ratio.free.name name Free
+crop.ratio.original.name name Original
+crop.swap.name name Swap
+crop.swap.hint tooltip Swap width and height (X)
+crop.width.name name Width
+crop.width.hint tooltip Set the width in pixels
+crop.height.name name Height
+crop.height.hint tooltip Set the height in pixels
+crop.angle.name name Angle
+crop.angle.hint tooltip Turn the frame, in degrees
+crop.lines.name name Lines
+crop.lines.thirds.name name Thirds
+crop.lines.thirds.hint tooltip Divide the frame into thirds
+crop.lines.grid.name name Grid
+crop.lines.grid.hint tooltip Show a fine grid in the frame
+crop.lines.none.name name None
+crop.lines.none.hint tooltip Show the frame alone
+crop.cancel.name name Cancel
+crop.cancel.hint tooltip Keep the whole picture (Escape)
+crop.apply.name name Apply
+crop.apply.hint tooltip Crop to the frame (Enter)
+crop.size notice {} x {}
+crop.size.turned notice {} x {}, {}°
+crop.level notice {}°
+adjust.bright name Bright/Contr
+adjust.selective name Sel. colour
+adjust.hue name Hue/Sat.
+adjust.balance name Colour bal.
+layers.adjust.hint tooltip Add a fill or adjustment layer
+property.none name Nothing selected
+property.newer notice Made by a newer version
+property.empty notice Nothing drawn
+property.count notice {} layers
+property.single notice 1 layer
+property.place notice {} x {} at {}, {}
+property.mask name Layer mask
+property.clip.hint tooltip Clip to the layer below ({})
+property.clip.key row Layers Clipping mask
+property.own.hint tooltip Show the numbers of the layer
+property.veil.hint tooltip Show the numbers of its mask
+property.eye.hint tooltip Show or hide the layer
+property.reset.hint tooltip Reset the settings
+property.delete.hint tooltip Delete the layer
+field.density.name name Density
+mask.density.hint tooltip Set how strongly the mask hides
+mask.feather.hint tooltip Soften the edges of the mask by this many pixels
+mask.smooth.name name Smooth
+mask.smooth.hint tooltip Round off corners and specks smaller than this many pixels
+mask.contrast.name name Contrast
+mask.contrast.hint tooltip Harden soft edges of the mask
+mask.shift.name name Shift edge
+mask.shift.hint tooltip Move the edge outward by this many pixels, or inward below 0
+field.invert.name name Invert
+mask.invert.hint tooltip Swap what the mask shows and hides
+act.mask.refined row Refine mask edge
+tool.spot row Spot healing brush
+tool.spot.hint tooltip Paint over a blemish to remove it ({})
+tool.heal row Healing brush
+tool.heal.hint tooltip Repair an area with pixels from another place ({})
+tool.stamp row Clone stamp
+tool.stamp.hint tooltip Copy pixels from another place ({})
+act.spot row Spot healing brush
+act.heal row Healing brush
+act.stamp row Clone stamp
+stamp.from.name name Sample
+stamp.from.hint tooltip Choose which layers the pixels come from
+stamp.from.current name Current layer
+stamp.from.below name Current and below
+stamp.from.all name All layers
+note.source notice Alt-click the source first
+note.healing notice Healing
+note.nowhere notice No match: Alt-click a source
+nib.title name Brush tip
+nib.spacing.name name Spacing
+nib.spacing.hint tooltip Set the distance between dabs, 0 for automatic
+nib.angle.hint tooltip Turn the tip against the clock
+nib.roundness.name name Roundness
+nib.roundness.hint tooltip Flatten the tip
+nib.soft.hint tooltip Use a soft round tip
+nib.hard.hint tooltip Use a hard round tip
+nib.medium.hint tooltip Use a medium tip
+nib.wide.hint tooltip Use a large soft tip
+nib.disc.hint tooltip Use a large hard tip
+nib.air.hint tooltip Use an airbrush
+nib.fine.hint tooltip Use a fine tip
+nib.ink.hint tooltip Use an ink pen
+nib.flat.hint tooltip Use a flat tip
+nib.pen.hint tooltip Use a calligraphy pen
+nib.blade.hint tooltip Use a soft flat tip
+nib.dots.hint tooltip Use a row of dots
+options.tip.hint tooltip Choose the tip ({})
+options.tip.key row Paint Brush tip
+foot.tip notice Size {} px, hardness {} %
+foot.tip.size notice Size {} px
+keys.paint.brush.tip row Brush tip
+keys.paint.size.and.hardness row Size and hardness
+tool.type row Type
+tool.type.hint tooltip Write text ({})
+tool.type.line notice Click to write or edit text
+act.type.removed row Delete layer
+note.font notice Font missing: {}
+type.font.hint tooltip Choose a font
+type.style.hint tooltip Choose a style
+type.size.hint tooltip Set the size in pixels ([ ])
+type.fill.hint tooltip Set the colour of the text
+field.leading.name name Leading
+field.leading.hint tooltip Set the distance of lines, 0 for automatic
+field.tracking.name name Tracking
+field.tracking.hint tooltip Set the distance of letters
+field.align.text.left.hint tooltip Align left
+field.align.text.centre.hint tooltip Align to the centre
+field.align.text.right.hint tooltip Align right
+type.cancel name Cancel
+type.cancel.hint tooltip Drop the changes
+type.apply name Apply
+type.apply.hint tooltip Keep the text (Ctrl+Enter)
+type.writing.line notice Ctrl+Enter: keep, Enter: new line
+fonts.title name Fonts
+fonts.sample name Sample
+fonts.none name No font has this name
+fonts.seeking name Looking for fonts
+type.edit row Edit text
+type.left row Left
+type.centre row Centre
+type.right row Right
+type.smooth row Anti-alias
+levels.histogram.hint tooltip Drag a handle to set the black, middle or white
+threshold.histogram.hint tooltip Drag the handle to set the level
+auto.tone.title name Auto tone
+auto.contrast.title name Auto contrast
+auto.colour.title name Auto colour
+equalize.title name Equalize
+count.wait notice Counting the tones
+count.none notice Nothing to measure here
+keys.image.auto.tone row Auto tone
+keys.image.auto.contrast row Auto contrast
+keys.image.auto.colour row Auto colour
+
+strip.quick.hint tooltip Edit the selection as a quick mask ({})
+strip.quick.key row Select Quick mask
+select.quick row Quick mask
+keys.select.quick.mask row Quick mask
+act.quick row Quick mask
+note.quick notice Quick mask: black hides, white selects
+tab.quick name {}, quick mask
+leads.select.delete row Delete saved selection
+select.save row Save selection
+saved.none row No saved selections
+saved.mask row Layer mask
+act.save row Save selection
+act.save.delete row Delete saved selection
+act.save.name row Rename saved selection
+note.kept notice Saved as {}
+select.outline row Transform selection
+act.outline row Transform selection
+gradient.title name Gradient
+gradient.colours.name name Gradient
+gradient.colours.hint tooltip Choose or edit the gradient
+gradient.form.linear.hint tooltip Draw a straight gradient
+gradient.form.radial.hint tooltip Draw a gradient from the centre outwards
+gradient.form.angle.hint tooltip Draw a gradient around the starting point
+gradient.form.reflected.hint tooltip Mirror the gradient at the starting point
+gradient.form.diamond.hint tooltip Draw a diamond-shaped gradient
+gradient.reverse.hint tooltip Swap the ends of the gradient
+gradient.clear.name name Transparency
+gradient.clear.hint tooltip Keep the clear parts of the gradient clear
+gradient.pulled notice {} x {}, {}°
+ramp.title name Gradient
+ramp.ready.both.hint tooltip Foreground to background
+ramp.ready.fading.hint tooltip Foreground to transparent
+ramp.ready.plain.hint tooltip Black, white
+ramp.ready.dawn.hint tooltip Dawn
+ramp.ready.sea.hint tooltip Sea
+ramp.ready.copper.hint tooltip Copper
+ramp.ready.spectrum.hint tooltip Spectrum
+ramp.ready.rainbow.hint tooltip Rainbow
+ramp.board.hint tooltip Click below the strip to add a colour, above it to add an opacity
+ramp.opacity.name name Opacity
+ramp.place.name name Place
+ramp.place.hint tooltip Move the selected stop
+ramp.hex.hint tooltip Type a colour as six digits
+ramp.first.hint tooltip Use the foreground colour
+ramp.second.hint tooltip Use the background colour
+ramp.delete.hint tooltip Delete the selected stop (Delete)
+curves.graph.hint tooltip Click to add a point and drag it off to remove it
+curves.graph.input.hint tooltip Set the tone that the chosen point changes
+curves.graph.output.hint tooltip Set the tone that the chosen point gives
+curves.full notice A curve holds 14 points at most
+keys.image.curves row Curves
+filter.liquify row Liquify
+keys.edit.liquify row Liquify
+act.liquify row Liquify
+liquify.way.warp.hint tooltip Push the picture ahead of the pointer (W)
+liquify.way.reconstruct.hint tooltip Bring the picture back where you drag (R)
+liquify.way.twirl.hint tooltip Turn the picture clockwise (C)
+liquify.way.pucker.hint tooltip Pull the picture inward (S)
+liquify.way.bloat.hint tooltip Swell the picture (B)
+liquify.way.push.hint tooltip Push the picture to the left of the pointer's path (O)
+liquify.way.freeze.hint tooltip Protect an area (F)
+liquify.way.thaw.hint tooltip Free a protected area (D)
+liquify.density.hint tooltip Set how far the effect reaches toward the edge of the tip
+liquify.pressure.name name Pressure
+liquify.pressure.hint tooltip Set how strongly the tip acts (1 to 0)
+liquify.restore.name name Restore all
+liquify.restore.hint tooltip Bring the whole picture back
+liquify.cancel.name name Cancel
+liquify.cancel.hint tooltip Leave the layer as it was (Escape)
+liquify.apply.name name Apply
+liquify.apply.hint tooltip Apply all strokes (Enter)
+liquify.question question Discard the changes?
+liquify.discard name Discard
+liquify.keep name Keep editing
+liquify.line notice Alt: opposite effect, right drag: size
+view.extras row Extras
+view.extras.also also hide guides grid outline marching ants
+view.rulers row Rulers
+view.grid row Grid
+view.guides row Guides
+view.snap row Snap
+view.snap.also also magnetic smart guides
+view.guides.clear row Clear guides
+act.guide row New guide
+act.guide.move row Move guide
+act.guide.gone row Delete guide
+act.guides.clear row Clear guides
+guide.across row X {}
+guide.down row Y {}
+newguide.way.level.name name Horizontal
+newguide.way.upright.name name Vertical
+newguide.place.name name Position
+newguide.place.hint tooltip Set the position in pixels
+ruler.north.hint tooltip Drag out a horizontal guide
+ruler.west.hint tooltip Drag out a vertical guide
+settings.spacing.name name Grid spacing
+settings.spacing.hint tooltip Set the distance between grid lines in pixels
+settings.spacing.bar.hint tooltip Set the distance between grid lines in pixels
+act.align row Align
+act.distribute row Distribute
+align.left row Left edges
+align.centre row Centres across
+align.right row Right edges
+align.top row Top edges
+align.middle row Middles
+align.bottom row Bottom edges
+align.across row Distribute across
+align.down row Distribute down
+note.empty notice The layer is empty
+note.few notice Choose three layers or more
+move.box.name name Transform box
+move.box.hint tooltip Show handles round the chosen layers
+move.left.name name Left edges
+move.left.hint tooltip Align left edges
+move.centre.name name Centres across
+move.centre.hint tooltip Align centres from left to right
+move.right.name name Right edges
+move.right.hint tooltip Align right edges
+move.top.name name Top edges
+move.top.hint tooltip Align top edges
+move.middle.name name Middles
+move.middle.hint tooltip Align middles from top to bottom
+move.bottom.name name Bottom edges
+move.bottom.hint tooltip Align bottom edges
+move.across.name name Distribute across
+move.across.hint tooltip Make the gaps from left to right even
+move.down.name name Distribute down
+move.down.hint tooltip Make the gaps from top to bottom even
+tool.dodge row Dodge
+tool.dodge.hint tooltip Lighten an area ({})
+tool.burn row Burn
+tool.burn.hint tooltip Darken an area ({})
+tool.sponge row Sponge
+tool.sponge.hint tooltip Make colours stronger or weaker ({})
+tool.blur row Blur
+tool.blur.hint tooltip Soften an area ({})
+tool.sharpen row Sharpen
+tool.sharpen.hint tooltip Sharpen an area ({})
+tool.smudge row Smudge
+tool.smudge.hint tooltip Smear colours in the direction of the drag ({})
+act.dodge row Dodge
+act.burn row Burn
+act.sponge row Sponge
+act.blur row Blur
+act.sharpen row Sharpen
+act.smudge row Smudge
+field.range.hint tooltip Choose which tones to change
+field.range.shadows name Shadows
+field.range.midtones name Midtones
+field.range.highlights name Highlights
+field.keeps.name name Protect tones
+field.keeps.hint tooltip Keep the hue while the brightness changes
+sponge.way.name name Mode
+sponge.way.hint tooltip Choose whether colours get weaker or stronger
+sponge.way.desaturate name Desaturate
+sponge.way.saturate name Saturate
+sponge.flow.hint tooltip Set how strongly a stroke acts (1 to 0)
+act.past row Erase to history
+eraser.past.name name Erase to history
+eraser.past.hint tooltip Restore the oldest state in the history (Alt)
+note.past notice No earlier state of this layer
+tool.move.line notice Alt: copy, arrow keys: one pixel
+tool.marquee.line notice Shift: add, Alt: subtract, Space: move
+tool.elliptical.line notice Shift: add, Alt: subtract, Space: move
+tool.lasso.line notice Shift: add, Alt: subtract
+tool.wand.line notice Shift: add, Alt: subtract
+tool.brush.line notice Shift: straight, Alt: pick colour, [ ]: size
+tool.pencil.line notice Shift: straight, Alt: pick colour, [ ]: size
+tool.eraser.line notice Shift: straight line, [ ]: size
+tool.gradient.line notice Drag out the gradient, Space: move
+tool.bucket.line notice Click: fill area, Alt: pick colour
+tool.spot.line notice Paint over blemishes, [ ]: size
+tool.stamp.line notice Alt-click to set another source, [ ]: size
+tool.heal.line notice Alt-click to set another source, [ ]: size
+crop.applied notice Crop applied, Ctrl+Z to undo
+transform.applied notice Transform applied, Ctrl+Z to undo
+style.shadow.title name Drop shadow
+style.inner.title name Inner shadow
+style.glow.title name Outer glow
+style.stroke.title name Stroke
+style.overlay.title name Colour overlay
+style.copy row Copy style
+style.paste row Paste style
+style.clear row Clear style
+layers.style.hint tooltip Add a layer style
+layer.effect.hint tooltip Edit the layer style
+note.style notice Layer styles need a pixel layer
+act.style.paste row Paste style
+act.style.clear row Clear style
+field.spread.name name Spread
+field.choke.name name Choke
+field.position.name name Position
+field.shown.name name Shown
+field.shown.hint tooltip Show or hide the effect
+style.shadow.mode.hint tooltip Choose how the shadow blends with what lies below
+style.shadow.opacity.hint tooltip Set how opaque the shadow is
+style.shadow.colour.hint tooltip Choose the colour of the shadow
+style.shadow.angle.hint tooltip Set where the light comes from
+style.shadow.distance.hint tooltip Set how far the shadow is thrown
+style.shadow.spread.hint tooltip Set how much of the size is solid
+style.shadow.size.hint tooltip Set how far the shadow fades
+style.inner.mode.hint tooltip Choose how the shadow blends with the layer
+style.inner.opacity.hint tooltip Set how opaque the shadow is
+style.inner.colour.hint tooltip Choose the colour of the shadow
+style.inner.angle.hint tooltip Set where the light comes from
+style.inner.distance.hint tooltip Set how far the shadow is thrown
+style.inner.choke.hint tooltip Set how much of the size is solid
+style.inner.size.hint tooltip Set how far the shadow fades
+style.glow.mode.hint tooltip Choose how the glow blends with what lies below
+style.glow.opacity.hint tooltip Set how opaque the glow is
+style.glow.colour.hint tooltip Choose the colour of the glow
+style.glow.spread.hint tooltip Set how much of the size is solid
+style.glow.size.hint tooltip Set how far the glow fades
+style.stroke.mode.hint tooltip Choose how the stroke blends with what lies below
+style.stroke.opacity.hint tooltip Set how opaque the stroke is
+style.stroke.colour.hint tooltip Choose the colour of the stroke
+style.stroke.width.hint tooltip Set the width of the stroke
+style.overlay.mode.hint tooltip Choose how the colour blends with the layer
+style.overlay.opacity.hint tooltip Set how opaque the colour is
+style.overlay.colour.hint tooltip Choose the colour
+style.stroke.position.outside name Outside
+style.stroke.position.outside.hint tooltip Lay the stroke outside the edge
+style.stroke.position.inside name Inside
+style.stroke.position.inside.hint tooltip Lay the stroke inside the edge
+style.stroke.position.centre name Centre
+style.stroke.position.centre.hint tooltip Lay the stroke on both sides of the edge
+field.colour.name name Colour
+shadows.title name Shadows/Highlights
+shadows.shadows.name name Shadows
+shadows.shadows.hint tooltip Lighten the dark areas
+shadows.highlights.name name Highlights
+shadows.highlights.hint tooltip Darken the bright areas
+shadows.tone.name name Tone
+shadows.tone.hint tooltip Widen the range of tones that change
+shadows.radius.hint tooltip Set how far around a pixel to look
+shadows.colour.name name Colour
+shadows.colour.hint tooltip Set how strong the changed colours are
+fade.title name Fade
+act.fade row Fade
+keys.edit.fade row Fade
+keys.edit.keep.the.text row Keep the text
+fade.opacity.hint tooltip Set how much of the last change stays
+fade.mode.hint tooltip Choose how the change blends with what was there
+dock.histogram name Histogram
+histogram.channel.hint tooltip Choose which tones the graph shows
+histogram.channel.colours.name name Colours
+histogram.channel.luminosity.name name Luminosity
+histogram.graph.hint tooltip Point at a tone to read its numbers
+histogram.mean name Mean
+histogram.median name Median
+histogram.deviation name Deviation
+histogram.pixels name Pixels
+histogram.level name Level
+histogram.count name Count
+histogram.percentile name Percentile
+hue.bars.hint tooltip Compare the hues before and after
+hue.line notice Click a colour in the picture
+curves.line notice Drag a tone up or down
+levels.pick.black notice Click what should be black
+levels.pick.grey notice Click what should be neutral grey
+levels.pick.white notice Click what should be white
+tool.polygon row Polygon
+tool.polygon.hint tooltip Draw a polygon or a star ({})
+tool.polygon.line notice Shift: regular, Alt: centre, Space: move
+polygon.title name Polygon
+polygon.width.hint tooltip Set the width of the outline ([ ])
+field.sides.name name Sides
+field.sides.hint tooltip Set the number of sides
+field.depth.name name Star ratio
+field.depth.hint tooltip Make a star, or a plain polygon at 100
+field.x.name name X
+field.x.hint tooltip Set the place from the left
+field.y.name name Y
+field.y.hint tooltip Set the place from the top
+field.w.name name W
+field.w.hint tooltip Set the width in pixels
+field.h.name name H
+field.h.hint tooltip Set the height in pixels
+field.angle.hint tooltip Set the angle in degrees
+field.wide.name name Box width
+field.wide.hint tooltip Set the width of the text box, 0 for none
+field.side.hint tooltip Choose the side of the edge that the outline lies on
+shape.round notice Radius {}
+tool.pen row Pen
+tool.pen.hint tooltip Draw straight lines and curves ({})
+tool.pen.line notice Click: corner, drag: curve, Enter: end
+tool.direct row Direct selection
+tool.direct.hint tooltip Move the points of a path ({})
+tool.direct.line notice Shift: more, Alt: handle, Delete: remove
+pen.mode.name name Mode
+pen.mode.hint tooltip Choose between a filled shape and a bare path
+field.mode.path name Path
+field.mode.path.hint tooltip Draw a path without colours
+pen.width.hint tooltip Set the width of the outline ([ ])
+field.selection.name name Make selection
+field.selection.hint tooltip Make a selection from the path
+field.paint.name name Fill path
+field.paint.hint tooltip Fill the path with the foreground colour on the layer below
+field.along.name name Stroke path
+field.along.hint tooltip Draw along the path with the last brush, pencil or eraser
+act.points row Move points
+act.points.add row Add point
+act.points.remove row Delete points
+act.path.freed row Convert to path
+act.path.fill row Fill path
+act.path.stroke row Stroke path
+act.path.selection row Path to selection
+act.type.shape row Convert to shape
+type.shape row Convert to shape
+path.select row Make selection
+note.path notice Choose a shape layer first
+note.bare.group notice Group: choose a layer in it
+note.lettered notice Text layer: rasterize or choose another
+file.absent notice File not found: {}
+file.unread notice Cannot read {}
+file.unwritable notice Folder read-only: {}
+file.room notice Disk full: {}
+file.broken notice Disk error: {}
+file.imageless notice {} is not a picture that Imaginarius can open
+file.damaged notice File damaged: {}
+file.newer notice {} was made by a newer version of Imaginarius
+file.large notice Side over 16384 pixels: {}
+field.size.unit name px
+field.cell.unit name px
+field.distance.unit name px
+field.radius.unit name px
+field.width.unit name px
+field.height.unit name px
+field.feather.unit name px
+field.thickness.unit name px
+field.leading.unit name px
+field.across.unit name px
+field.down.unit name px
+field.x.unit name px
+field.y.unit name px
+field.strength.unit name %
+field.hardness.unit name %
+field.opacity.unit name %
+field.flow.unit name %
+field.smoothing.unit name %
+field.density.unit name %
+field.roundness.unit name %
+field.spacing.unit name %
+field.quality.unit name %
+field.angle.unit name °
+field.hue.unit name °
+field.skew.unit name °
+unsharp.amount.unit name %
+noise.amount.unit name %
+emboss.amount.unit name %
+pinch.amount.unit name %
+spherize.amount.unit name %
+burn.exposure.unit name %
+dodge.exposure.unit name %
+vignette.feather.unit name %
+transform.w.unit name %
+transform.h.unit name %
+field.leading.zero name Auto
+strip.more notice Hold for more tools
+find.bare notice Open a picture first
+find.idle notice That cannot be done now
+adjust.grey name Black/White
+adjust.mixer name Ch. mixer
+adjust.gradientmap name Grad. map
+adjust.photofilter name Photo filt.
+tool.type.also also text write words letters font
+type.title.also also text write
+grey.title.also also gray black and white monochrome desaturate
+desaturate.title.also also gray grey black and white
+tool.crop.also also straighten level horizon rotate
+tool.spot.also also blemish red eye spot remove retouch
+tool.heal.also also blemish red eye retouch patch
+tool.stamp.also also copy blemish retouch
+layer.clip.also also ctrl alt g create release
+sized.size.also also ctrl alt c border margin
+filter.last.also also ctrl alt f repeat again
+raised.close.hint tooltip Close this window (Escape)
+export.wide.unit name px
+export.high.unit name px
+export.quality.unit name %
+export.percent.unit name %
+export.wide.hint tooltip Set the width of the file, and the height with it
+export.high.hint tooltip Set the height of the file, and the width with it
+export.size.name name Size
+export.bytes.name name File
+export.cancel name Cancel
+new.cancel name Cancel
+sized.cancel name Cancel
+resize.cancel name Cancel
+settings.theme.name name Theme
+chooser.name name Name
+chooser.bare notice {}: no {} files
+note.saved.image notice Saved as {}, export for JPEG/PNG
+range.ask notice Click a colour to select
+type.font.name name Font
+type.align.name name Align
+type.style.name name Style
+type.stretch.unit name %
+mask.contrast.unit name %
+fill.solid.title name Solid colour
+fill.gradient.title name Gradient fill
+field.colour.hint tooltip Choose the colour
+fill.gradient.colours.name name Gradient
+fill.gradient.scale.unit name %
+field.colours.hint tooltip Choose or edit the gradient
+field.form.linear.hint tooltip Fill in a straight line
+field.form.radial.hint tooltip Fill from the centre outwards
+field.form.angle.hint tooltip Fill around the centre
+field.form.reflected.hint tooltip Mirror the gradient at the centre
+field.form.diamond.hint tooltip Fill in the shape of a diamond
+field.scale.hint tooltip Set the scale
+field.scale.name name Scale
+edit.stroke row Stroke
+stroke.width.hint tooltip Set the width of the stroke
+stroke.colour.hint tooltip Choose the colour of the stroke
+stroke.side.inside.hint tooltip Lay the stroke inside the edge
+stroke.side.middle.hint tooltip Lay the stroke on both sides of the edge
+stroke.side.outside.hint tooltip Lay the stroke outside the edge
+stroke.mode.hint tooltip Choose how the stroke blends with the layer
+stroke.opacity.hint tooltip Set how opaque the stroke is
+edit.stroke.also also outline border
+mask.smooth.unit name px
+mask.shift.unit name px
+field.w.unit name px
+field.h.unit name px
+newguide.place.unit name px
+style.shadow.spread.unit name %
+style.inner.choke.unit name %
+style.glow.spread.unit name %

@@ -1,0 +1,36 @@
+style=styles.gui
+
+panel new.window style=clear x=0 y=0 w=280 h=314
+  label new.name.name style=ink size=14 x=12 y=41 w=80 h=16
+  field new.name style=paper size=14 pad=6 x=96 y=36 w=172 h=26
+  label new.preset.name style=ink size=14 x=12 y=73 w=80 h=16
+  button new.preset style=paper x=96 y=68 w=172 h=26
+    label new.preset.chosen style=ink size=14 x=6 y=5 w=140 h=16
+    label new.preset.more style=muted size=14 x=156 y=5 w=12 h=16 text="▾"
+  label new.preset.hint visible=false
+  label new.width.name style=ink size=14 x=12 y=111 w=80 h=16
+  dial new.width style=paper size=14 pad=6 x=96 y=106 w=72 h=26 least=1 most=16384 resting=1920
+  label new.width.unit style=muted size=13 x=176 y=112 w=52 h=16
+  label new.height.name style=ink size=14 x=12 y=143 w=80 h=16
+  dial new.height style=paper size=14 pad=6 x=96 y=138 w=72 h=26 least=1 most=16384 resting=1080
+  label new.height.unit style=muted size=13 x=176 y=144 w=52 h=16
+  button new.swap style=entry x=240 y=122 w=28 h=26
+    image new.swap.mark style=ink frame=mark.swap:0,0 x=6 y=5 w=16 h=16
+  label new.swap.hint visible=false
+  label new.dots.name style=ink size=14 x=12 y=175 w=80 h=16
+  dial new.dots style=paper size=14 pad=6 x=96 y=170 w=72 h=26 least=1 most=1200 resting=72
+  label new.dots.unit style=muted size=13 x=176 y=176 w=92 h=16
+  label new.dots.hint visible=false
+  panel new.ground.frame style=frame x=12 y=212 w=256 h=28
+  button new.white style=word size=13 x=12 y=212 w=60 h=28
+  label new.white.hint visible=false
+  button new.clear style=word size=13 x=72 y=212 w=96 h=28
+  label new.clear.hint visible=false
+  button new.back style=word size=13 x=168 y=212 w=100 h=28
+  label new.back.hint visible=false
+  label new.pixels style=muted size=13 x=12 y=246 w=256 h=16
+  button new.cancel style=place size=14 x=116 y=274 w=72 h=28
+  button new.create style=call size=14 x=196 y=274 w=72 h=28
+  label new.create.hint visible=false
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

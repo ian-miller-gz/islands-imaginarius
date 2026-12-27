@@ -1,0 +1,6 @@
+style=styles.gui
+
+panel history.panel style=clear clip=true x=1032 y=280 w=240 h=176
+  list history.rows style=idle anchor=stretch x=2 y=2 w=2 h=2 pitch=24 pad=0 plain=row mark=selected pattern=history.step yield=true
+panel history.step style=clear visible=false
+  label history.step.name style=ink size=14 anchor=left|right x=10 y=4 w=10 h=16

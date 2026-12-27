@@ -1,0 +1,58 @@
+style=styles.gui
+
+panel swatches.panel style=clear clip=true x=1032 y=100 w=240 h=144
+  list swatches.rows style=idle anchor=stretch x=8 y=4 w=2 h=28 pitch=28 pad=0 plain=idle mark=idle pattern=swatch yield=true
+  panel swatches.drop style=drop visible=false z=5 x=8 y=4 w=2 h=28
+  button swatches.add style=entry anchor=southwest x=6 y=-2 w=26 h=24
+    image swatches.add.mark style=ink frame=mark.new:0,0 x=5 y=4 w=16 h=16
+  label swatches.add.hint visible=false
+  button swatches.delete style=entry anchor=southwest x=34 y=-2 w=26 h=24
+    image swatches.delete.mark style=ink frame=mark.delete:0,0 x=5 y=4 w=16 h=16
+  label swatches.delete.hint visible=false
+  button swatches.more style=entry anchor=southeast x=-6 y=-2 w=26 h=24
+    image swatches.more.mark style=ink frame=mark.rows:0,0 x=5 y=4 w=16 h=16
+  label swatches.more.hint visible=false
+panel swatch style=clear visible=false
+  panel swatch.cell style=clear x=0 y=0 w=228 h=28
+    button swatch.cell.0 style=swatch x=0 y=0 w=26 h=26
+      panel swatch.cell.0.ink style=dark x=1 y=1 w=24 h=24
+      panel swatch.cell.0.ring style=swatch.ring visible=false x=0 y=0 w=26 h=26
+        panel swatch.cell.0.rim style=ring x=2 y=2 w=22 h=22
+      panel swatch.cell.0.dot style=light visible=false x=10 y=10 w=6 h=6
+    button swatch.cell.1 style=swatch x=28 y=0 w=26 h=26
+      panel swatch.cell.1.ink style=dark x=1 y=1 w=24 h=24
+      panel swatch.cell.1.ring style=swatch.ring visible=false x=0 y=0 w=26 h=26
+        panel swatch.cell.1.rim style=ring x=2 y=2 w=22 h=22
+      panel swatch.cell.1.dot style=light visible=false x=10 y=10 w=6 h=6
+    button swatch.cell.2 style=swatch x=56 y=0 w=26 h=26
+      panel swatch.cell.2.ink style=dark x=1 y=1 w=24 h=24
+      panel swatch.cell.2.ring style=swatch.ring visible=false x=0 y=0 w=26 h=26
+        panel swatch.cell.2.rim style=ring x=2 y=2 w=22 h=22
+      panel swatch.cell.2.dot style=light visible=false x=10 y=10 w=6 h=6
+    button swatch.cell.3 style=swatch x=84 y=0 w=26 h=26
+      panel swatch.cell.3.ink style=dark x=1 y=1 w=24 h=24
+      panel swatch.cell.3.ring style=swatch.ring visible=false x=0 y=0 w=26 h=26
+        panel swatch.cell.3.rim style=ring x=2 y=2 w=22 h=22
+      panel swatch.cell.3.dot style=light visible=false x=10 y=10 w=6 h=6
+    button swatch.cell.4 style=swatch x=112 y=0 w=26 h=26
+      panel swatch.cell.4.ink style=dark x=1 y=1 w=24 h=24
+      panel swatch.cell.4.ring style=swatch.ring visible=false x=0 y=0 w=26 h=26
+        panel swatch.cell.4.rim style=ring x=2 y=2 w=22 h=22
+      panel swatch.cell.4.dot style=light visible=false x=10 y=10 w=6 h=6
+    button swatch.cell.5 style=swatch x=140 y=0 w=26 h=26
+      panel swatch.cell.5.ink style=dark x=1 y=1 w=24 h=24
+      panel swatch.cell.5.ring style=swatch.ring visible=false x=0 y=0 w=26 h=26
+        panel swatch.cell.5.rim style=ring x=2 y=2 w=22 h=22
+      panel swatch.cell.5.dot style=light visible=false x=10 y=10 w=6 h=6
+    button swatch.cell.6 style=swatch x=168 y=0 w=26 h=26
+      panel swatch.cell.6.ink style=dark x=1 y=1 w=24 h=24
+      panel swatch.cell.6.ring style=swatch.ring visible=false x=0 y=0 w=26 h=26
+        panel swatch.cell.6.rim style=ring x=2 y=2 w=22 h=22
+      panel swatch.cell.6.dot style=light visible=false x=10 y=10 w=6 h=6
+    button swatch.cell.7 style=swatch x=196 y=0 w=26 h=26
+      panel swatch.cell.7.ink style=dark x=1 y=1 w=24 h=24
+      panel swatch.cell.7.ring style=swatch.ring visible=false x=0 y=0 w=26 h=26
+        panel swatch.cell.7.rim style=ring x=2 y=2 w=22 h=22
+      panel swatch.cell.7.dot style=light visible=false x=10 y=10 w=6 h=6
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

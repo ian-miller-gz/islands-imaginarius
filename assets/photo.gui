@@ -1,0 +1,52 @@
+style=styles.gui
+
+panel region.ground style=surround anchor=stretch x=52 y=76 w=256 h=36
+grip split.bar style=divider axis=down x=52 y=764 w=972 h=8
+label split.bar.hint visible=false
+grip column.side style=entry axis=across x=1024 y=76 w=8 h=716
+label column.side.hint visible=false
+panel words style=clear x=8 y=6 w=496 h=28
+  button bar.file style=entry size=14 x=0 y=0 w=44 h=28
+  button bar.edit style=entry size=14 x=44 y=0 w=44 h=28
+  button bar.image style=entry size=14 x=88 y=0 w=51 h=28
+  button bar.layer style=entry size=14 x=139 y=0 w=51 h=28
+  button bar.type style=entry size=14 x=190 y=0 w=44 h=28
+  button bar.select style=entry size=14 x=234 y=0 w=58 h=28
+  button bar.filter style=entry size=14 x=292 y=0 w=58 h=28
+  button bar.view style=entry size=14 x=350 y=0 w=44 h=28
+  button bar.window style=entry size=14 x=394 y=0 w=58 h=28
+  button bar.help style=entry size=14 x=452 y=0 w=44 h=28
+button bar.find style=paper x=512 y=8 w=200 h=24
+  image bar.find.mark style=muted frame=mark.find:0,0 x=8 y=4 w=16 h=16
+  label bar.find.name style=muted size=13 x=30 y=6 w=116 h=16
+  label bar.find.struck style=muted size=13 anchor=northeast x=-8 y=6 w=48 h=16
+label bar.find.hint visible=false
+panel doors style=clear x=884 y=4 w=212 h=32
+  button door.open style=door x=0 y=0 w=32 h=32
+    image door.open.mark style=ink frame=mark.open:0,0 x=8 y=8 w=16 h=16
+  label door.open.hint visible=false
+  button door.save style=door x=36 y=0 w=32 h=32
+    image door.save.mark style=ink frame=mark.save:0,0 x=8 y=8 w=16 h=16
+  label door.save.hint visible=false
+  button door.undo style=door x=72 y=0 w=32 h=32
+    image door.undo.mark style=ink frame=mark.undo:0,0 x=8 y=8 w=16 h=16
+  label door.undo.hint visible=false
+  button door.redo style=door x=108 y=0 w=32 h=32
+    image door.redo.mark style=ink frame=mark.redo:0,0 x=8 y=8 w=16 h=16
+  label door.redo.hint visible=false
+  button door.export style=door x=144 y=0 w=32 h=32
+    image door.export.mark style=ink frame=mark.export:0,0 x=8 y=8 w=16 h=16
+  label door.export.hint visible=false
+  button door.settings style=door x=180 y=0 w=32 h=32
+    image door.settings.mark style=ink frame=mark.settings:0,0 x=8 y=8 w=16 h=16
+  label door.settings.hint visible=false
+panel foot style=clear x=52 y=772 w=972 h=20
+  dial foot.zoom style=paper size=13 pad=4 visible=false x=0 y=0 w=56 h=20 resting=0
+  label foot.zoom.hint visible=false
+  button foot.size style=reading size=13 visible=false x=64 y=0 w=104 h=20
+  label foot.place style=muted size=13 x=176 y=4 w=88 h=16
+  label foot.colour style=muted size=13 x=272 y=4 w=80 h=16
+  label foot.note style=muted size=13 x=360 y=4 w=400 h=16
+  bar foot.bar style=progress visible=false x=360 y=8 w=80 h=4
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

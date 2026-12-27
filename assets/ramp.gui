@@ -1,0 +1,148 @@
+style=styles.gui
+
+panel ramp.window style=clear x=0 y=0 w=300 h=270
+  button ramp.ready.both style=ramp x=12 y=34 w=31 h=24
+  label ramp.ready.both.hint visible=false
+  button ramp.ready.fading style=ramp x=47 y=34 w=31 h=24
+  label ramp.ready.fading.hint visible=false
+  button ramp.ready.plain style=ramp x=82 y=34 w=31 h=24
+  label ramp.ready.plain.hint visible=false
+  button ramp.ready.dawn style=ramp x=117 y=34 w=31 h=24
+  label ramp.ready.dawn.hint visible=false
+  button ramp.ready.sea style=ramp x=152 y=34 w=31 h=24
+  label ramp.ready.sea.hint visible=false
+  button ramp.ready.copper style=ramp x=187 y=34 w=31 h=24
+  label ramp.ready.copper.hint visible=false
+  button ramp.ready.spectrum style=ramp x=222 y=34 w=31 h=24
+  label ramp.ready.spectrum.hint visible=false
+  button ramp.ready.rainbow style=ramp x=257 y=34 w=31 h=24
+  label ramp.ready.rainbow.hint visible=false
+  graph ramp.board style=canvas x=0 y=66 w=300 h=60 clip=true roam=false
+    panel ramp.strip style=ramp x=12 y=18 w=276 h=24
+    panel ramp.stop.0 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.0.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.0.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.1 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.1.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.1.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.2 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.2.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.2.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.3 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.3.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.3.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.4 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.4.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.4.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.5 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.5.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.5.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.6 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.6.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.6.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.7 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.7.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.7.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.8 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.8.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.8.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.9 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.9.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.9.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.10 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.10.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.10.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.11 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.11.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.11.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.12 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.12.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.12.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.13 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.13.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.13.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.14 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.14.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.14.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.stop.15 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.stop.15.rim style=ramp.rim frame=mark.ramp.below:0,0 x=0 y=0 w=16 h=16
+      image ramp.stop.15.ink style=light frame=mark.ramp.below.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.0 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.0.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.0.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.1 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.1.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.1.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.2 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.2.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.2.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.3 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.3.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.3.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.4 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.4.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.4.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.5 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.5.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.5.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.6 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.6.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.6.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.7 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.7.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.7.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.8 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.8.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.8.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.9 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.9.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.9.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.10 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.10.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.10.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.11 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.11.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.11.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.12 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.12.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.12.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.13 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.13.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.13.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.14 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.14.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.14.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+    panel ramp.veil.15 style=clear visible=false x=0 y=0 w=16 h=16
+      image ramp.veil.15.rim style=ramp.rim frame=mark.ramp.above:0,0 x=0 y=0 w=16 h=16
+      image ramp.veil.15.ink style=light frame=mark.ramp.above.ink:0,0 x=0 y=0 w=16 h=16
+  label ramp.board.hint visible=false
+  graph ramp.square style=canvas x=12 y=132 w=250 h=94 clip=true roam=false
+    panel ramp.square.hue style=dark x=0 y=0 w=250 h=94
+    image ramp.square.white frame=colour.fade:0,0 x=0 y=0 w=250 h=94
+    image ramp.square.black frame=colour.shade:0,0 x=0 y=0 w=250 h=94
+    panel ramp.ring style=ring x=0 y=0 w=9 h=9
+      panel ramp.ring.light style=ring.light x=1 y=1 w=7 h=7
+  graph ramp.hue style=canvas x=270 y=132 w=18 h=94 clip=true roam=false
+    image ramp.hue.ink frame=mix.hues:0,0 x=0 y=0 w=18 h=94
+    panel ramp.hue.mark style=ring x=0 y=0 w=18 h=7
+      panel ramp.hue.light style=ring.light x=1 y=1 w=16 h=5
+  label ramp.opacity.name style=ink size=14 x=12 y=136 w=72 h=16
+  dial ramp.opacity.bar style=slider graphic=bar least=0 most=1 x=92 y=136 w=148 h=16
+  dial ramp.opacity style=paper size=14 pad=4 resting=100 x=248 y=132 w=40 h=24
+  panel ramp.foot style=clear x=0 y=234 w=300 h=28
+    label ramp.place.name style=ink size=14 x=12 y=4 w=40 h=16
+    dial ramp.place style=paper size=14 pad=4 resting=0 x=52 y=0 w=40 h=24
+    label ramp.place.hint visible=false
+    field ramp.hex style=paper size=14 pad=4 x=104 y=0 w=76 h=24
+    label ramp.hex.hint visible=false
+    button ramp.first style=paper x=192 y=0 w=24 h=24
+      panel ramp.first.ink style=dark x=2 y=2 w=20 h=20
+    label ramp.first.hint visible=false
+    button ramp.second style=paper x=220 y=0 w=24 h=24
+      panel ramp.second.ink style=dark x=2 y=2 w=20 h=20
+    label ramp.second.hint visible=false
+    button ramp.delete style=entry x=262 y=0 w=26 h=24
+      image ramp.delete.mark style=ink frame=mark.delete:0,0 x=5 y=4 w=16 h=16
+    label ramp.delete.hint visible=false
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

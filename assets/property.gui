@@ -1,0 +1,4 @@
+style=styles.gui
+
+panel properties.panel style=clear clip=true x=1032 y=280 w=240 h=176
+  panel properties.body style=clear x=0 y=0 w=240 h=60

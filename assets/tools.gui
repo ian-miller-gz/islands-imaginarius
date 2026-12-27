@@ -1,0 +1,8 @@
+style=styles.gui
+
+panel tools.room style=clear anchor=stretch x=0 y=40 w=0 h=0
+  grip tools.handle style=clear axis=free carry=pointer anchor=northeast x=-8 y=0 w=240 h=20
+    panel tools.panel style=palette x=0 y=0 w=240 h=28
+  label tools.handle.hint visible=false
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

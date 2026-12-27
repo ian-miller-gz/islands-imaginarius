@@ -1,0 +1,33 @@
+style=styles.gui
+
+panel heads style=clear x=1032 y=76 w=240 h=716
+  panel heads.0 style=clear visible=false clip=true x=0 y=0 w=240 h=24
+    button heads.0.tab.0 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.0.tab.1 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.0.tab.2 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.0.tab.3 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.0.tab.4 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.0.tab.5 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    panel heads.0.thumb style=divider visible=false x=236 y=24 w=3 h=24
+  panel heads.1 style=clear visible=false clip=true x=0 y=0 w=240 h=24
+    button heads.1.tab.0 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.1.tab.1 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.1.tab.2 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.1.tab.3 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.1.tab.4 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.1.tab.5 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    panel heads.1.thumb style=divider visible=false x=236 y=24 w=3 h=24
+  panel heads.2 style=clear visible=false clip=true x=0 y=0 w=240 h=24
+    button heads.2.tab.0 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.2.tab.1 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.2.tab.2 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.2.tab.3 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.2.tab.4 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    button heads.2.tab.5 style=entry visible=false size=13 x=0 y=1 w=64 h=22
+    panel heads.2.thumb style=divider visible=false x=236 y=24 w=3 h=24
+  grip dock.bar.0 style=entry visible=false axis=down x=0 y=0 w=240 h=8
+  label dock.bar.0.hint visible=false
+  grip dock.bar.1 style=entry visible=false axis=down x=0 y=0 w=240 h=8
+  label dock.bar.1.hint visible=false
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

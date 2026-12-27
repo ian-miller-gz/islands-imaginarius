@@ -1,0 +1,6 @@
+style=styles.gui
+
+panel dock.ground style=clear x=1032 y=76 w=240 h=716
+  panel dock.0 style=sheet visible=false x=0 y=0 w=240 h=24
+  panel dock.1 style=sheet visible=false x=0 y=0 w=240 h=24
+  panel dock.2 style=sheet visible=false x=0 y=0 w=240 h=24

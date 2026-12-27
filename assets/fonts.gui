@@ -1,0 +1,11 @@
+style=styles.gui
+
+panel fonts.window style=clear x=0 y=0 w=320 h=362
+  field fonts.sought style=paper size=14 pad=6 x=8 y=34 w=304 h=28
+  label fonts.none style=muted size=14 visible=false x=14 y=76 w=292 h=16
+  list fonts.rows style=idle x=0 y=68 w=320 h=289 pitch=24 quick=true scroll=true pattern=fonts.row
+panel fonts.row style=clear visible=false
+  label fonts.row.name style=ink size=14 x=14 y=4 w=186 h=16
+  image fonts.row.sample style=ink visible=false x=202 y=1 w=104 h=22
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

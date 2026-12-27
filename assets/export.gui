@@ -1,0 +1,43 @@
+style=styles.gui
+
+panel export.window style=clear x=0 y=0 w=280 h=310
+  label export.format.name style=ink size=14 x=12 y=41 w=80 h=16
+  button export.format style=paper x=96 y=36 w=172 h=26
+    label export.format.chosen style=ink size=14 x=6 y=5 w=140 h=16
+    label export.format.more style=muted size=14 x=156 y=5 w=12 h=16 text="▾"
+  label export.format.hint visible=false
+  panel export.fine style=clear x=0 y=68 w=280 h=28
+    label export.quality.name style=ink size=14 x=12 y=6 w=80 h=16
+    dial export.quality.bar style=slider graphic=bar x=96 y=6 w=106 h=16 least=0 most=1
+    dial export.quality style=paper size=14 pad=6 x=210 y=1 w=58 h=26 resting=90
+  label export.quality.hint visible=false
+  label export.quality.bar.hint visible=false
+  panel export.scale style=clear x=0 y=100 w=280 h=28
+    label export.percent.name style=ink size=14 x=12 y=6 w=80 h=16
+    dial export.percent.bar style=slider graphic=bar x=96 y=6 w=106 h=16 least=0 most=1
+    dial export.percent style=paper size=14 pad=6 x=210 y=1 w=58 h=26 resting=100
+  panel export.rest style=clear x=0 y=132 w=280 h=178
+    label export.size.name style=ink size=14 x=12 y=6 w=80 h=16
+    dial export.wide style=paper size=14 pad=4 x=96 y=1 w=76 h=26 resting=0
+    label export.by style=muted size=14 x=178 y=6 w=10 h=16 text="×"
+    dial export.high style=paper size=14 pad=4 x=192 y=1 w=76 h=26 resting=0
+    label export.sides style=ink size=14 visible=false x=96 y=6 w=172 h=16
+    label export.name.name style=ink size=14 x=12 y=39 w=80 h=16
+    field export.name style=paper size=14 pad=6 x=96 y=34 w=132 h=26
+    label export.name.ending style=muted size=14 x=232 y=39 w=44 h=16
+    label export.folder.name style=ink size=14 x=12 y=71 w=80 h=16
+    button export.folder style=paper x=96 y=66 w=172 h=26
+      label export.folder.chosen style=ink size=14 x=6 y=5 w=160 h=16
+    label export.bytes.name style=ink size=14 x=12 y=103 w=80 h=16
+    label export.size style=ink size=14 x=96 y=103 w=172 h=16
+    bar export.done style=progress visible=false x=12 y=150 w=96 h=4
+    button export.cancel style=place size=14 x=116 y=138 w=72 h=28
+    button export.write style=call size=14 x=196 y=138 w=72 h=28
+  label export.wide.hint visible=false
+  label export.high.hint visible=false
+  label export.percent.hint visible=false
+  label export.percent.bar.hint visible=false
+  label export.folder.hint visible=false
+  label export.write.hint visible=false
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

@@ -1,0 +1,72 @@
+style=styles.gui
+
+panel layers.panel style=clear clip=true x=1032 y=76 w=240 h=476
+  button layers.blend style=paper anchor=left|right x=8 y=4 w=108 h=24
+    label layers.blend.value style=ink size=14 anchor=left|right x=8 y=5 w=20 h=16
+    label layers.blend.more style=muted size=14 anchor=northeast x=-4 y=5 w=12 h=16 text="▾"
+  label layers.blend.hint visible=false
+  button layers.clear style=entry anchor=northeast x=-80 y=4 w=24 h=24
+    image layers.clear.mark style=ink frame=mark.clear:0,0 x=4 y=4 w=16 h=16
+  label layers.clear.hint visible=false
+  button layers.paint style=entry anchor=northeast x=-56 y=4 w=24 h=24
+    image layers.paint.mark style=ink frame=mark.paint:0,0 x=4 y=4 w=16 h=16
+  label layers.paint.hint visible=false
+  button layers.place style=entry anchor=northeast x=-32 y=4 w=24 h=24
+    image layers.place.mark style=ink frame=mark.place:0,0 x=4 y=4 w=16 h=16
+  label layers.place.hint visible=false
+  button layers.locked style=entry anchor=northeast x=-8 y=4 w=24 h=24
+    image layers.locked.mark style=ink frame=mark.locked:0,0 x=4 y=4 w=16 h=16
+  label layers.locked.hint visible=false
+  label layers.opacity.name style=ink size=14 x=12 y=38 w=52 h=16
+  dial layers.opacity.bar style=slider graphic=bar least=0 most=1 anchor=left|right x=68 y=37 w=56 h=16
+  label layers.opacity.bar.hint visible=false
+  dial layers.opacity style=paper size=14 pad=4 resting=100 anchor=northeast x=-8 y=33 w=40 h=24
+  label layers.opacity.hint visible=false
+  label layers.fill.name style=ink size=14 x=12 y=64 w=52 h=16
+  dial layers.fill.bar style=slider graphic=bar least=0 most=1 anchor=left|right x=68 y=63 w=56 h=16
+  label layers.fill.bar.hint visible=false
+  dial layers.fill style=paper size=14 pad=4 resting=100 anchor=northeast x=-8 y=59 w=40 h=24
+  label layers.fill.hint visible=false
+  list layers.rows style=idle anchor=stretch x=2 y=88 w=2 h=38 pitch=44 pad=0 plain=row pattern=layer yield=true
+  list layers.still style=clear visible=false z=12 x=0 y=0 w=1 h=1 pitch=1
+  panel layers.naming style=clear visible=false z=11 clip=true anchor=stretch x=2 y=88 w=2 h=38
+    field layers.name style=paper size=14 pad=4 anchor=left|right x=74 y=10 w=6 h=24
+  panel layers.drop style=drop visible=false z=5 x=2 y=88 w=2 h=2
+  panel layers.into style=outline visible=false z=5 x=2 y=88 w=2 h=44
+  button layers.style style=entry anchor=southwest x=8 y=-5 w=32 h=28
+    image layers.style.mark style=ink frame=mark.effect:0,0 x=8 y=6 w=16 h=16
+  label layers.style.hint visible=false
+  button layers.mask style=entry anchor=southwest x=44 y=-5 w=32 h=28
+    image layers.mask.mark style=ink frame=mark.mask:0,0 x=8 y=6 w=16 h=16
+  label layers.mask.hint visible=false
+  button layers.adjust style=entry anchor=southwest x=80 y=-5 w=32 h=28
+    image layers.adjust.mark style=ink frame=mark.adjust:0,0 x=8 y=6 w=16 h=16
+  label layers.adjust.hint visible=false
+  button layers.group style=entry anchor=southwest x=116 y=-5 w=32 h=28
+    image layers.group.mark style=ink frame=mark.folder:0,0 x=8 y=6 w=16 h=16
+  label layers.group.hint visible=false
+  button layers.add style=entry anchor=southwest x=152 y=-5 w=32 h=28
+    image layers.add.mark style=ink frame=mark.new:0,0 x=8 y=6 w=16 h=16
+  label layers.add.hint visible=false
+  button layers.delete style=entry anchor=southwest x=188 y=-5 w=32 h=28
+    image layers.delete.mark style=ink frame=mark.delete:0,0 x=8 y=6 w=16 h=16
+  label layers.delete.hint visible=false
+panel layer style=clear visible=false
+  button layer.eye style=entry x=0 y=0 w=24 h=44
+    image layer.eye.mark style=ink frame=mark.eye:0,0 x=4 y=14 w=16 h=16
+    label layer.eye.hint visible=false
+  button layer.fold style=entry visible=false x=24 y=0 w=14 h=44
+    image layer.fold.mark style=ink frame=mark.unfold:0,0 x=0 y=15 w=14 h=14
+    label layer.fold.hint visible=false
+  image layer.bent style=ink visible=false frame=mark.clip:0,0 x=24 y=14 w=16 h=16
+  image layer.mark style=ink visible=false frame=mark.folder:0,0 x=50 y=14 w=16 h=16
+  panel layer.rim style=clear visible=false x=37 y=1 w=42 h=42
+  panel layer.veil style=clear visible=false x=79 y=1 w=42 h=42
+  image layer.off style=refused visible=false frame=mark.crossed:0,0 x=92 y=14 w=16 h=16
+  label layer.name style=ink size=14 anchor=left|right x=82 y=15 w=6 h=16
+  button layer.effect style=entry visible=false anchor=northeast x=-24 y=0 w=20 h=44
+    image layer.effect.mark style=ink frame=mark.effect:0,0 x=2 y=14 w=16 h=16
+    label layer.effect.hint visible=false
+  image layer.lock style=ink visible=false frame=mark.locked:0,0 anchor=northeast x=-6 y=14 w=16 h=16
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

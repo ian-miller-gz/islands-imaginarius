@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+#include "views.colour.internal.hpp"
+
+namespace {
+using namespace PHOTO;
+using PHOTO::PALETTE::Colour;
+using VIEWS::COLOUR::state;
+using VIEWS::COLOUR::Subject;
+namespace DOCUMENTS = SESSION::DOCUMENTS;
+
+auto (*const READ[])() -> Colour = {
+  SESSION::COLOURS::GET::first, SESSION::COLOURS::GET::second,
+  [] { return state().mark.colour; }, [] { return state().mark.colour; }};
+
+auto alike(Colour one, Colour other) -> Flag {
+  other.alpha = one.alpha;
+  return one == other;
+}
+
+auto held(const Subject &subject) -> Flag {
+  return DOCUMENTS::GET::stands(subject.document) &&
+         subject.swatch <
+           DOCUMENTS::GET::picture(subject.document).palette.swatches.size();
+}
+
+}  // namespace
+
+auto PHOTO::VIEWS::COLOUR::swatch(const Subject &subject)
+  -> PHOTO::PALETTE::Swatch {
+  if (!::held(subject)) return {};
+  return DOCUMENTS::GET::picture(subject.document)
+    .palette.swatches[subject.swatch];
+}
+
+auto PHOTO::VIEWS::COLOUR::GET::standing() -> Flag { return state().stands; }
+
+auto PHOTO::VIEWS::COLOUR::GET::kept() -> Flag { return state().kept; }
+
+auto PHOTO::VIEWS::COLOUR::GET::aimed() -> Kind { return state().aimed; }
+
+auto PHOTO::VIEWS::COLOUR::GET::subject() -> Subject { return state().subject; }
+
+auto PHOTO::VIEWS::COLOUR::GET::trial() -> Colour {
+  return ::READ[state().subject.kind]();
+}
+
+auto PHOTO::VIEWS::COLOUR::GET::now() -> Mark {
+  Mark mark = state().mark;
+  const Colour colour = trial();
+  if (!::alike(colour, mark.colour))
+    mark.mix = PHOTO::PALETTE::HSV::mix(colour, mark.mix);
+  mark.colour = colour;
+  return mark;
+}
+
+auto PHOTO::VIEWS::COLOUR::GET::first() -> const Mark & {
+  return state().first;
+}
+
+auto PHOTO::VIEWS::COLOUR::GET::differs() -> Flag {
+  return trial() != state().first.colour ||
+         state().mark.name != state().first.name;
+}
+
+auto PHOTO::VIEWS::COLOUR::GET::whole() -> Flag {
+  const Subject &subject = state().subject;
+  if (subject.kind != SWATCH) return true;
+  const PHOTO::PALETTE::Swatch stood = swatch(subject);
+  return ::held(subject) && ::alike(first().colour, colour(stood)) &&
+         stood.name == first().name;
+}
+
+auto PHOTO::VIEWS::COLOUR::GET::worn(Whole document)
+  -> PHOTO::PALETTE::Palette {
+  PHOTO::PALETTE::Palette palette = DOCUMENTS::GET::picture(document).palette;
+  const Subject &now = state().subject;
+  if (!state().stands || now.kind != SWATCH || now.document != document)
+    return palette;
+  if (!whole()) return palette;
+  palette.swatches[now.swatch] = PHOTO::PALETTE::swatch(trial());
+  palette.swatches[now.swatch].name = state().mark.name;
+  return palette;
+}
+
+auto PHOTO::VIEWS::COLOUR::GET::frames() -> Frames { return state().frames; }

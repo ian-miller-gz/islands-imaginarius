@@ -1,0 +1,38 @@
+style=styles.gui
+
+panel mix.panel style=clear clip=true x=1032 y=100 w=240 h=144
+  graph mix.square style=canvas x=8 y=6 w=148 h=104 clip=true roam=false
+    panel mix.square.hue style=dark x=0 y=0 w=148 h=104
+    image mix.square.white frame=colour.fade:0,0 x=0 y=0 w=148 h=104
+    image mix.square.black frame=colour.shade:0,0 x=0 y=0 w=148 h=104
+    panel mix.ring style=ring x=0 y=0 w=9 h=9
+      panel mix.ring.light style=ring.light x=1 y=1 w=7 h=7
+  graph mix.hue style=canvas x=162 y=6 w=16 h=104 clip=true roam=false
+    image mix.hue.ink frame=mix.hues:0,0 x=0 y=0 w=16 h=104
+    panel mix.hue.mark style=ring x=0 y=0 w=16 h=7
+      panel mix.hue.light style=ring.light x=1 y=1 w=14 h=5
+  label mix.h.name style=muted size=13 anchor=northeast x=-44 y=11 w=12 h=16
+  dial mix.h style=paper size=13 pad=4 anchor=northeast x=-6 y=6 w=34 h=22 least=0 most=359 steps=359 resting=0
+  label mix.s.name style=muted size=13 anchor=northeast x=-44 y=37 w=12 h=16
+  dial mix.s style=paper size=13 pad=4 anchor=northeast x=-6 y=32 w=34 h=22 least=0 most=100 steps=100 resting=0
+  label mix.b.name style=muted size=13 anchor=northeast x=-44 y=63 w=12 h=16
+  dial mix.b style=paper size=13 pad=4 anchor=northeast x=-6 y=58 w=34 h=22 least=0 most=100 steps=100 resting=0
+  field mix.hex style=paper size=13 pad=4 anchor=southwest x=8 y=-6 w=72 h=22
+  label mix.hex.hint visible=false
+  panel mix.pair style=paper.idle visible=false anchor=southwest x=86 y=-6 w=44 h=22
+    button mix.old style=reading x=2 y=2 w=20 h=18
+      image mix.old.clear frame=checker:0,0 x=0 y=0 w=20 h=18
+      panel mix.old.ink style=dark x=0 y=0 w=20 h=18
+    image mix.now.clear frame=checker:0,0 x=22 y=2 w=20 h=18
+    panel mix.now.ink style=dark x=22 y=2 w=20 h=18
+  label mix.old.hint visible=false
+  button mix.first style=hand anchor=southwest x=138 y=-6 w=22 h=22
+    image mix.first.clear frame=checker:0,0 x=2 y=2 w=18 h=18
+    panel mix.first.ink style=dark x=2 y=2 w=18 h=18
+  label mix.first.hint visible=false
+  button mix.second style=paper.idle anchor=southwest x=162 y=-6 w=22 h=22
+    image mix.second.clear frame=checker:0,0 x=2 y=2 w=18 h=18
+    panel mix.second.ink style=dark x=2 y=2 w=18 h=18
+  label mix.second.hint visible=false
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

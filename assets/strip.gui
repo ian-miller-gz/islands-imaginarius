@@ -1,0 +1,98 @@
+style=styles.gui
+
+panel strip.ground style=palette x=8 y=76 w=36 h=716
+  button strip.0 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.0.mark style=ink x=6 y=5 w=16 h=16
+    image strip.0.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.0.hint visible=false
+  button strip.1 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.1.mark style=ink x=6 y=5 w=16 h=16
+    image strip.1.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.1.hint visible=false
+  button strip.2 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.2.mark style=ink x=6 y=5 w=16 h=16
+    image strip.2.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.2.hint visible=false
+  button strip.3 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.3.mark style=ink x=6 y=5 w=16 h=16
+    image strip.3.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.3.hint visible=false
+  button strip.4 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.4.mark style=ink x=6 y=5 w=16 h=16
+    image strip.4.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.4.hint visible=false
+  button strip.5 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.5.mark style=ink x=6 y=5 w=16 h=16
+    image strip.5.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.5.hint visible=false
+  button strip.6 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.6.mark style=ink x=6 y=5 w=16 h=16
+    image strip.6.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.6.hint visible=false
+  button strip.7 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.7.mark style=ink x=6 y=5 w=16 h=16
+    image strip.7.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.7.hint visible=false
+  button strip.8 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.8.mark style=ink x=6 y=5 w=16 h=16
+    image strip.8.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.8.hint visible=false
+  button strip.9 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.9.mark style=ink x=6 y=5 w=16 h=16
+    image strip.9.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.9.hint visible=false
+  button strip.10 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.10.mark style=ink x=6 y=5 w=16 h=16
+    image strip.10.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.10.hint visible=false
+  button strip.11 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.11.mark style=ink x=6 y=5 w=16 h=16
+    image strip.11.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.11.hint visible=false
+  button strip.12 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.12.mark style=ink x=6 y=5 w=16 h=16
+    image strip.12.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.12.hint visible=false
+  button strip.13 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.13.mark style=ink x=6 y=5 w=16 h=16
+    image strip.13.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.13.hint visible=false
+  button strip.14 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.14.mark style=ink x=6 y=5 w=16 h=16
+    image strip.14.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.14.hint visible=false
+  button strip.15 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.15.mark style=ink x=6 y=5 w=16 h=16
+    image strip.15.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.15.hint visible=false
+  button strip.16 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.16.mark style=ink x=6 y=5 w=16 h=16
+    image strip.16.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.16.hint visible=false
+  button strip.17 style=entry visible=false x=4 y=4 w=28 h=26
+    image strip.17.mark style=ink x=6 y=5 w=16 h=16
+    image strip.17.more style=ink visible=false frame=mark.corner:0,0 x=12 y=10 w=16 h=16
+  label strip.17.hint visible=false
+  panel strip.rule.0 style=hairline visible=false x=4 y=0 w=28 h=0.5
+  panel strip.rule.1 style=hairline visible=false x=4 y=0 w=28 h=0.5
+  panel strip.rule.2 style=hairline visible=false x=4 y=0 w=28 h=0.5
+  panel strip.colours style=clear x=1 y=510 w=34 h=80
+    button strip.default style=entry x=0 y=0 w=17 h=17
+      image strip.default.mark style=ink frame=mark.default:0,0 x=0.5 y=0.5 w=16 h=16
+    label strip.default.hint visible=false
+    button strip.swap style=entry x=17 y=0 w=17 h=17
+      image strip.swap.mark style=ink frame=mark.swap:0,0 x=0.5 y=0.5 w=16 h=16
+    label strip.swap.hint visible=false
+    button strip.second style=paper.idle x=13 y=31 w=20 h=20
+      image strip.second.clear frame=checker:0,0 x=2 y=2 w=16 h=16
+      panel strip.second.ink style=dark x=2 y=2 w=16 h=16
+    label strip.second.hint visible=false
+    button strip.first style=paper.idle x=1 y=19 w=20 h=20
+      image strip.first.clear frame=checker:0,0 x=2 y=2 w=16 h=16
+      panel strip.first.ink style=dark x=2 y=2 w=16 h=16
+    label strip.first.hint visible=false
+    button strip.quick style=entry x=3 y=55 w=28 h=26
+      image strip.quick.mark style=ink frame=mark.quickmask:0,0 x=6 y=5 w=16 h=16
+    label strip.quick.hint visible=false
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

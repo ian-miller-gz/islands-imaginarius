@@ -1,0 +1,24 @@
+style=styles.gui
+
+panel fill.window style=clear x=0 y=0 w=240 h=200
+  label fill.with.name style=ink size=14 x=12 y=41 w=84 h=16
+  button fill.with style=paper x=100 y=36 w=128 h=24
+    label fill.with.value style=ink size=14 x=8 y=5 w=100 h=16
+    label fill.with.more style=muted size=14 x=112 y=5 w=12 h=16 text="▾"
+  label fill.with.hint visible=false
+  label fill.mode.name style=ink size=14 x=12 y=69 w=84 h=16
+  button fill.mode style=paper x=100 y=64 w=128 h=24
+    label fill.mode.value style=ink size=14 x=8 y=5 w=100 h=16
+    label fill.mode.more style=muted size=14 x=112 y=5 w=12 h=16 text="▾"
+  label fill.mode.hint visible=false
+  label fill.opacity.name style=ink size=14 x=12 y=97 w=84 h=16
+  dial fill.opacity.bar style=slider graphic=bar x=100 y=97 w=84 h=16 least=0 most=1
+  dial fill.opacity style=paper size=14 pad=4 x=192 y=92 w=36 h=24 resting=100
+  label fill.opacity.hint visible=false
+  dial fill.keep style=paper size=16 pad=6 x=12 y=125 w=22 h=22 graphic=true steps=1 least=0 most=1
+  label fill.keep.name style=ink size=14 x=42 y=129 w=186 h=16
+  label fill.keep.hint visible=false
+  button fill.cancel style=place size=14 x=76 y=160 w=72 h=28
+  button fill.apply style=call size=14 x=156 y=160 w=72 h=28
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

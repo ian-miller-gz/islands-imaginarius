@@ -1,0 +1,3 @@
+style=styles.gui
+
+panel options.plate.ground style=sheet x=8 y=40 w=1264 h=32

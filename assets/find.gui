@@ -1,0 +1,12 @@
+style=styles.gui
+
+panel find.window style=clear x=0 y=0 w=480 h=386
+  field find.text style=paper size=14 pad=6 x=8 y=34 w=464 h=28
+  label find.none style=muted size=14 visible=false x=14 y=74 w=452 h=16
+  list find.rows style=idle x=0 y=68 w=480 h=313 pitch=26 quick=true pattern=find.row
+panel find.row style=clear visible=false
+  label find.row.name style=ink size=14 x=14 y=5 w=300 h=16
+  label find.row.path style=muted size=13 x=200 y=5 w=300 h=16
+  label find.row.key style=muted size=13 anchor=northeast x=-14 y=5 w=0 h=16
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

@@ -1,0 +1,43 @@
+style=styles.gui
+
+panel start.sheet style=sheet x=0 y=0 w=400 h=300
+  button start.open style=call size=14 x=16 y=16 w=120 h=28
+  button start.new style=paper size=14 x=144 y=16 w=112 h=28
+  button start.sample style=paper size=14 x=264 y=16 w=120 h=28
+  panel start.line style=hairline visible=false x=16 y=58 w=368 h=1
+  label start.recent style=muted size=13 visible=false x=24 y=68 w=360 h=16
+  button start.0 style=entry visible=false x=16 y=92 w=368 h=26
+    label start.0.name style=ink size=14 x=8 y=5 w=156 h=16
+    label start.0.size style=muted size=12 x=172 y=6 w=80 h=16
+    label start.0.folder style=muted size=12 x=260 y=6 w=100 h=16
+  button start.1 style=entry visible=false x=16 y=118 w=368 h=26
+    label start.1.name style=ink size=14 x=8 y=5 w=156 h=16
+    label start.1.size style=muted size=12 x=172 y=6 w=80 h=16
+    label start.1.folder style=muted size=12 x=260 y=6 w=100 h=16
+  button start.2 style=entry visible=false x=16 y=144 w=368 h=26
+    label start.2.name style=ink size=14 x=8 y=5 w=156 h=16
+    label start.2.size style=muted size=12 x=172 y=6 w=80 h=16
+    label start.2.folder style=muted size=12 x=260 y=6 w=100 h=16
+  button start.3 style=entry visible=false x=16 y=170 w=368 h=26
+    label start.3.name style=ink size=14 x=8 y=5 w=156 h=16
+    label start.3.size style=muted size=12 x=172 y=6 w=80 h=16
+    label start.3.folder style=muted size=12 x=260 y=6 w=100 h=16
+  button start.4 style=entry visible=false x=16 y=196 w=368 h=26
+    label start.4.name style=ink size=14 x=8 y=5 w=156 h=16
+    label start.4.size style=muted size=12 x=172 y=6 w=80 h=16
+    label start.4.folder style=muted size=12 x=260 y=6 w=100 h=16
+  button start.5 style=entry visible=false x=16 y=222 w=368 h=26
+    label start.5.name style=ink size=14 x=8 y=5 w=156 h=16
+    label start.5.size style=muted size=12 x=172 y=6 w=80 h=16
+    label start.5.folder style=muted size=12 x=260 y=6 w=100 h=16
+  button start.6 style=entry visible=false x=16 y=248 w=368 h=26
+    label start.6.name style=ink size=14 x=8 y=5 w=156 h=16
+    label start.6.size style=muted size=12 x=172 y=6 w=80 h=16
+    label start.6.folder style=muted size=12 x=260 y=6 w=100 h=16
+  button start.7 style=entry visible=false x=16 y=274 w=368 h=26
+    label start.7.name style=ink size=14 x=8 y=5 w=156 h=16
+    label start.7.size style=muted size=12 x=172 y=6 w=80 h=16
+    label start.7.folder style=muted size=12 x=260 y=6 w=100 h=16
+  label start.drop style=muted size=13 x=16 y=58 w=368 h=16
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

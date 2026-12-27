@@ -1,0 +1,30 @@
+style=styles.gui
+
+panel resize.window style=clear x=0 y=0 w=280 h=270
+  label resize.width.name style=muted size=13 x=12 y=36 w=100 h=16
+  dial resize.width style=paper size=14 pad=6 x=12 y=54 w=108 h=26 least=1 most=16384 resting=64
+  label resize.height.name style=muted size=13 x=160 y=36 w=100 h=16
+  dial resize.height style=paper size=14 pad=6 x=160 y=54 w=108 h=26 least=1 most=16384 resting=64
+  button resize.linked style=selected x=127 y=54 w=26 h=26
+    image resize.linked.mark style=ink frame=mark.link:0,0 x=5 y=5 w=16 h=16
+  label resize.linked.hint visible=false
+  panel resize.unit.frame style=frame x=12 y=88 w=256 h=24
+  button resize.pixels style=selected size=13 x=12 y=88 w=128 h=24
+  button resize.percent style=word size=13 x=140 y=88 w=128 h=24
+  label resize.dots.name style=ink size=14 x=12 y=127 w=80 h=16
+  dial resize.dots style=paper size=14 pad=6 x=96 y=122 w=72 h=26 least=1 most=600 resting=72
+  label resize.dots.unit style=muted size=13 x=176 y=128 w=92 h=16
+  label resize.dots.hint visible=false
+  label resize.reading.name style=muted size=13 x=12 y=158 w=200 h=16
+  panel resize.reading.frame style=frame x=12 y=176 w=256 h=24
+  button resize.bicubic style=selected size=13 x=12 y=176 w=84 h=24
+  label resize.bicubic.hint visible=false
+  button resize.bilinear style=word size=13 x=96 y=176 w=88 h=24
+  label resize.bilinear.hint visible=false
+  button resize.nearest style=word size=13 x=184 y=176 w=84 h=24
+  label resize.nearest.hint visible=false
+  label resize.area style=muted size=13 x=12 y=208 w=256 h=16
+  button resize.cancel style=place size=14 x=116 y=230 w=72 h=28
+  button resize.apply style=call size=14 x=196 y=230 w=72 h=28
+panel tip style=clear visible=false z=19 anchor=northwest x=0 y=0 w=280 h=24
+  label tip.label style=clear size=14 x=8 y=4 w=264 h=16 wrap=60

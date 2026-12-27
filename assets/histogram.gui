@@ -1,0 +1,4 @@
+style=styles.gui
+
+panel tones.panel style=clear clip=true x=1032 y=100 w=240 h=144
+  panel tones.body style=clear x=0 y=0 w=240 h=144
