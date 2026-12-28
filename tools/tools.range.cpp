@@ -13,7 +13,7 @@ using namespace PHOTO::PICTURE;
 using TOOLS::RANGE::Rule;
 
 constexpr Whole LEVELS = 256;
-constexpr Integer FULL = PALETTE::WHOLE;
+constexpr Wide FULL = PALETTE::WHOLE;
 using Table = std::array<Channel, LEVELS>;
 
 struct Likeness {
@@ -23,9 +23,9 @@ struct Likeness {
 auto beyond(Channel low, Channel high) -> Table {
   Table table;
   for (Whole at = 0; at < LEVELS; ++at) {
-    const Integer level = Integer(at);
-    table[at] = Channel(
-      std::max({Integer(low) - level, level - Integer(high), Integer{0}}));
+    const Wide level = Wide(at);
+    table[at] =
+      Channel(std::max({Wide(low) - level, level - Wide(high), Wide{0}}));
   }
   return table;
 }

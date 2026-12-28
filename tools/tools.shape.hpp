@@ -4,7 +4,7 @@
 
 namespace PHOTO::TOOLS::SHAPE {
 
-constexpr Integer FAR = 16383;
+constexpr Wide FAR = 16383;
 
 struct Rule {
   Flag even = false;
@@ -13,7 +13,7 @@ struct Rule {
 };
 
 struct Box {
-  Integer x = 0, y = 0;
+  Wide x = 0, y = 0;
   Whole w = 1, h = 1;
   auto operator==(const Box &) const -> Flag = default;
 };

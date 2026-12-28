@@ -30,7 +30,7 @@ auto PHOTO::VIEWPORT::held(Float scale) -> Float {
   return scale > LEAST ? std::min(scale, MOST) : LEAST;
 }
 
-auto PHOTO::VIEWPORT::stepped(Float scale, Integer turns) -> Float {
+auto PHOTO::VIEWPORT::stepped(Float scale, Wide turns) -> Float {
   Float now = held(scale);
   for (; turns > 0 && now < MOST; --turns) now = ::up(now);
   for (; turns < 0 && now > LEAST; ++turns) now = ::down(now);

@@ -24,8 +24,9 @@ auto longest(const PHOTO::SHEET::Field &field) -> Whole {
   Whole longest = 0;
   for (const Float one : {-::FINEST, ::FINEST, field.least, field.most}) {
     const Float held = std::min(std::max(one, field.least), field.most);
-    const double cut = field.places == 0 ? Float(Integer(held)) : held;
-    longest = std::max(longest, PHOTO::SHEET::written(field, Float(cut)).size());
+    const double cut = field.places == 0 ? Float(Wide(held)) : held;
+    longest =
+      std::max(longest, PHOTO::SHEET::written(field, Float(cut)).size());
   }
   return longest;
 }

@@ -15,11 +15,11 @@ using TRIAL::View;
 constexpr Float SOON = 0.04f;
 constexpr Whole COARSER = 2;
 
-auto grown(const Window &window, Size size, Integer by) -> Window {
-  const auto held = [&](Integer x, Integer y) {
+auto grown(const Window &window, Size size, Wide by) -> Window {
+  const auto held = [&](Wide x, Wide y) {
     return Cell{
-      std::clamp(x, Integer{0}, Integer(size.w)),
-      std::clamp(y, Integer{0}, Integer(size.h))};
+      std::clamp(x, Wide{0}, Wide(size.w)),
+      std::clamp(y, Wide{0}, Wide(size.h))};
   };
   return {
     held(window.from.x - by, window.from.y - by),
@@ -32,7 +32,7 @@ auto holds(const Window &one, const Window &other) -> Flag {
 }
 
 auto coarse(const Sight &sight, Size size, Whole by) -> Sight {
-  const Integer block = Integer(Whole{1} << by);
+  const Wide block = Wide(Whole{1} << by);
   const auto &[from, to] = sight.window;
   const Window window{
     {from.x / block, from.y / block}, {to.x / block + 1, to.y / block + 1}};
@@ -83,7 +83,7 @@ auto PHOTO::VIEWS::TRIAL::wanted(Whole region) -> std::optional<Bake> {
     return std::nullopt;
   if (::cost(sight, size) <= ::SOON)
     sight.window = ::grown(
-      sight.window, COMPOSITE::halved(size, sight.level), Integer(SIDE) / 2);
+      sight.window, COMPOSITE::halved(size, sight.level), Wide(SIDE) / 2);
   else if (!fresh && sight.level + ::COARSER <= COMPOSITE::HALVES)
     sight = ::coarse(sight, size, ::COARSER);
   const Bake bake{

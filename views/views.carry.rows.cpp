@@ -25,8 +25,7 @@ auto named(const CARRY::Rack &rack, Whole place) -> String {
 
 }  // namespace
 
-auto PHOTO::VIEWS::CARRY::slots(const Rack &rack, Whole first)
-  -> Vector<Slot> {
+auto PHOTO::VIEWS::CARRY::slots(const Rack &rack, Whole first) -> Vector<Slot> {
   const Whole window = GUI::GET::window(rack.document, rack.list);
   const Whole before = first * rack.across, room = window * rack.across;
   Vector<Slot> places;
@@ -39,7 +38,7 @@ auto PHOTO::VIEWS::CARRY::followed(
   const Rack &rack, TOOLS::CARRY::Pace &pace, TOOLS::CARRY::Point at) -> Whole {
   const Whole first = GUI::GET::first(rack.document, rack.list);
   if (rack.closed) return first;
-  const Integer by = TOOLS::CARRY::scrolled(
+  const Wide by = TOOLS::CARRY::scrolled(
     pace, VIEWS::GET::seconds(), ::slot(rack.document, rack.list),
     GUI::GET::pitch(rack.document, rack.list), at);
   if (by == 0) return first;

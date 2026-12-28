@@ -19,7 +19,7 @@ struct Held {
   Whole place = NONE;
   Tile tile;
 
-  auto at(Integer x, Integer y) -> Colour {
+  auto at(Wide x, Wide y) -> Colour {
     const Cell cell = {x + from.by.x, y + from.by.y};
     const Whole now = seat(from.size, cell);
     if (now == NONE) return {};
@@ -76,7 +76,7 @@ auto PHOTO::TOOLS::CLONE::looked(
   const Float north = look.at.y - look.wide / 2 + step / 2;
   Vector<Byte> made(side * side * ::BYTES);
   ::Held held{from, NONE, nullptr};
-  const auto cell = [](Float at) { return Integer(std::floor(at)); };
+  const auto cell = [](Float at) { return Wide(std::floor(at)); };
   for (Whole at = 0; at < side * side; ++at) {
     if (tip[at] == 0) continue;
     const Float x = west + Float(at % side) * unit;

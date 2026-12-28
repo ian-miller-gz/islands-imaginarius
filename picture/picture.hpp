@@ -13,7 +13,7 @@ struct Piece {
   Tiles tiles;
   Selection mask;
   Whole layer = 0;
-  Integer x = 0, y = 0;
+  Wide x = 0, y = 0;
   Flag flipped = false;
   Whole quarters = 0, scale = 1;
   Flag cover = false;

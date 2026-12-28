@@ -10,7 +10,7 @@ constexpr STRING::Hot ACT = "act.place";
 struct Placed {
   Whole document = 0;
   Whole layers = 0;
-  FILE::Answer answer = FILE::DONE;
+  FILING::Answer answer = FILING::DONE;
   Flag full = false;
 };
 

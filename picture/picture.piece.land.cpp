@@ -69,8 +69,7 @@ auto PHOTO::PICTURE::PIECE::begin(const Picture &picture) -> Work {
   if (!picture.piece) return work;
   const auto [x, y] = corner(*picture.piece);
   const auto [w, h] = size(*picture.piece);
-  work.all =
-    BEYOND::room({{x, y}, {x + Integer(w), y + Integer(h)}}, picture.size);
+  work.all = BEYOND::room({{x, y}, {x + Wide(w), y + Wide(h)}}, picture.size);
   ::widened(work);
   work.reached = reached(*work.wide.piece, work.wide.size);
   return work;

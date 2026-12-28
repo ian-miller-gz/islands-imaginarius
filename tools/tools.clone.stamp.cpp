@@ -16,6 +16,6 @@ auto PHOTO::TOOLS::CLONE::stamped(const STROKE::Tip &tip, Whole side)
   const Cover cover = STROKE::covered(trail);
   Vector<Channel> made(side * side);
   for (Whole at = 0; at < made.size(); ++at)
-    made[at] = coverage(cover, {Integer(at % side), Integer(at / side)});
+    made[at] = coverage(cover, {Wide(at % side), Wide(at / side)});
   return made;
 }

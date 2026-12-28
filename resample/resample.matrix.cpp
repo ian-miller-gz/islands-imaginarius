@@ -58,7 +58,7 @@ auto PHOTO::RESAMPLE::turn(double degrees) -> Matrix {
   const double quarters = std::round(degrees / 90);
   const double angle = (degrees - quarters * 90) * std::numbers::pi / 180;
   double x = std::cos(angle), y = std::sin(angle);
-  for (Integer left = (Integer(quarters) % 4 + 4) % 4; left > 0; --left)
+  for (Wide left = (Wide(quarters) % 4 + 4) % 4; left > 0; --left)
     x = -std::exchange(y, x);
   return {{x, -y, 0, y, x, 0, 0, 0, 1}};
 }

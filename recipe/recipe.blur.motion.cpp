@@ -17,7 +17,7 @@ auto level(const Spot &way, double length) -> Way {
       return {
         length, 0, pixel.y - pixel.x * slope, pixel.x - half, pixel.x + half};
     },
-    .stem = [=](Whole, Integer place) -> Stem {
+    .stem = [=](Whole, Wide place) -> Stem {
       return {{double(place), double(place) * slope}, {0, 1}};
     }};
 }
@@ -29,7 +29,7 @@ auto steep(const Spot &way, double length) -> Way {
       return {
         length, 0, pixel.x - pixel.y * slope, pixel.y - half, pixel.y + half};
     },
-    .stem = [=](Whole, Integer place) -> Stem {
+    .stem = [=](Whole, Wide place) -> Stem {
       return {{double(place) * slope, double(place)}, {1, 0}};
     }};
 }

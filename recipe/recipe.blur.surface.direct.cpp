@@ -33,19 +33,19 @@ void add(const Rows &rows, Float width, Sums &sums) {
 auto PHOTO::RECIPE::SURFACE::direct(
   const Source &from, const Reach &reach, const PICTURE::Window &window)
   -> Vector<Float> {
-  const Integer radius = Integer(std::lround(reach.radius));
-  const Integer wide = from.window.to.x - from.window.from.x;
+  const Wide radius = Wide(std::llround(reach.radius));
+  const Wide wide = from.window.to.x - from.window.from.x;
   const Whole across = Whole(window.to.x - window.from.x);
   Vector<Float> made;
-  for (Integer y = window.from.y; y < window.to.y; ++y) {
+  for (Wide y = window.from.y; y < window.to.y; ++y) {
     Sums sums(across);
-    const Integer here =
+    const Wide here =
       (y - from.window.from.y) * wide + window.from.x - from.window.from.x;
     const Float *level = from.levels.data() + here;
     const Float *alpha = from.alpha.data() + here;
-    for (Integer down = -radius; down <= radius; ++down)
-      for (Integer at = -radius; at <= radius; ++at) {
-        const Integer step = down * wide + at;
+    for (Wide down = -radius; down <= radius; ++down)
+      for (Wide at = -radius; at <= radius; ++at) {
+        const Wide step = down * wide + at;
         ::add({level, level + step, alpha + step}, reach.width, sums);
       }
     for (Whole at = 0; at < across; ++at)

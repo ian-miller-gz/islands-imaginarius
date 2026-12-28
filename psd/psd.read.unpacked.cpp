@@ -78,7 +78,7 @@ auto PHOTO::PSD::unpacked(
   Body lengths = packed.counts;
   Body bytes = packed.method >= ZIP ? body(rows) : packed.bytes;
   Bytes room(wide);
-  for (Integer y = packed.room.from.y; y < seen.to.y; ++y) {
+  for (Wide y = packed.room.from.y; y < seen.to.y; ++y) {
     const Flag runs = packed.method == RUNS;
     const Body row = part(bytes, runs ? whole(lengths, ::SHORT) : wide);
     if (!row.good || !lengths.good) return false;

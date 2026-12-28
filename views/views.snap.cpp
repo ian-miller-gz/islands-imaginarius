@@ -4,9 +4,9 @@
 namespace {
 using namespace PHOTO;
 using namespace PHOTO::VIEWS;
-using VIEWPORT::Point;
 using PHOTO::RULER::SNAP::Caught;
 using PHOTO::RULER::SNAP::Lines;
+using VIEWPORT::Point;
 
 constexpr Float HALF = 0.5f;
 
@@ -34,9 +34,8 @@ auto by(Point place, const Met &met) -> Point {
   return {place.x + met.across.by, place.y + met.down.by};
 }
 
-auto edges(Integer from, Integer to, Float by) -> Vector<Float> {
-  return {
-    Float(from) + by, Float(from + to) * ::HALF + by, Float(to) + by};
+auto edges(Wide from, Wide to, Float by) -> Vector<Float> {
+  return {Float(from) + by, Float(from + to) * ::HALF + by, Float(to) + by};
 }
 
 }  // namespace
@@ -52,8 +51,7 @@ auto PHOTO::VIEWS::SNAP::moved(
 }
 
 auto PHOTO::VIEWS::SNAP::at(
-  Whole region, Point place, const Vector<Whole> &besides, Ways ways)
-  -> Point {
+  Whole region, Point place, const Vector<Whole> &besides, Ways ways) -> Point {
   return ::by(place, ::caught({region, besides}, ways, {place.x}, {place.y}));
 }
 
@@ -68,7 +66,7 @@ auto PHOTO::VIEWS::SNAP::cell(Whole region, Point place, Point other)
 auto PHOTO::VIEWS::SNAP::guided(Whole region, Point place, Flag upright)
   -> Point {
   return ::by(
-    place, ::caught(
-             {region, {}, false}, upright ? ACROSS : DOWN, {place.x},
-             {place.y}));
+    place,
+    ::caught(
+      {region, {}, false}, upright ? ACROSS : DOWN, {place.x}, {place.y}));
 }

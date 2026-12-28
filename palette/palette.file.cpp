@@ -26,13 +26,13 @@ auto lines(const Vector<Byte> &bytes) -> Vector<String> {
   return lines;
 }
 
-auto shown(const Vector<String> &lines, const HEX::Read &read) -> FILE::Form {
-  if (GPL::met(lines)) return FILE::GPL;
+auto shown(const Vector<String> &lines, const HEX::Read &read) -> FILING::Form {
+  if (GPL::met(lines)) return FILING::GPL;
   const Whole found = read.swatches.size();
-  return found > 0 && found >= read.passed ? FILE::HEX : FILE::NEITHER;
+  return found > 0 && found >= read.passed ? FILING::HEX : FILING::NEITHER;
 }
 
-auto held(FILE::Read read, const String &stem) -> FILE::Read {
+auto held(FILING::Read read, const String &stem) -> FILING::Read {
   Vector<Swatch> &swatches = read.palette.swatches;
   if (swatches.empty()) return {};
   if (swatches.size() > MOST) {
@@ -45,12 +45,12 @@ auto held(FILE::Read read, const String &stem) -> FILE::Read {
 
 }  // namespace
 
-auto PHOTO::PALETTE::FILE::form(const Vector<Byte> &bytes) -> Form {
+auto PHOTO::PALETTE::FILING::form(const Vector<Byte> &bytes) -> Form {
   const Vector<String> lines = ::lines(bytes);
   return ::shown(lines, PALETTE::HEX::listed(lines));
 }
 
-auto PHOTO::PALETTE::FILE::read(const Vector<Byte> &bytes, const String &stem)
+auto PHOTO::PALETTE::FILING::read(const Vector<Byte> &bytes, const String &stem)
   -> Read {
   const Vector<String> lines = ::lines(bytes);
   PALETTE::HEX::Read hex = PALETTE::HEX::listed(lines);
@@ -62,13 +62,13 @@ auto PHOTO::PALETTE::FILE::read(const Vector<Byte> &bytes, const String &stem)
   return ::held({std::move(gpl.palette), form, gpl.passed}, stem);
 }
 
-auto PHOTO::PALETTE::FILE::written(const Palette &palette, Form form)
+auto PHOTO::PALETTE::FILING::written(const Palette &palette, Form form)
   -> String {
   if (form == HEX) return PALETTE::HEX::written(palette);
   return form == GPL ? PALETTE::GPL::written(palette) : String();
 }
 
-auto PHOTO::PALETTE::FILE::normal(const Palette &palette) -> Palette {
+auto PHOTO::PALETTE::FILING::normal(const Palette &palette) -> Palette {
   const String text = written(palette, GPL);
   return read({text.begin(), text.end()}, {}).palette;
 }

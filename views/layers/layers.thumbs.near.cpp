@@ -29,11 +29,11 @@ auto level(const Slot &slot) -> Whole {
 }
 
 auto halved(const Window &window, Whole level, PICTURE::Size size) -> Window {
-  const Integer up = (Integer(1) << level) - 1;
+  const Wide up = (Wide(1) << level) - 1;
   return {
     {window.from.x >> level, window.from.y >> level},
-    {std::min<Integer>((window.to.x + up) >> level, size.w),
-     std::min<Integer>((window.to.y + up) >> level, size.h)}};
+    {std::min<Wide>((window.to.x + up) >> level, size.w),
+     std::min<Wide>((window.to.y + up) >> level, size.h)}};
 }
 
 }  // namespace

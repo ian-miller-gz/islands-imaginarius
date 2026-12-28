@@ -10,15 +10,15 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer STEP = SIDE;
+constexpr Wide STEP = SIDE;
 constexpr Colour OPAQUE = {0, 0, 0, PALETTE::WHOLE};
 
 void copied(const Pixels &source, Cell by, Pixels &made) {
-  const Integer west = std::max<Integer>(by.x, 0);
-  const Integer wide = ::STEP - std::max(by.x, -by.x);
-  const Integer north = std::max<Integer>(by.y, 0);
-  const Integer south = std::min(::STEP, ::STEP + by.y);
-  for (Integer y = north; y < south; ++y)
+  const Wide west = std::max<Wide>(by.x, 0);
+  const Wide wide = ::STEP - std::max(by.x, -by.x);
+  const Wide north = std::max<Wide>(by.y, 0);
+  const Wide south = std::min(::STEP, ::STEP + by.y);
+  for (Wide y = north; y < south; ++y)
     std::copy_n(
       source.begin() + (y - by.y) * ::STEP + west - by.x, wide,
       made.begin() + y * ::STEP + west);

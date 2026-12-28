@@ -6,7 +6,7 @@
 
 namespace PHOTO::SAMPLE {
 
-constexpr Integer REACH = 5;
+constexpr Wide REACH = 5;
 constexpr Float SLIM = 0.165f;
 constexpr Whole RIDGES = 3, ROWS = 2;
 constexpr Float SHORE = 0.735f;
@@ -55,7 +55,7 @@ auto trees(const Scene &scene, Point at) -> Light;
 
 auto edged(const Scene &scene, Point at) -> Float;
 
-auto chance(Integer x, Integer y) -> Float;
+auto chance(Wide x, Wide y) -> Float;
 
 auto cloudy(Float x, Float y) -> Float;
 

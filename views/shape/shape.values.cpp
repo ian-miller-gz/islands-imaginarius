@@ -15,7 +15,7 @@ constexpr Whole COLOURS = BYTE * BYTE * BYTE * BYTE - 1;
 auto packed(const Float *from) -> Whole {
   Whole number = 0;
   for (Whole part = 0; part < PARTS; ++part)
-    number = number * BYTE + Whole(std::lround(from[part]));
+    number = number * BYTE + Whole(std::llround(from[part]));
   return number;
 }
 
@@ -41,7 +41,7 @@ struct Kept {
       if (field.id == std::string_view("fill")) continue;
       Float *value = values.data() + SHEET::place(sheet, at, 0, values);
       const Flag colour = field.kind == SHEET::COLOUR;
-      Whole number = colour ? ::packed(value) : Whole(std::lround(*value));
+      Whole number = colour ? ::packed(value) : Whole(std::llround(*value));
       visit(field.id, number, Whole(field.least), ::most(field));
       if (colour)
         ::spread(number, value);

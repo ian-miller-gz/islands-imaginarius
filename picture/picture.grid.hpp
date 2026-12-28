@@ -20,7 +20,7 @@ struct Size {
 auto fits(Size size) -> Flag;
 
 struct Cell {
-  Integer x = 0, y = 0;
+  Wide x = 0, y = 0;
   auto operator==(const Cell &) const -> Flag = default;
 };
 
@@ -43,7 +43,7 @@ constexpr auto full() -> Rows {
 }
 constexpr Rows FULL = full();
 
-auto floored(Integer value, Integer by) -> Integer;
+auto floored(Wide value, Wide by) -> Wide;
 
 auto across(Size size) -> Whole;
 

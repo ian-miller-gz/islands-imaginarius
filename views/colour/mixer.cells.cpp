@@ -19,33 +19,33 @@ struct Cell {
   STRING::Hot id = "";
   Float Mix::*part = nullptr;
   Float whole = HSV::HUNDRED;
-  Integer most = Integer(HSV::HUNDRED);
+  Wide most = Wide(HSV::HUNDRED);
 };
 constexpr Cell CELLED[] = {
-  {"mix.h", &Mix::hue, 1.0f, Integer(HSV::ROUND) - 1},
+  {"mix.h", &Mix::hue, 1.0f, Wide(HSV::ROUND) - 1},
   {"mix.s", &Mix::saturation},
   {"mix.b", &Mix::value}};
 
-auto told(const Cell &cell, const Mix &mix) -> Integer {
-  if (cell.part == &Mix::hue) return Integer(HSV::degrees(mix));
-  return Integer(HSV::percent(mix.*cell.part));
+auto told(const Cell &cell, const Mix &mix) -> Wide {
+  if (cell.part == &Mix::hue) return Wide(HSV::degrees(mix));
+  return Wide(HSV::percent(mix.*cell.part));
 }
 
-auto given(GUI::Handle page, const Cell &cell, Integer stood) -> Integer {
-  Integer number = stood;
+auto given(GUI::Handle page, const Cell &cell, Wide stood) -> Wide {
+  Wide number = stood;
   if (GUI::GET::dialled(page, cell.id) && !MIXER::pull().deaf)
-    number = Integer(std::lround(GUI::GET::value(page, cell.id)));
+    number = Wide(std::llround(GUI::GET::value(page, cell.id)));
   if (MIXER::typed(page, cell.id))
     number = STRING::number<Integer>(
       STRING::trim(String(GUI::GET::text(page, cell.id))), stood);
-  return std::clamp<Integer>(number, 0, cell.most);
+  return std::clamp<Wide>(number, 0, cell.most);
 }
 
 void numbered(GUI::Handle page, Kind hand) {
   for (const Cell &cell : ::CELLED) {
     Mix mix = COLOUR::GET::mix(hand);
-    const Integer stood = ::told(cell, mix);
-    const Integer number = ::given(page, cell, stood);
+    const Wide stood = ::told(cell, mix);
+    const Wide number = ::given(page, cell, stood);
     if (number == stood) continue;
     mix.*cell.part = Float(number) / cell.whole;
     COLOUR::mix(hand, mix);
@@ -78,6 +78,4 @@ void shown(GUI::Handle page) {
 
 }  // namespace
 
-auto PHOTO::VIEWS::COLOUR::MIXER::cells() -> Part {
-  return {::taken, ::shown};
-}
+auto PHOTO::VIEWS::COLOUR::MIXER::cells() -> Part { return {::taken, ::shown}; }

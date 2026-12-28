@@ -20,7 +20,7 @@ auto able() -> Flag {
 }
 
 template <Act ACT, const STRING::Hot &NAME>
-auto open() -> Flag {
+auto opened() -> Flag {
   return MODIFY::begin(ACT, NAME);
 }
 
@@ -41,14 +41,14 @@ auto pixels() -> SHEET::Field {
 const Row ROWS[] = {
   {"border",
    ::WIDE,
-   ::open<BORDER, ::WIDE>,
+   ::opened<BORDER, ::WIDE>,
    {.id = "width", .least = 1, .most = 200, .resting = 5, .bend = 2}},
-  {"smooth", ::EVEN, ::open<SMOOTH, ::EVEN>, ::pixels()},
-  {"expand", ::MORE, ::open<EXPAND, ::MORE>, ::pixels()},
-  {"contract", ::LESS, ::open<CONTRACT, ::LESS>, ::pixels()},
+  {"smooth", ::EVEN, ::opened<SMOOTH, ::EVEN>, ::pixels()},
+  {"expand", ::MORE, ::opened<EXPAND, ::MORE>, ::pixels()},
+  {"contract", ::LESS, ::opened<CONTRACT, ::LESS>, ::pixels()},
   {"feather",
    ::SOFT,
-   ::open<FEATHER, ::SOFT>,
+   ::opened<FEATHER, ::SOFT>,
    {.id = "radius",
     .least = 0.1f,
     .most = 1000,

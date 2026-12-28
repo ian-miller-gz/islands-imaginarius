@@ -15,7 +15,7 @@ struct Pair {
   Float share = 0;
 };
 
-auto pair(Integer at, Integer from, Whole count, Whole shrink) -> Pair {
+auto pair(Wide at, Wide from, Whole count, Whole shrink) -> Pair {
   const Float place = (Float(at) + 0.5f) / Float(shrink) - 0.5f - Float(from);
   const Float held = std::clamp(place, 0.0f, Float(count - 1));
   const Whole one = Whole(held);
@@ -27,17 +27,17 @@ auto byte(Float level) -> Channel { return Channel(level / ::LEVEL + 0.5f); }
 }  // namespace
 
 void PHOTO::TOOLS::MODIFY::enlarged(
-  const Plane &plane, Integer y, Integer from, Integer to, Channel *row) {
+  const Plane &plane, Wide y, Wide from, Wide to, Channel *row) {
   const PICTURE::Cell corner = plane.window.from;
   const Pair down = ::pair(y, corner.y, plane.high, plane.shrink);
   const std::int32_t *top = plane.cells.data() + down.one * plane.wide;
   const std::int32_t *foot = plane.cells.data() + down.other * plane.wide;
   if (plane.shrink == 1) {
-    for (Integer x = from; x < to; ++x)
+    for (Wide x = from; x < to; ++x)
       row[x - from] = ::byte(Float(top[x - corner.x]));
     return;
   }
-  for (Integer x = from; x < to; ++x) {
+  for (Wide x = from; x < to; ++x) {
     const Pair at = ::pair(x, corner.x, plane.wide, plane.shrink);
     const auto mixed = [&](const std::int32_t *line) {
       return Float(line[at.one]) * (1.0f - at.share) +

@@ -25,8 +25,7 @@ struct Slab {
 
 auto widened(const Cover &cover, Float reach) -> Window;
 
-void read(
-  const Cover &cover, Integer y, Integer from, Integer to, Channel *row);
+void read(const Cover &cover, Wide y, Wide from, Wide to, Channel *row);
 
 auto opened(
   const Cover &cover, const Window &window, Float gain, const Share &share,
@@ -40,11 +39,9 @@ void boxed(Slab &slab, Whole width, Flag mean);
 
 void weighed(Slab &slab, const Vector<Float> &weights);
 
-void enlarged(
-  const Plane &plane, Integer y, Integer from, Integer to, Channel *row);
+void enlarged(const Plane &plane, Wide y, Wide from, Wide to, Channel *row);
 
-using Tone =
-  std::function<void(Integer y, Integer from, Integer to, Channel *row)>;
+using Tone = std::function<void(Wide y, Wide from, Wide to, Channel *row)>;
 
 auto laid(
   const Cover &cover, const Window &window, const Tone &tone,

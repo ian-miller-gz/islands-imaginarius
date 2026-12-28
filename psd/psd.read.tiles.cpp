@@ -12,14 +12,14 @@ using PSD::Plane;
 
 template <typename Each>
 void walked(Size size, const Window &seen, Whole tile, const Each &each) {
-  const Integer side = SIDE;
+  const Wide side = SIDE;
   const Cell at = corner(size, tile);
-  const Integer west = std::max(at.x, seen.from.x);
-  const Integer east = std::min(at.x + side, seen.to.x);
-  const Integer south = std::min(at.y + side, seen.to.y);
-  const Integer wide = seen.to.x - seen.from.x;
-  for (Integer y = std::max(at.y, seen.from.y); y < south; ++y)
-    for (Integer x = west; x < east; ++x)
+  const Wide west = std::max(at.x, seen.from.x);
+  const Wide east = std::min(at.x + side, seen.to.x);
+  const Wide south = std::min(at.y + side, seen.to.y);
+  const Wide wide = seen.to.x - seen.from.x;
+  for (Wide y = std::max(at.y, seen.from.y); y < south; ++y)
+    for (Wide x = west; x < east; ++x)
       each(
         Whole((y - at.y) * side + x - at.x),
         Whole((y - seen.from.y) * wide + x - seen.from.x));

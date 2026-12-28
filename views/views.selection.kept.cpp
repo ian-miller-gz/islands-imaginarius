@@ -26,7 +26,7 @@ void told(const DOCUMENTS::Told &told) {
   if (edit.kind != PICTURE::FRAMED || found == ::kept.end()) return;
   if (!PICTURE::FRAME::cut(edit)) return void(::kept.erase(found));
   const Flag back = told.way == DOCUMENTS::UNDONE;
-  const Integer sign = back ? 1 : -1;
+  const Wide sign = back ? 1 : -1;
   auto &[whole, at, cut] = found->second;
   at = {at.x + sign * edit.corner.x, at.y + sign * edit.corner.y};
   const PICTURE::Size size = (back ? edit.before : edit.after).size;
@@ -55,9 +55,9 @@ void PHOTO::VIEWS::SELECTION::none(Whole document) {
   Picture after = picture;
   after.selection = nullptr;
   const DOCUMENTS::Answer answer = DOCUMENTS::apply(
-    document, PICTURE::edit(
-                PICTURE::SELECTED, picture, std::move(after),
-                "act.select.none"));
+    document,
+    PICTURE::edit(
+      PICTURE::SELECTED, picture, std::move(after), "act.select.none"));
   if (before && answer == DOCUMENTS::LAID)
     ::kept.insert_or_assign(document, Kept{before, {}, before});
 }
@@ -73,8 +73,7 @@ void PHOTO::VIEWS::SELECTION::rest(Whole document) {
 void PHOTO::VIEWS::SELECTION::last(Whole document) {
   const PICTURE::Selection before = GET::last(document);
   if (!before || DOCUMENTS::GET::picture(document).selection) return;
-  if (vacant(document))
-    take(document, *before, SELECT::NEW, "act.select.last");
+  if (vacant(document)) take(document, *before, SELECT::NEW, "act.select.last");
 }
 
 auto PHOTO::VIEWS::SELECTION::GET::last(Whole document) -> PICTURE::Selection {

@@ -9,9 +9,9 @@
 namespace {
 using namespace PHOTO;
 using namespace PHOTO::VIEWS;
-using VALUES::Row;
 using PHOTO::PALETTE::Channel;
 using PHOTO::PALETTE::Colour;
+using VALUES::Row;
 
 constexpr Whole PARTS = 4;
 
@@ -25,7 +25,7 @@ Lent lent;
 auto standing(const Row &row) -> Colour {
   const Float *from = &VALUES::value(row);
   const auto part = [from](Whole at) {
-    return Channel(std::lround(from[at]));
+    return Channel(std::llround(from[at]));
   };
   return {part(0), part(1), part(2), part(3)};
 }
@@ -53,8 +53,8 @@ auto mixed(const Row &row) -> VALUES::Told {
   const auto given = std::exchange(::lent.colour, {});
   const Flag other = given && *given != ::standing(row);
   if (other) ::put(row, *given);
-  const Flag open = COLOUR::GET::standing() &&
-                    COLOUR::GET::subject().kind == COLOUR::GIVEN;
+  const Flag open =
+    COLOUR::GET::standing() && COLOUR::GET::subject().kind == COLOUR::GIVEN;
   if (!open) return ::lent.stands = false, VALUES::SET;
   return other ? VALUES::PULLED : VALUES::STILL;
 }

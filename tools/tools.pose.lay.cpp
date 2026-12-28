@@ -36,8 +36,8 @@ auto over(const Tile &made, const Tile &under) -> Tile {
 }
 
 auto back(const Lay &lay) -> Cell {
-  const Integer half = Integer(1) << lay.level;
-  const auto near = [&](Integer by) { return -floored(by + half / 2, half); };
+  const Wide half = Wide(1) << lay.level;
+  const auto near = [&](Wide by) { return -floored(by + half / 2, half); };
   const auto &[x, y] = lay.held.from;
   return {near(x + lay.lie.by->x), near(y + lay.lie.by->y)};
 }

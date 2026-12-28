@@ -15,7 +15,7 @@ constexpr Whole FEWEST = 3;
 constexpr double HALF = 0.5;
 
 struct Side {
-  Integer from = 0, to = 0;
+  Wide from = 0, to = 0;
 };
 
 auto side(const Window &window, ALIGN::Axis axis) -> Side {
@@ -23,15 +23,16 @@ auto side(const Window &window, ALIGN::Axis axis) -> Side {
   return axis == ALIGN::ACROSS ? Side{from.x, to.x} : Side{from.y, to.y};
 }
 
-auto along(Integer by, ALIGN::Axis axis) -> Cell {
+auto along(Wide by, ALIGN::Axis axis) -> Cell {
   return axis == ALIGN::ACROSS ? Cell{by, 0} : Cell{0, by};
 }
 
-auto way(const Side &box, const Side &frame, Whole place) -> Integer {
+auto way(const Side &box, const Side &frame, Whole place) -> Wide {
   if (place == 0) return frame.from - box.from;
   if (place == 2) return frame.to - box.to;
-  return Integer(std::floor(
-    double(frame.from + frame.to - box.from - box.to) * ::HALF + ::HALF));
+  return Wide(
+    std::floor(
+      double(frame.from + frame.to - box.from - box.to) * ::HALF + ::HALF));
 }
 
 void moved(Vector<Shift> &shifts, const Box &box, Cell by) {
@@ -46,8 +47,7 @@ auto PHOTO::ALIGN::aligned(
   const Whole place = Whole(edge) % Whole(TOP);
   Vector<Shift> shifts;
   for (const Box &box : boxes) {
-    const Integer by =
-      ::way(::side(box.window, axis), ::side(frame, axis), place);
+    const Wide by = ::way(::side(box.window, axis), ::side(frame, axis), place);
     ::moved(shifts, box, ::along(by, axis));
   }
   return shifts;
@@ -61,17 +61,17 @@ auto PHOTO::ALIGN::distributed(const Vector<Box> &boxes, Axis axis)
     const auto [from, to] = ::side(box.window, axis);
     return from + to;
   });
-  Integer filled = 0;
+  Wide filled = 0;
   for (const Box &box : row)
     filled += ::side(box.window, axis).to - ::side(box.window, axis).from;
-  const Integer first = ::side(row.front().window, axis).from;
-  const Integer last = ::side(row.back().window, axis).to;
+  const Wide first = ::side(row.front().window, axis).from;
+  const Wide last = ::side(row.back().window, axis).to;
   const double gap = double(last - first - filled) / double(row.size() - 1);
   Vector<Shift> shifts;
   double at = double(first);
   for (const Box &box : row) {
     const auto [from, to] = ::side(box.window, axis);
-    ::moved(shifts, box, ::along(Integer(std::llround(at)) - from, axis));
+    ::moved(shifts, box, ::along(Wide(std::llround(at)) - from, axis));
     at += double(to - from) + gap;
   }
   return shifts;

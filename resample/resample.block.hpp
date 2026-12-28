@@ -10,17 +10,15 @@ struct Block {
   PICTURE::Window window;
   Whole wide = 0;
   Vector<Dot> dots;
-  auto at(Integer x, Integer y) const -> const Dot * {
+  auto at(Wide x, Wide y) const -> const Dot * {
     return dots.data() + Whole(y - window.from.y) * wide +
            Whole(x - window.from.x);
   }
 };
 
-auto row(
-  const PICTURE::Tiles &from, Integer y, Integer west, Integer east, Dot *to)
+auto row(const PICTURE::Tiles &from, Wide y, Wide west, Wide east, Dot *to)
   -> Flag;
-auto row(
-  const PICTURE::Cover &from, Integer y, Integer west, Integer east, Dot *to)
+auto row(const PICTURE::Cover &from, Wide y, Wide west, Wide east, Dot *to)
   -> Flag;
 
 auto gather(
@@ -40,7 +38,7 @@ auto shade(const Dots &dots) -> PICTURE::Shade;
 
 constexpr Whole SPREAD = 4;
 struct Taps {
-  Integer first = 0;
+  Wide first = 0;
   Whole count = 0;
 };
 

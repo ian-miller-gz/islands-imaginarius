@@ -4,7 +4,7 @@
 
 namespace PHOTO::TOOLS::MOVE {
 
-auto held(Integer x, Integer y, Flag straight) -> PICTURE::Cell;
+auto held(Wide x, Wide y, Flag straight) -> PICTURE::Cell;
 
 auto walled(PICTURE::Cell by, const PICTURE::Window &box, PICTURE::Size picture)
   -> PICTURE::Cell;

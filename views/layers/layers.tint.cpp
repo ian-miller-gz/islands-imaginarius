@@ -18,7 +18,7 @@ auto plate(GUI::Handle page) -> Whole {
     return made;
   const GFX::Color one = GUI::GET::style(page, ::STYLE).color;
   const auto texel = [](Float part) {
-    return Byte(std::lround(part * 255.0f));
+    return Byte(std::llround(part * 255.0f));
   };
   PLATE::write(
     made, {0, 0}, {1, 1},

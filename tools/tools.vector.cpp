@@ -21,7 +21,7 @@ auto joined(const Window &one, const Window &other) -> Window {
 }
 
 auto reach(const Rule &rule, Size size) -> Window {
-  const Window whole{{0, 0}, {Integer(size.w), Integer(size.h)}};
+  const Window whole{{0, 0}, {Wide(size.w), Wide(size.h)}};
   if (rule == nullptr) return {};
   if (RECIPE::VECTOR::figure(rule->name) == nullptr) return whole;
   const Window box = RECIPE::VECTOR::reach(*rule);

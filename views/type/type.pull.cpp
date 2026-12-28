@@ -60,7 +60,7 @@ void begun(const Pull &pull) {
   const PATH::Point at = ::placed(pull.from);
   const double around = ::around(pull.region);
   if (TYPING::stands() && pull.document == act().document) {
-    if (const Integer side = TYPING::side(at, around); side != 0)
+    if (const Wide side = TYPING::side(at, around); side != 0)
       return void(::box = {.side = side, .from = at, .start = act().rule});
     if (TYPING::within(at, around)) return ::seated(at, pull.shift);
     return TYPING::end(true);

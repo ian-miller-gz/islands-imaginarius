@@ -41,8 +41,8 @@ auto PHOTO::COMPOSITE::THUMB::covered(Size size, Size fit, const Part &part)
   const Whole east = (part.x + part.w) * size.w / fit.w;
   const Whole south = (part.y + part.h) * size.h / fit.h;
   return {
-    {Integer(x), Integer(y)},
-    {Integer(std::max(east, x + 1)), Integer(std::max(south, y + 1))}};
+    {Wide(x), Wide(y)},
+    {Wide(std::max(east, x + 1)), Wide(std::max(south, y + 1))}};
 }
 
 auto PHOTO::COMPOSITE::THUMB::part(Size size, Whole side, Whole tile) -> Part {

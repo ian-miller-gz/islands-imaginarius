@@ -21,7 +21,7 @@ auto PHOTO::VIEWS::LAYERS::THUMBS::found(
 
 auto PHOTO::VIEWS::LAYERS::THUMBS::corner(Whole slot) -> PICTURE::Cell {
   const Whole side = store().side, across = WIDE / side;
-  return {Integer(slot % across * side), Integer(slot / across * side)};
+  return {Wide(slot % across * side), Wide(slot / across * side)};
 }
 
 auto PHOTO::VIEWS::LAYERS::THUMBS::showing() -> Vector<PICTURE::TREE::Line> {

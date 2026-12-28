@@ -10,7 +10,7 @@ using namespace PHOTO::PSD;
 
 constexpr Whole NUMBER = 4, SHORT = 2;
 constexpr double PARTS = 65536;
-constexpr Integer SPACED = 576;
+constexpr Wide SPACED = 576;
 constexpr STRING::Hot OWN = "Imaginarius", CLEARED = "Transparency";
 
 void put(Bytes &out, Resource number, const Bytes &body) {

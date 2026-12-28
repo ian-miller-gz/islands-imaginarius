@@ -37,8 +37,7 @@ void asked(const String &name, const RAISED::Control &at) {
 }
 
 void answered(Whole answer) {
-  auto &[document, work, quitting, saving, ending, rest, dropped, passed,
-         due] =
+  auto &[document, work, quitting, saving, ending, rest, dropped, passed, due] =
     standing();
   if (answer == ::STAY) return LEAVING::stay();
   if (answer == ::SAVE) {
@@ -81,6 +80,6 @@ void PHOTO::VIEWS::LEAVING::ask(Whole document, Flag quitting) {
   const SPLIT::Cross cross = SPLIT::GET::cross(SPLIT::GET::focus(), document);
   const Flag door = quitting || cross.id.empty();
   ::asked(
-    SESSION::FILE::GET::name(document),
+    SESSION::FILING::GET::name(document),
     door ? ::DOOR : RAISED::Control{cross.page, cross.id.c_str()});
 }

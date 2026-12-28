@@ -17,13 +17,13 @@ using RECIPE::Screen;
 constexpr Float CLOSEST = 3;
 constexpr std::array<Float, 3> ANGLES = {108, 162, 90};
 
-auto light(const Screen &screen, Integer x, Integer y) -> Float {
+auto light(const Screen &screen, Wide x, Wide y) -> Float {
   const auto [u, v] = RECIPE::turned(screen, Float(x) + 0.5f, Float(y) + 0.5f);
-  const Integer across = Integer(std::floor(u + 0.5f));
-  const Integer down = Integer(std::floor(v + 0.5f));
+  const Wide across = Wide(std::floor(u + 0.5f));
+  const Wide down = Wide(std::floor(v + 0.5f));
   Float dark = 0.0f;
-  for (Integer row = down - 1; row <= down + 1; ++row)
-    for (Integer at = across - 1; at <= across + 1; ++at) {
+  for (Wide row = down - 1; row <= down + 1; ++row)
+    for (Wide at = across - 1; at <= across + 1; ++at) {
       const Float radius =
         screen.radii
           [Whole(row - screen.north) * screen.wide + Whole(at - screen.west)];
@@ -43,7 +43,7 @@ void laid(Reader &from, Float pitch, Field &to) {
     screens[one] = RECIPE::screen(
       from, {.channel = one, .angle = ::ANGLES[one], .pitch = pitch},
       to.window);
-  RECIPE::swept(to, [&](Integer x, Integer y) {
+  RECIPE::swept(to, [&](Wide x, Wide y) {
     const Float alpha = RECIPE::pixel(from, x, y)[3];
     if (alpha <= 0.0f) return Lane{};
     return Lane{

@@ -6,7 +6,7 @@
 namespace {
 using namespace PHOTO;
 using namespace PHOTO::VIEWS;
-namespace KEPT = SESSION::FILE;
+namespace KEPT = SESSION::FILING;
 
 auto titled(Whole document) -> String {
   String name = KEPT::GET::name(document);
@@ -19,7 +19,7 @@ auto titled(Whole document) -> String {
 const Flag filed = [] {
   REGIONS::named(::titled);
   REGIONS::crossed(LEAVING::close);
-  LEAVING::hold(FILE::save);
+  LEAVING::hold(FILING::save);
   return VIEWS::offer(
     Turn{.name = "file.tab", .stage = HEAD, .turn = FILES::called});
 }();

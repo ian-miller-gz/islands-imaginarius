@@ -4,8 +4,8 @@ assets: assets
 splash: true
 size: 1280x800
 version: 5
-islands: 0.4.27
-release: 0.1.1
+islands: 0.4.29
+release: 0.1.2
 gui:
   tip: true
   stroke: true
@@ -16,4 +16,7 @@ gui:
 summary: Photo and image editor
 author: Intermodal Software LLC
 engine:
-  platform: [posix]
+  platform: [posix, windows]
+platforms:
+  windows:
+    entry: libphoto.dll

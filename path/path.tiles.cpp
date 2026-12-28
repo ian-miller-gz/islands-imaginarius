@@ -14,8 +14,8 @@ struct Span {
 };
 
 auto span(const PICTURE::Window &box, PICTURE::Size size) -> Span {
-  const auto held = [](Integer at, Whole most) {
-    return Whole(std::clamp(at, Integer{0}, Integer(most)));
+  const auto held = [](Wide at, Whole most) {
+    return Whole(std::clamp(at, Wide{0}, Wide(most)));
   };
   const Whole west = held(box.from.x, size.w) / SIDE;
   const Whole north = held(box.from.y, size.h) / SIDE;
@@ -42,11 +42,11 @@ void band(
   const Whole west = span.west * SIDE, north = (span.north + row) * SIDE;
   const Whole wide = std::min(span.across * SIDE, size.w - west);
   const Whole high = std::min(SIDE, size.h - north);
-  const PICTURE::Cell from{Integer(west), Integer(north)};
+  const PICTURE::Cell from{Wide(west), Wide(north)};
   Vector<Float> rows;
   cover(
-    edges, winding, {from, {from.x + Integer(wide), from.y + Integer(high)}},
-    smooth, rows);
+    edges, winding, {from, {from.x + Wide(wide), from.y + Wide(high)}}, smooth,
+    rows);
   for (Whole one = 0; one < span.across; ++one)
     dabs[one] = {
       (span.north + row) * PICTURE::across(size) + span.west + one,

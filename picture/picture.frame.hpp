@@ -7,10 +7,10 @@
 namespace PHOTO::PICTURE::FRAME {
 
 constexpr Whole MOST = PICTURE::MOST;
-constexpr Integer FAR = Integer(MOST) - 1;
+constexpr Wide FAR = Wide(MOST) - 1;
 
 struct Frame {
-  Integer x = 0, y = 0;
+  Wide x = 0, y = 0;
   Whole w = 1, h = 1;
 
   auto operator==(const Frame &) const -> Flag = default;
@@ -23,7 +23,7 @@ struct Place {
 };
 
 struct Side {
-  Integer across = 0, down = 0;
+  Wide across = 0, down = 0;
 
   auto operator==(const Side &) const -> Flag = default;
 };
@@ -32,7 +32,7 @@ auto whole(const Picture &picture) -> Frame;
 auto framed(const Window &box) -> Frame;
 auto placed(const Frame &from, Whole w, Whole h, Place place) -> Frame;
 
-auto pulled(const Frame &from, Side side, Integer x, Integer y) -> Frame;
+auto pulled(const Frame &from, Side side, Wide x, Wide y) -> Frame;
 auto drawn(Cell from, Cell to) -> Frame;
 
 auto content(const Picture &picture, Frame &frame) -> Flag;

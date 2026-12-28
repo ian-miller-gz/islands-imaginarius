@@ -60,7 +60,7 @@ auto made(const Picture &picture, const SHEET::Values &values) -> Edit {
   Rule rule = ::aimed(picture).rule;
   auto from = values.begin();
   for (const SHEET::Field &field : ::sheet(picture)->fields) {
-    const auto to = from + Integer(::wide(field));
+    const auto to = from + Wide(::wide(field));
     rule = RECIPE::VECTOR::with(rule, field.id, {from, to});
     from = to;
   }

@@ -7,7 +7,7 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::VIEWS;
 namespace DOCUMENTS = SESSION::DOCUMENTS;
-namespace KEPT = SESSION::FILE;
+namespace KEPT = SESSION::FILING;
 
 constexpr STRING::Hot GAP = " ";
 constexpr Whole PATH = 2;

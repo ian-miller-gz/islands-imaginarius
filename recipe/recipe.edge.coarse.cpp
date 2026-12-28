@@ -10,24 +10,24 @@ using namespace PHOTO::PICTURE;
 using RECIPE::EDGE::Plane;
 using RECIPE::EDGE::Shape;
 
-constexpr Integer STEP = Integer(SIDE);
+constexpr Wide STEP = Wide(SIDE);
 
 struct Sums {
   Plane &plane;
   Cell from;
   Whole times = 0;
 
-  auto at(Integer x, Integer y) const -> Float * {
+  auto at(Wide x, Wide y) const -> Float * {
     return plane.cells.data() + Whole((y >> times) - from.y) * plane.w +
            Whole((x >> times) - from.x);
   }
 };
 
-void row(const Channel *from, Integer count, Integer side, Float *to) {
-  for (Integer at = 0; at < count; at += side, ++to) {
+void row(const Channel *from, Wide count, Wide side, Float *to) {
+  for (Wide at = 0; at < count; at += side, ++to) {
     unsigned sum = 0;
-    const Integer end = std::min(at + side, count);
-    for (Integer x = at; x < end; ++x) sum += from[x];
+    const Wide end = std::min(at + side, count);
+    for (Wide x = at; x < end; ++x) sum += from[x];
     *to += Float(sum);
   }
 }
@@ -36,14 +36,14 @@ void tiled(const Shape &shape, const Window &part, Cell corner, Sums &to) {
   const Whole tile = seat(shape.size, corner);
   const Shade held = shape.at(tile);
   if (!held) return;
-  const Integer west = std::max(corner.x, part.from.x);
-  const Integer east = std::min(corner.x + ::STEP, part.to.x);
-  const Integer north = std::max(corner.y, part.from.y);
-  const Integer south = std::min(corner.y + ::STEP, part.to.y);
-  for (Integer y = north; y < south; ++y)
+  const Wide west = std::max(corner.x, part.from.x);
+  const Wide east = std::min(corner.x + ::STEP, part.to.x);
+  const Wide north = std::max(corner.y, part.from.y);
+  const Wide south = std::min(corner.y + ::STEP, part.to.y);
+  for (Wide y = north; y < south; ++y)
     ::row(
       held->data() + Whole((y - corner.y) * ::STEP + west - corner.x),
-      east - west, Integer{1} << to.times, to.at(west, y));
+      east - west, Wide{1} << to.times, to.at(west, y));
 }
 
 }  // namespace
@@ -58,8 +58,8 @@ auto PHOTO::RECIPE::EDGE::coarse(
     Whole(window.to.x - window.from.x), Whole(window.to.y - window.from.y), {}};
   made.cells.assign(made.w * made.h, 0.0f);
   ::Sums sums{made, window.from, times};
-  for (Integer y = part.from.y / ::STEP * ::STEP; y < part.to.y; y += ::STEP)
-    for (Integer x = part.from.x / ::STEP * ::STEP; x < part.to.x; x += ::STEP)
+  for (Wide y = part.from.y / ::STEP * ::STEP; y < part.to.y; y += ::STEP)
+    for (Wide x = part.from.x / ::STEP * ::STEP; x < part.to.x; x += ::STEP)
       ::tiled(shape, part, {x, y}, sums);
   const Float whole = Float(Whole{1} << (2 * times)) * Float(PALETTE::WHOLE);
   const Float first = shape.turned ? 1.0f : 0.0f;

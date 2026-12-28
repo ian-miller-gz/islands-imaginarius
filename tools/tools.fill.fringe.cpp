@@ -14,9 +14,9 @@ constexpr Float FULL = Float(PALETTE::WHOLE);
 constexpr Whole LAST = SIDE - 1;
 constexpr Float SOFT = 16.0f;
 
-auto beside(const Mask &region, Whole tile, Integer x, Integer y) -> Rows {
+auto beside(const Mask &region, Whole tile, Wide x, Wide y) -> Rows {
   const auto [left, top] = corner(region.size, tile);
-  const Integer side = Integer(SIDE);
+  const Wide side = Wide(SIDE);
   const Whole other = seat(region.size, {left + x * side, top + y * side});
   return other == NONE ? Rows{} : rows(region, other);
 }
@@ -31,18 +31,18 @@ auto edged(const Mask &region, Whole tile, const Rows &own) -> Rows {
   for (Whole y = 0; y < SIDE; ++y) {
     const Row above = y == 0 ? north[LAST] : own[y - 1];
     const Row below = y == LAST ? south[0] : own[y + 1];
-    const Row across = own[y] << 1 | own[y] >> 1 | west[y] >> LAST |
-                       (east[y] & 1) << LAST;
+    const Row across =
+      own[y] << 1 | own[y] >> 1 | west[y] >> LAST | (east[y] & 1) << LAST;
     edge[y] = (above | below | across) & ~own[y] & inner[y];
   }
   return edge;
 }
 
-auto shared(Around &around, Integer x, Integer y, Whole tolerance) -> Channel {
+auto shared(Around &around, Wide x, Wide y, Whole tolerance) -> Channel {
   const Float own = around.at(x, y), most = Float(tolerance);
   Float beyond = own;
-  for (Integer down = -1; down <= 1; ++down)
-    for (Integer over = -1; over <= 1; ++over)
+  for (Wide down = -1; down <= 1; ++down)
+    for (Wide over = -1; over <= 1; ++over)
       beyond = std::max(beyond, around.at(x + over, y + down));
   const Float like = 1.0f - (own - most) / (most / 2.0f + ::SOFT);
   const Float part = beyond > 0.0f ? 1.0f - own / beyond : 1.0f;
@@ -72,8 +72,7 @@ auto PHOTO::TOOLS::FILL::fringed(
   for (Whole y = 0; y < SIDE; ++y)
     for (Row row = edge[y]; row != 0; row &= row - 1) {
       const Whole x = Whole(std::countr_zero(row));
-      cells[y * SIDE + x] =
-        ::shared(around, Integer(x), Integer(y), tolerance);
+      cells[y * SIDE + x] = ::shared(around, Wide(x), Wide(y), tolerance);
     }
   return shade(cells);
 }

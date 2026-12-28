@@ -17,8 +17,7 @@ void walked(Size inside, Each each) {
       const Whole south = std::min(2 * y + 2, inside.h);
       each(
         y * SIDE + x,
-        Window{
-          {Integer(2 * x), Integer(2 * y)}, {Integer(east), Integer(south)}});
+        Window{{Wide(2 * x), Wide(2 * y)}, {Wide(east), Wide(south)}});
     }
 }
 

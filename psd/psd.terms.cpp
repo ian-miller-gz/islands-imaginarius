@@ -64,7 +64,7 @@ void described(Body &body, const String &path, Whole deep, Found &found) {
   }
 }
 
-auto read(Body body) -> Found {
+auto found(Body body) -> Found {
   Found found;
   if (whole(body, ::NUMBER) != ::VERSION) return found;
   ::described(body, "", 0, found);
@@ -73,9 +73,9 @@ auto read(Body body) -> Found {
 
 }  // namespace
 
-auto PHOTO::PSD::terms(Body body) -> Terms { return ::read(body).terms; }
+auto PHOTO::PSD::terms(Body body) -> Terms { return ::found(body).terms; }
 
-auto PHOTO::PSD::words(Body body) -> Words { return ::read(body).words; }
+auto PHOTO::PSD::words(Body body) -> Words { return ::found(body).words; }
 
 auto PHOTO::PSD::number(const Terms &terms, const String &path) -> double {
   const auto found = terms.find(path);

@@ -14,7 +14,7 @@ constexpr Whole RANK = 50;
 
 SHEET::Digits digits[2];
 
-template <SHEET::Role ROLE, Integer TURNS>
+template <SHEET::Role ROLE, Wide TURNS>
 auto turned() -> Flag {
   return OPTIONS::turn(ROLE, TURNS);
 }
@@ -28,8 +28,7 @@ auto row(STRING::Hot act, Char sign) -> KEYS::Row {
 }
 
 auto given(SHEET::Role role, SHEET::Digits &digits, Whole digit) -> Flag {
-  return OPTIONS::give(
-    role, SHEET::typed(digits, digit, DISK::GET::clock()));
+  return OPTIONS::give(role, SHEET::typed(digits, digit, DISK::GET::clock()));
 }
 
 auto heard(const KEYS::Chord &struck, Flag repeated) -> HEARING::Answer {
@@ -41,9 +40,8 @@ auto heard(const KEYS::Chord &struck, Flag repeated) -> HEARING::Answer {
   const Flag opaque = digit != std::string_view::npos;
   if (!opaque && other == std::string_view::npos) return HEARING::PASSED;
   if (repeated) return HEARING::TAKEN;
-  const Flag taken = opaque
-                       ? ::given(SHEET::OPACITY, ::digits[0], digit)
-                       : ::given(SHEET::FLOW, ::digits[1], other);
+  const Flag taken = opaque ? ::given(SHEET::OPACITY, ::digits[0], digit)
+                            : ::given(SHEET::FLOW, ::digits[1], other);
   return taken ? HEARING::TAKEN : HEARING::PASSED;
 }
 

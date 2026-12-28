@@ -35,7 +35,7 @@ void PHOTO::RECIPE::BLUR::each(
 
 auto PHOTO::RECIPE::BLUR::grown(
   const PICTURE::Window &window, Whole times, Whole halo) -> PICTURE::Window {
-  const Integer more = Integer(halo);
+  const Wide more = Wide(halo);
   const auto [from, to] = window;
   return {
     {(from.x >> times) - more, (from.y >> times) - more},
@@ -64,7 +64,7 @@ void PHOTO::RECIPE::BLUR::box(Reader &from, Float radius, Field &to) {
   enlarged(near, times, to);
 }
 
-auto PHOTO::RECIPE::BLUR::grain(Integer x, Integer y) -> Float {
+auto PHOTO::RECIPE::BLUR::grain(Wide x, Wide y) -> Float {
   const Float one = chance(std::uint32_t(x), std::uint32_t(y), ::SEED);
   return (one - 0.5f) * 0.98f / 255.0f;
 }
@@ -72,8 +72,8 @@ auto PHOTO::RECIPE::BLUR::grain(Integer x, Integer y) -> Float {
 void PHOTO::RECIPE::BLUR::grained(Field &field) {
   const auto [from, to] = field.window;
   Whole at = 0;
-  for (Integer y = from.y; y < to.y; ++y)
-    for (Integer x = from.x; x < to.x; ++x, ++at) {
+  for (Wide y = from.y; y < to.y; ++y)
+    for (Wide x = from.x; x < to.x; ++x, ++at) {
       const Float more = grain(x, y) * field.alpha[at];
       field.red[at] += more;
       field.green[at] += more;

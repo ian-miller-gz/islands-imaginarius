@@ -5,7 +5,7 @@
 
 namespace {
 using namespace PHOTO;
-using namespace PHOTO::SESSION::FILE;
+using namespace PHOTO::SESSION::FILING;
 using Clock = std::chrono::steady_clock;
 
 struct Seen {
@@ -16,20 +16,20 @@ Seen seen;
 
 }  // namespace
 
-auto PHOTO::SESSION::FILE::progress() -> Progress & {
+auto PHOTO::SESSION::FILING::progress() -> Progress & {
   static Progress progress;
   return progress;
 }
 
-void PHOTO::SESSION::FILE::tell(Float done, Float next, Float seconds) {
-  Progress &progress = FILE::progress();
+void PHOTO::SESSION::FILING::tell(Float done, Float next, Float seconds) {
+  Progress &progress = FILING::progress();
   progress.next.store(next);
   progress.seconds.store(seconds);
   progress.done.store(done);
 }
 
-auto PHOTO::SESSION::FILE::GET::opening() -> Float {
-  const Progress &progress = FILE::progress();
+auto PHOTO::SESSION::FILING::GET::opening() -> Float {
+  const Progress &progress = FILING::progress();
   const Float done = progress.done.load(), next = progress.next.load();
   const Clock::time_point now = Clock::now();
   if (done != ::seen.done) ::seen = {done, now};

@@ -9,7 +9,7 @@ namespace PHOTO::SESSION::READER {
 constexpr Whole SIGNED = 64;
 
 struct Got {
-  FILE::Answer answer = FILE::DONE;
+  FILING::Answer answer = FILING::DONE;
   PICTURE::Picture picture;
   Flag lost = false;
 };

@@ -17,7 +17,7 @@ auto PHOTO::PICTURE::STACK::added(const Picture &picture, const Layer &layer)
   const Whole under =
     std::min(PICTURE::place(picture, picture.aimed), picture.layers.size() - 1);
   const Layer &aimed = picture.layers[under];
-  const Integer at = Integer(under) + (aimed.form == GROUP ? 0 : 1);
+  const Wide at = Wide(under) + (aimed.form == GROUP ? 0 : 1);
   const auto stood = after.layers.insert(after.layers.begin() + at, layer);
   stood->facts.group = TREE::group(picture, aimed.number);
   joined(picture, after, {layer.number});
@@ -26,12 +26,12 @@ auto PHOTO::PICTURE::STACK::added(const Picture &picture, const Layer &layer)
   return landed(picture, std::move(after), ACT::NEW);
 }
 
-auto PHOTO::PICTURE::STACK::beside(
-  const Picture &picture, Whole layer, Integer up) -> Whole {
+auto PHOTO::PICTURE::STACK::beside(const Picture &picture, Whole layer, Wide up)
+  -> Whole {
   const Whole place = PICTURE::place(picture, layer);
   if (place == NONE) return layer;
-  const Integer last = Integer(picture.layers.size()) - 1;
-  const Integer next = std::clamp<Integer>(Integer(place) + up, 0, last);
+  const Wide last = Wide(picture.layers.size()) - 1;
+  const Wide next = std::clamp<Wide>(Wide(place) + up, 0, last);
   return picture.layers[Whole(next)].number;
 }
 

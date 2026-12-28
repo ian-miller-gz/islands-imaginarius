@@ -29,9 +29,8 @@ auto got(const Picture &picture) -> SHEET::Values {
   const auto told = [&](STRING::Hot id) {
     return RECIPE::VECTOR::number(recipe, id);
   };
-  return {told("size"), told("align"),   Float(red),
-          Float(green), Float(blue),     Float(alpha),
-          told("leading"), told("tracking")};
+  return {told("size"), told("align"), Float(red),      Float(green),
+          Float(blue),  Float(alpha),  told("leading"), told("tracking")};
 }
 
 auto made(const Picture &picture, const SHEET::Values &values) -> Edit {
@@ -41,8 +40,8 @@ auto made(const Picture &picture, const SHEET::Values &values) -> Edit {
     rule = with(rule, id, {SHEET::told(sheet, values, id)});
   const auto from =
     values.begin() +
-    Integer(SHEET::place(sheet, SHEET::find(sheet, ::FILL), 0, values));
-  rule = with(rule, ::FILL, {from, from + Integer(::PARTS)});
+    Wide(SHEET::place(sheet, SHEET::find(sheet, ::FILL), 0, values));
+  rule = with(rule, ::FILL, {from, from + Wide(::PARTS)});
   return PICTURE::edit(
     STACKED, picture,
     TOOLS::VECTOR::remade(picture, rule, WORK::CREW::share(0.0f)),
@@ -59,10 +58,9 @@ const Flag filed = PROPERTY::offer(
         return PROPERTY::Head{
           PICTURE::layer(picture, picture.aimed).facts.name, "mark.type"};
       },
-    .sheet =
-      [](const Picture &) -> const SHEET::Sheet * {
-        return &TYPING::sheet(false);
-      },
+    .sheet = [](const Picture &) -> const SHEET::Sheet * {
+      return &TYPING::sheet(false);
+    },
     .got = ::got,
     .made = ::made});
 

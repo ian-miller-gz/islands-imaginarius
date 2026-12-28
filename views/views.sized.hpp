@@ -13,7 +13,7 @@ using PICTURE::FRAME::Place;
 constexpr STRING::Hot NAME = "sized";
 
 void stand(Whole document, const Frame &frame);
-void size(Integer w, Integer h);
+void size(Wide w, Wide h);
 void place(Place place);
 auto drop() -> Flag;
 

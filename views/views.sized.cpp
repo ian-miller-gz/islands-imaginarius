@@ -48,8 +48,8 @@ void closed(Whole document) {
 const Flag filed =
   DOCUMENTS::offer({.name = "sized", .told = ::told, .closed = ::closed});
 
-auto held(Integer side) -> Whole {
-  return Whole(std::clamp<Integer>(side, 1, FRAME::MOST));
+auto held(Wide side) -> Whole {
+  return Whole(std::clamp<Wide>(side, 1, FRAME::MOST));
 }
 
 }  // namespace
@@ -60,7 +60,7 @@ void PHOTO::VIEWS::SIZED::stand(Whole document, const Frame &frame) {
   ::standing = {document, frame, frame, place};
 }
 
-void PHOTO::VIEWS::SIZED::size(Integer w, Integer h) {
+void PHOTO::VIEWS::SIZED::size(Wide w, Wide h) {
   ::standing.frame =
     FRAME::placed(::standing.from, ::held(w), ::held(h), ::standing.place);
 }

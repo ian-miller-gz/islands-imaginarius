@@ -46,7 +46,7 @@ auto PHOTO::RECIPE::FILLS::colour(const PICTURE::Recipe &recipe) -> Colour {
   constexpr Whole PARTS = 4;
   if (recipe.values.size() < PARTS) return {};
   const auto part = [&recipe](Whole at) {
-    return PICTURE::Channel(std::lround(recipe.values[at]));
+    return PICTURE::Channel(std::llround(recipe.values[at]));
   };
   return {part(0), part(1), part(2), part(3)};
 }

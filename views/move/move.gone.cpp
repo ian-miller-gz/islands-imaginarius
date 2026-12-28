@@ -20,5 +20,5 @@ auto PHOTO::VIEWS::MOVE::gone(const Pulled &now) -> PICTURE::Cell {
                                       : SNAP::DOWN;
   const auto [x, y] = SNAP::moved(
     now.press.region, held.box, {Float(by.x), Float(by.y)}, held.layers, ways);
-  return {Integer(std::lround(x)), Integer(std::lround(y))};
+  return {Wide(std::llround(x)), Wide(std::llround(y))};
 }

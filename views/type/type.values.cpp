@@ -31,8 +31,9 @@ struct Numbers {
   static void parts(PICTURE::Rule &rule, auto &visit) {
     for (const auto &[id, least, most] : ::PARTS) {
       const Float now = RECIPE::VECTOR::number(*rule, id);
-      Whole number = Whole(std::lround((now - least) * ::TENTH));
-      visit(id, number, Whole{0}, Whole(std::lround((most - least) * ::TENTH)));
+      Whole number = Whole(std::llround((now - least) * ::TENTH));
+      visit(
+        id, number, Whole{0}, Whole(std::llround((most - least) * ::TENTH)));
       rule = RECIPE::VECTOR::with(rule, id, {Float(number) / ::TENTH + least});
     }
   }

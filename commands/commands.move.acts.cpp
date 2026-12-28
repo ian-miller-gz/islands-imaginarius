@@ -24,8 +24,8 @@ void moved(SHELL::Session &session) {
   Vector<Point> places;
   for (Whole step = 0; step <= frames; ++step)
     places.push_back(
-      {Float(Integer(step) * by.x) / Float(frames),
-       Float(Integer(step) * by.y) / Float(frames)});
+      {Float(Wide(step) * by.x) / Float(frames),
+       Float(Wide(step) * by.y) / Float(frames)});
   ROSTER::take("move");
   if (!PRESS::feed(places, false))
     COMMANDS::refused(session, "no picture is free for a press");

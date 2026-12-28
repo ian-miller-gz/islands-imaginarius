@@ -16,10 +16,10 @@ constexpr Float SIGNS = 13.0f, PAD = 12.0f, DEEP = 24.0f, APART = 12.0f;
 
 auto said() -> String {
   const TOOLS::STROKE::Tip tip = STROKE::GET::tip();
-  const String size = std::to_string(Whole(std::lround(tip.size)));
+  const String size = std::to_string(Whole(std::llround(tip.size)));
   if (tip.hard) return PHOTO::TEXT::fill(::ALONE, {size});
   return PHOTO::TEXT::fill(
-    ::BOTH, {size, std::to_string(Whole(std::lround(tip.hardness)))});
+    ::BOTH, {size, std::to_string(Whole(std::llround(tip.hardness)))});
 }
 
 void seated(Whole region, const String &text) {

@@ -6,7 +6,7 @@ namespace PHOTO::PATH {
 
 struct Crossing {
   double x = 0;
-  Integer way = 1;
+  Wide way = 1;
 };
 
 struct Sum {

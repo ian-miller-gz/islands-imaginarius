@@ -2,10 +2,10 @@
 #pragma once
 #include <common.hpp>
 
-namespace PHOTO::SESSION::FILE {
+namespace PHOTO::SESSION::FILING {
 
 auto holder(const String &path) -> Whole;
 
 auto lasting(Whole number) -> Whole;
 
-}  // namespace PHOTO::SESSION::FILE
+}  // namespace PHOTO::SESSION::FILING

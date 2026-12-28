@@ -28,10 +28,10 @@ auto corners(const Grid &grid, const Cell &x, const Cell &y)
 
 }  // namespace
 
-auto PHOTO::RECIPE::SURFACE::celled(Integer pixel, Integer side) -> Cell {
+auto PHOTO::RECIPE::SURFACE::celled(Wide pixel, Wide side) -> Cell {
   const Float at = (Float(pixel) + 0.5f) / Float(side) - 0.5f;
   const Float low = std::floor(at);
-  return {Integer(low), at - low};
+  return {Wide(low), at - low};
 }
 
 auto PHOTO::RECIPE::SURFACE::read(
@@ -55,10 +55,10 @@ auto PHOTO::RECIPE::SURFACE::gridded(
   const Grid grid = SURFACE::grid(from, reach, window);
   const auto &[first, last] = from.window;
   Vector<Float> made;
-  for (Integer y = window.from.y; y < window.to.y; ++y) {
+  for (Wide y = window.from.y; y < window.to.y; ++y) {
     const Cell down = celled(y, grid.side);
     const Whole row = Whole(y - first.y) * Whole(last.x - first.x);
-    for (Integer x = window.from.x; x < window.to.x; ++x) {
+    for (Wide x = window.from.x; x < window.to.x; ++x) {
       const Float level = from.levels[row + Whole(x - first.x)];
       made.push_back(read(grid, celled(x, grid.side), down, level));
     }

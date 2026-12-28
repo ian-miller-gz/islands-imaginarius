@@ -13,13 +13,13 @@ constexpr Float MIDDLE = 128.0f / 255.0f;
 
 struct Shift {
   std::array<Float, 4> parts{};
-  std::array<Integer, 4> steps{};
+  std::array<Wide, 4> steps{};
 };
 
-auto shift(Float x, Float y, Integer stride) -> Shift {
+auto shift(Float x, Float y, Wide stride) -> Shift {
   const Float west = std::floor(x), north = std::floor(y);
   const Float wide = x - west, deep = y - north;
-  const Integer first = Integer(north) * stride + Integer(west);
+  const Wide first = Wide(north) * stride + Wide(west);
   return {
     {(1 - wide) * (1 - deep), wide * (1 - deep), (1 - wide) * deep,
      wide * deep},
@@ -57,7 +57,7 @@ void raise(
 void PHOTO::RECIPE::EMBOSS::lay(
   const Field &from, const Slope &slope, Field &to) {
   const PICTURE::Window &given = from.window, &made = to.window;
-  const Integer stride = given.to.x - given.from.x;
+  const Wide stride = given.to.x - given.from.x;
   const Whole count = Whole(made.to.x - made.from.x);
   const ::Pair pair{
     ::shift(-slope.x, -slope.y, stride), ::shift(slope.x, slope.y, stride),

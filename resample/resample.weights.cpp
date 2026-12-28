@@ -29,12 +29,12 @@ auto plain(Reading reading, Float part, Float *by) -> Whole {
 auto wide(Reading reading, double place, double width, Float *by) -> Taps {
   const Flag smooth = reading == PICTURE::BICUBIC;
   const double reach = width * (smooth ? 2 : 1);
-  const Integer first = Integer(std::floor(place - reach)) + 1;
-  const Whole count = Whole(Integer(std::ceil(place + reach)) - first);
+  const Wide first = Wide(std::floor(place - reach)) + 1;
+  const Whole count = Whole(Wide(std::ceil(place + reach)) - first);
   Float sum = 0;
   for (Whole one = 0; one < count; ++one) {
     const Float far =
-      Float(std::abs(double(first + Integer(one)) - place) / width);
+      Float(std::abs(double(first + Wide(one)) - place) / width);
     by[one] = smooth ? ::cubic(far) : std::max(1 - far, 0.0f);
     sum += by[one];
   }
@@ -48,10 +48,10 @@ auto PHOTO::RESAMPLE::weigh(
   Reading reading, double place, double width, Float *by) -> Taps {
   if (reading == PICTURE::NEAREST) {
     by[0] = 1;
-    return {Integer(std::floor(place + 0.5)), 1};
+    return {Wide(std::floor(place + 0.5)), 1};
   }
   if (width > 1) return ::wide(reading, place, width, by);
   const double west = std::floor(place);
   const Whole count = ::plain(reading, Float(place - west), by);
-  return {Integer(west) - (count == 4 ? 1 : 0), count};
+  return {Wide(west) - (count == 4 ? 1 : 0), count};
 }

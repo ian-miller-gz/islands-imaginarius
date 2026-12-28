@@ -18,7 +18,7 @@ using PHOTO::RULER::SNAP::Lines;
 constexpr Float HALF = 0.5f;
 
 void edged(Lines &lines, const PICTURE::Window &box) {
-  const auto add = [](Vector<Float> &places, Integer from, Integer to) {
+  const auto add = [](Vector<Float> &places, Wide from, Wide to) {
     places.insert(
       places.end(), {Float(from), Float(from + to) * ::HALF, Float(to)});
   };
@@ -36,8 +36,7 @@ auto seen(const PICTURE::Window &box, const VIEWPORT::Window &view) -> Flag {
 
 auto PHOTO::VIEWS::SNAP::lines(const Asked &asked) -> Lines {
   const Whole document = REGIONS::GET::document(asked.region);
-  const PICTURE::Picture &picture =
-    SESSION::DOCUMENTS::GET::picture(document);
+  const PICTURE::Picture &picture = SESSION::DOCUMENTS::GET::picture(document);
   const VIEWPORT::Window view = VIEWPORTS::GET::window(asked.region);
   Lines made;
   ::edged(made, PICTURE::window(picture.size));

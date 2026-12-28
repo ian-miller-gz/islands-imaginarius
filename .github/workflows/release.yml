@@ -52,6 +52,18 @@ jobs:
           for file in linux/*.zip; do
             grep -qx "$(basename "$file")" <<<"$stands" || gh release upload "${{ github.ref_name }}" "$file"
           done
+      - id: windows
+        continue-on-error: true
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: windows
+          path: windows
+      - if: steps.windows.outcome == 'success'
+        run: |
+          stands="$(gh release view "${{ github.ref_name }}" --json assets --jq '.assets[].name')"
+          for file in windows/*.zip; do
+            grep -qx "$(basename "$file")" <<<"$stands" || gh release upload "${{ github.ref_name }}" "$file"
+          done
       - id: standalone
         run: |
           stands="$(gh release view "${{ github.ref_name }}" --json assets --jq '.assets[].name')"

@@ -24,7 +24,7 @@ auto rows(const RAMP::Ramp &ramp) -> Vector<Byte> {
     const auto [red, green, blue] = RECIPE::STOPS::colour(stands, place);
     const Float alpha = RECIPE::STOPS::opacity(stands, place) / 100.0f;
     for (const Float one : {red, green, blue, alpha})
-      bytes.push_back(Byte(std::lround(one * ::FULL)));
+      bytes.push_back(Byte(std::llround(one * ::FULL)));
   }
   return bytes;
 }
@@ -45,12 +45,12 @@ auto plate(const String &key, const RAMP::Ramp &ramp) -> Whole {
   return strip.plate;
 }
 
-const Flag filed = FACE::offer(
-  FACE::Stay{.name = "ramp.strips", .left = [] {
-               for (const auto &[key, strip] : ::strips)
-                 PLATE::destroy(strip.plate);
-               ::strips.clear();
-             }});
+const Flag filed =
+  FACE::offer(FACE::Stay{.name = "ramp.strips", .left = [] {
+                           for (const auto &[key, strip] : ::strips)
+                             PLATE::destroy(strip.plate);
+                           ::strips.clear();
+                         }});
 
 }  // namespace
 

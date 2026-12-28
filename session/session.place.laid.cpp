@@ -14,9 +14,9 @@ auto side(Whole side, double scale, Whole most) -> Whole {
   return std::clamp<Whole>(wanted, 1, most);
 }
 
-auto along(Whole image, Whole canvas, Integer middle) -> Integer {
-  const Integer room = Integer(canvas) - Integer(image);
-  return std::clamp<Integer>(middle - Integer(image / 2), 0, room);
+auto along(Whole image, Whole canvas, Wide middle) -> Wide {
+  const Wide room = Wide(canvas) - Wide(image);
+  return std::clamp<Wide>(middle - Wide(image / 2), 0, room);
 }
 
 }  // namespace

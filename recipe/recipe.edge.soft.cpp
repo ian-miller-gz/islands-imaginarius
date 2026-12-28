@@ -23,12 +23,12 @@ auto blurred(const Soft &soft) -> Whole {
 auto wide(const Soft &soft) -> Flag { return BLUR::times(soft.sigma) > 0; }
 
 struct Split {
-  Integer whole = 0;
+  Wide whole = 0;
   Float part = 0;
 };
 auto split(Float length) -> Split {
   const Float whole = std::floor(length);
-  return {Integer(whole), length - whole};
+  return {Wide(whole), length - whole};
 }
 
 void taken(const Plane &from, Whole rim, Float x, Float y, Plane &to) {
@@ -38,7 +38,7 @@ void taken(const Plane &from, Whole rim, Float x, Float y, Plane &to) {
     const Float *north = one - from.w;
     Float *made = to.cells.data() + row * to.w;
 #pragma GCC ivdep
-    for (Integer at = 0; at < Integer(to.w); ++at)
+    for (Wide at = 0; at < Wide(to.w); ++at)
       made[at] = weights[0] * one[at] + weights[1] * one[at - 1] +
                  weights[2] * north[at] + weights[3] * north[at - 1];
   }

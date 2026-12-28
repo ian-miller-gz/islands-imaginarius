@@ -13,10 +13,10 @@ auto PHOTO::PATH::box(const Flat &flat) -> PICTURE::Window {
     }
   if (least.x > most.x || least.y > most.y) return {};
   const auto low = [](double at) {
-    return Integer(std::floor(std::max(at, -FAR))) - 1;
+    return Wide(std::floor(std::max(at, -FAR))) - 1;
   };
   const auto high = [](double at) {
-    return Integer(std::ceil(std::min(at, FAR))) + 1;
+    return Wide(std::ceil(std::min(at, FAR))) + 1;
   };
   return {{low(least.x), low(least.y)}, {high(most.x), high(most.y)}};
 }

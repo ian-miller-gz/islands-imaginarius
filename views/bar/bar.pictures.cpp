@@ -14,7 +14,7 @@ auto made() -> Vector<MENU::Item> {
   Vector<MENU::Item> items;
   for (const Whole one : DOCUMENTS::GET::all())
     items.push_back(
-      {.text = ROOM::cut(SESSION::FILE::GET::name(one), ::SIZE, ::WIDEST),
+      {.text = ROOM::cut(SESSION::FILING::GET::name(one), ::SIZE, ::WIDEST),
        .ticked = one == DOCUMENTS::GET::front()});
   return items;
 }

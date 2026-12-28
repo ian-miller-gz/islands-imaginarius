@@ -22,7 +22,7 @@ auto apart(Spot one, Spot other) -> Float {
 
 auto sampled(Reader &from, Spot source, Float shrunk) -> Lane {
   if (shrunk < ::SHRUNK) return RECIPE::cubic(from, source.x, source.y);
-  const Whole coarser = Whole(std::lround(std::log2(shrunk)));
+  const Whole coarser = Whole(std::llround(std::log2(shrunk)));
   return RECIPE::linear(
     from, std::min(coarser, RECIPE::COARSEST), source.x, source.y);
 }
@@ -39,7 +39,7 @@ void tile(
   const Float left = Float(all.from.x) + 0.5f;
   Vector<Spot> here(wide + 1), below(wide + 1);
   ::row(warp, {left, Float(all.from.y) + 0.5f}, below);
-  for (Integer y = all.from.y; y < all.to.y; ++y) {
+  for (Wide y = all.from.y; y < all.to.y; ++y) {
     std::swap(here, below);
     ::row(warp, {left, Float(y) + 1.5f}, below);
     const Whole first = Whole(y - to.window.from.y) * pitch +
@@ -50,17 +50,17 @@ void tile(
         std::max(::apart(here[at], here[at + 1]), ::apart(here[at], below[at]));
       RECIPE::put(
         to, first + at,
-        here[at] == own ? RECIPE::pixel(from, all.from.x + Integer(at), y)
+        here[at] == own ? RECIPE::pixel(from, all.from.x + Wide(at), y)
                         : ::sampled(from, here[at], shrunk));
     }
   }
 }
 
 void laid(Reader &from, const Warp &warp, Field &to) {
-  constexpr Integer SIDE = PICTURE::SIDE;
+  constexpr Wide SIDE = PICTURE::SIDE;
   const auto &[first, last] = to.window;
-  for (Integer y = first.y; y < last.y; y += SIDE)
-    for (Integer x = first.x; x < last.x; x += SIDE)
+  for (Wide y = first.y; y < last.y; y += SIDE)
+    for (Wide x = first.x; x < last.x; x += SIDE)
       ::tile(
         from, warp,
         {{x, y}, {std::min(x + SIDE, last.x), std::min(y + SIDE, last.y)}}, to);
@@ -68,12 +68,12 @@ void laid(Reader &from, const Warp &warp, Field &to) {
 
 }  // namespace
 
-auto PHOTO::RECIPE::pixel(Reader &from, Integer x, Integer y) -> Lane {
+auto PHOTO::RECIPE::pixel(Reader &from, Wide x, Wide y) -> Lane {
   return nearest(from, Float(x) + 0.5f, Float(y) + 0.5f);
 }
 
 void PHOTO::RECIPE::filled(
-  Field &to, const std::function<Lane(Integer x, Integer y)> &act) {
+  Field &to, const std::function<Lane(Wide x, Wide y)> &act) {
   swept(to, act);
 }
 

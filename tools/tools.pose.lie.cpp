@@ -12,7 +12,7 @@ auto around(const Corners &corners) -> Window {
   const auto [west, east] = std::ranges::minmax(corners, {}, &Spot::x);
   const auto [north, south] = std::ranges::minmax(corners, {}, &Spot::y);
   const auto held = [](double value) {
-    return Integer(std::clamp(value, -1e6, 1e6));
+    return Wide(std::clamp(value, -1e6, 1e6));
   };
   return {
     {held(std::floor(west.x)) - 1, held(std::floor(north.y)) - 1},
@@ -39,8 +39,8 @@ auto PHOTO::TOOLS::POSE::lie(
   const Held &held, const Matrix &lie, Reading reading) -> Lie {
   if (::still(lie))
     return moved(
-      held, {Integer(std::lround(lie.rows[2] / lie.rows[8])),
-             Integer(std::lround(lie.rows[5] / lie.rows[8]))});
+      held, {Wide(std::llround(lie.rows[2] / lie.rows[8])),
+             Wide(std::llround(lie.rows[5] / lie.rows[8]))});
   const Spot from{double(held.from.x), double(held.from.y)};
   return {
     RESAMPLE::way(RESAMPLE::times(lie, RESAMPLE::shift(from))), reading,

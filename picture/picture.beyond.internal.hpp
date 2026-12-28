@@ -12,9 +12,9 @@ auto lies(Size size, Cell cell) -> Lies;
 template <typename Told>
 auto each(Cell cell, Told told) -> Shade {
   Cells made;
-  for (Integer y = 0; y < Integer(SIDE); ++y)
-    for (Integer x = 0; x < Integer(SIDE); ++x)
-      made[Whole(y * Integer(SIDE) + x)] = told(Cell{cell.x + x, cell.y + y});
+  for (Wide y = 0; y < Wide(SIDE); ++y)
+    for (Wide x = 0; x < Wide(SIDE); ++x)
+      made[Whole(y * Wide(SIDE) + x)] = told(Cell{cell.x + x, cell.y + y});
   return PICTURE::shade(made);
 }
 

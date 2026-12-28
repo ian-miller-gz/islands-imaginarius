@@ -53,7 +53,7 @@ auto turned() -> String {
   const auto [north, south] =
     std::ranges::minmax(box.corners, {}, &PICTURE::Spot::y);
   const auto told = [](double value) {
-    return std::to_string(std::lround(value));
+    return std::to_string(std::llround(value));
   };
   return PHOTO::TEXT::fill(
     "property.place", {told(east.x - west.x), told(south.y - north.y),

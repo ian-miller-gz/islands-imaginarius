@@ -58,7 +58,7 @@ auto PHOTO::PICTURE::BEYOND::wide(
 
 auto PHOTO::PICTURE::BEYOND::framed(
   const Layer &layer, Cell by, Size size, const Window &window) -> Layer {
-  const auto apart = [&by](const Window &one, Integer way) {
+  const auto apart = [&by](const Window &one, Wide way) {
     return Window{
       {one.from.x + way * by.x, one.from.y + way * by.y},
       {one.to.x + way * by.x, one.to.y + way * by.y}};
@@ -92,5 +92,5 @@ auto PHOTO::PICTURE::BEYOND::drawn(const Layer &layer) -> Window {
   FRAME::Frame frame;
   if (!FRAME::content(alone, frame)) return {};
   const Cell from{all.from.x + frame.x, all.from.y + frame.y};
-  return {from, {from.x + Integer(frame.w), from.y + Integer(frame.h)}};
+  return {from, {from.x + Wide(frame.w), from.y + Wide(frame.h)}};
 }

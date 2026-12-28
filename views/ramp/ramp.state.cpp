@@ -8,8 +8,8 @@
 namespace {
 using namespace PHOTO;
 using namespace PHOTO::VIEWS;
-using RAMP::state;
 using PHOTO::PALETTE::Channel;
+using RAMP::state;
 namespace STOPS = RECIPE::STOPS;
 namespace HSV = PHOTO::PALETTE::HSV;
 
@@ -17,7 +17,7 @@ constexpr Float FULL = 255.0f;
 constexpr Whole KEPT = 100;
 
 auto byte(Float part) -> Channel {
-  return Channel(std::lround(part * ::FULL));
+  return Channel(std::llround(part * ::FULL));
 }
 
 }  // namespace
@@ -45,8 +45,7 @@ auto PHOTO::VIEWS::RAMP::undo() -> Flag {
   now.now = now.settled = now.past.back();
   now.past.pop_back();
   choose(
-    now.kind,
-    std::min(now.stop, STOPS::count(now.now.ramp, now.kind) - 1));
+    now.kind, std::min(now.stop, STOPS::count(now.now.ramp, now.kind) - 1));
   now.subject.take(now.now.ramp, true);
   return true;
 }
@@ -69,8 +68,7 @@ auto PHOTO::VIEWS::RAMP::coloured() -> Colour {
   const auto &[now, stops] = std::pair(state().stop, state().now.ramp.stops);
   if (state().kind != STOPS::COLOURS || now >= stops.size()) return {};
   const auto &[red, green, blue] = stops[now].colour;
-  return {
-    ::byte(red), ::byte(green), ::byte(blue), PHOTO::PALETTE::WHOLE};
+  return {::byte(red), ::byte(green), ::byte(blue), PHOTO::PALETTE::WHOLE};
 }
 
 void PHOTO::VIEWS::RAMP::colour(Colour colour) {

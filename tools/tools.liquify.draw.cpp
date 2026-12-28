@@ -29,9 +29,9 @@ auto places(Whole level) -> Places {
 auto plane(const Mesh &mesh, Whole level, PICTURE::Cell corner) -> Plane {
   const Whole step = level > ::EVEN ? Whole{1} << (level - ::EVEN) : 1;
   const Whole side = level > ::EVEN ? SIDE : (SIDE << level) / PITCH;
-  const Integer pitch = PITCH, middle = Integer(step / 2);
-  const auto first = [&](Integer at) {
-    return (at << Integer(level)) / pitch + middle;
+  const Wide pitch = PITCH, middle = Wide(step / 2);
+  const auto first = [&](Wide at) {
+    return (at << Wide(level)) / pitch + middle;
   };
   Plane made{
     .from = {first(corner.x), first(corner.y)},

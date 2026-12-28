@@ -21,7 +21,7 @@ void hued(Float along) {
 void cleared(Float along) {
   const COLOUR::Mark now = COLOUR::GET::now();
   Colour colour = now.colour;
-  colour.alpha = Channel(std::lround(along * ::FULL));
+  colour.alpha = Channel(std::llround(along * ::FULL));
   COLOUR::back({colour, now.mix, now.name});
 }
 

@@ -44,8 +44,8 @@ void roomed(Whole region, SURFACE::Look look, GFX::Pass &pass) {
   const Float north = std::round(Float(y) * look.scale);
   look.checker = {
     look.left + west, look.top + north,
-    std::round(Float(x + Integer(w)) * look.scale) - west,
-    std::round(Float(y + Integer(h)) * look.scale) - north};
+    std::round(Float(x + Wide(w)) * look.scale) - west,
+    std::round(Float(y + Wide(h)) * look.scale) - north};
   look.crop = ::cut(look.crop, look.checker);
   look.grid = {};
   look.bare = true;

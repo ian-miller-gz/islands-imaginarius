@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
-#include <common.hpp>
+#include "../cartridge.hpp"
 
 namespace PHOTO::TOOLS::CARRY {
 
@@ -36,6 +36,6 @@ auto line(
   -> Slot;
 
 auto scrolled(Pace &pace, Float seconds, const Slot &list, Float row, Point at)
-  -> Integer;
+  -> Wide;
 
 }  // namespace PHOTO::TOOLS::CARRY

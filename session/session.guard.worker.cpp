@@ -12,8 +12,8 @@ auto placed(const Writing &writing) -> String {
   return writing.folder + "/" + writing.file;
 }
 
-auto started(const Writing &writing) -> Integer {
-  Integer began = DISK::GET::now();
+auto started(const Writing &writing) -> Wide {
+  Wide began = DISK::GET::now();
   for (const Found &found : list())
     if (found.number == writing.head.number)
       began = std::max(began, found.began + 1);

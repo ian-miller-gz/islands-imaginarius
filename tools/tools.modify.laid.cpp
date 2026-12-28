@@ -11,7 +11,7 @@ using PICTURE::SIDE;
 
 auto toned(const Window &part, const Tone &tone) -> PICTURE::Shade {
   PICTURE::Cells cells{};
-  for (Integer y = part.from.y; y < part.to.y; ++y) {
+  for (Wide y = part.from.y; y < part.to.y; ++y) {
     const Whole at = Whole(y) % SIDE * SIDE + Whole(part.from.x) % SIDE;
     tone(y, part.from.x, part.to.x, cells.data() + at);
   }
@@ -26,7 +26,7 @@ auto PHOTO::TOOLS::MODIFY::laid(
   Vector<PICTURE::Dab> dabs(PICTURE::tiles(cover.size));
   const auto part = [&](Whole tile) {
     const PICTURE::Cell corner = PICTURE::corner(cover.size, tile);
-    const Integer side = Integer(SIDE);
+    const Wide side = Wide(SIDE);
     const Window met = {
       {std::max(corner.x, window.from.x), std::max(corner.y, window.from.y)},
       {std::min(corner.x + side, window.to.x),

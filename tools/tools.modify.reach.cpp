@@ -23,8 +23,7 @@ auto far(
     for (Whole y = at * LANES; y < last; ++y) {
       Byte *set = seeds.set.data() + y * seeds.wide;
       read(
-        cover, window.from.y + Integer(y), window.from.x, window.to.x,
-        row.data());
+        cover, window.from.y + Wide(y), window.from.x, window.to.x, row.data());
       for (Whole x = 0; x < seeds.wide; ++x)
         set[x] = Byte((row[x] >= ::HALF) == selected);
     }
@@ -38,10 +37,10 @@ auto toned(
   const Cover &cover, const Window &window, const Vector<Float> &far,
   Float rise, Float slope, const Share &share) -> Cover {
   const Whole wide = Whole(window.to.x - window.from.x);
-  const auto tone = [&](Integer y, Integer from, Integer to, Channel *row) {
+  const auto tone = [&](Wide y, Wide from, Wide to, Channel *row) {
     const Float *line = far.data() + Whole(y - window.from.y) * wide +
                         Whole(from - window.from.x);
-    for (Integer x = 0; x < to - from; ++x)
+    for (Wide x = 0; x < to - from; ++x)
       row[x] =
         Channel(std::clamp(rise + slope * line[x], 0.0f, 1.0f) * 255.0f + 0.5f);
   };
@@ -49,10 +48,10 @@ auto toned(
 }
 
 void framed(const Cover &cover, const Window &window, Vector<Float> &far) {
-  const Integer east = Integer(cover.size.w), south = Integer(cover.size.h);
+  const Wide east = Wide(cover.size.w), south = Wide(cover.size.h);
   Float *cell = far.data();
-  for (Integer y = window.from.y; y < window.to.y; ++y)
-    for (Integer x = window.from.x; x < window.to.x; ++x, ++cell)
+  for (Wide y = window.from.y; y < window.to.y; ++y)
+    for (Wide x = window.from.x; x < window.to.x; ++x, ++cell)
       *cell =
         std::min(*cell, Float(std::min({x + 1, y + 1, east - x, south - y})));
 }

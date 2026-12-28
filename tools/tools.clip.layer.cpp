@@ -15,7 +15,7 @@ auto home(const Clip &clip, Cell at, Size size) -> Flag {
 
 auto laid(const Clip &clip, Cell at, Size size) -> Tiles {
   if (::home(clip, at, size)) return clip.tiles;
-  const Integer w = Integer(clip.size.w), h = Integer(clip.size.h);
+  const Wide w = Wide(clip.size.w), h = Wide(clip.size.h);
   Vector<Patch> patches;
   for (const Whole tile : met(size, {at, {at.x + w, at.y + h}})) {
     const Tile made =
@@ -26,7 +26,7 @@ auto laid(const Clip &clip, Cell at, Size size) -> Tiles {
 }
 
 auto spread(Layer layer, const Clip &clip, Cell at, Size size) -> Layer {
-  const Integer w = Integer(clip.size.w), h = Integer(clip.size.h);
+  const Wide w = Wide(clip.size.w), h = Wide(clip.size.h);
   const Window all = BEYOND::room({at, {at.x + w, at.y + h}}, size);
   const Size wide{Whole(all.to.x - all.from.x), Whole(all.to.y - all.from.y)};
   layer.tiles = ::laid(clip, {at.x - all.from.x, at.y - all.from.y}, wide);

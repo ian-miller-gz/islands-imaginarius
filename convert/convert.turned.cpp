@@ -25,8 +25,8 @@ constexpr Turn TURNS[] = {
 auto PHOTO::CONVERT::way(PICTURE::Size stored, Whole turn) -> Way {
   const Flag known = turn >= 1 && turn <= std::size(::TURNS);
   const auto [crossed, across, down] = ::TURNS[known ? turn - 1 : 0];
-  const Integer w = Integer(stored.w), h = Integer(stored.h);
-  const Integer column = across ? -1 : 1, row = down ? -w : w;
+  const Wide w = Wide(stored.w), h = Wide(stored.h);
+  const Wide column = across ? -1 : 1, row = down ? -w : w;
   return {
     crossed ? PICTURE::Size{stored.h, stored.w} : stored,
     (across ? w - 1 : 0) + (down ? (h - 1) * w : 0), crossed ? row : column,
@@ -40,7 +40,8 @@ auto PHOTO::CONVERT::turned(Raster raster, Whole turn) -> Raster {
   seen.pixels.reserve(raster.pixels.size());
   for (Whole y = 0; y < seen.h; ++y)
     for (Whole x = 0; x < seen.w; ++x)
-      seen.pixels.push_back(raster.pixels[Whole(
-        way.from + Integer(y) * way.down + Integer(x) * way.right)]);
+      seen.pixels.push_back(
+        raster
+          .pixels[Whole(way.from + Wide(y) * way.down + Wide(x) * way.right)]);
   return seen;
 }

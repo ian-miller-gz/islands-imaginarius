@@ -29,8 +29,8 @@ auto cut(Picture &picture, const Vector<Whole> &roots, Flag members) -> Whole {
       static_cast<void>(STACK::freed(picture, root));
       continue;
     }
-    const auto first = picture.layers.begin() + Integer(from);
-    picture.layers.erase(first, first + Integer(count));
+    const auto first = picture.layers.begin() + Wide(from);
+    picture.layers.erase(first, first + Wide(count));
   }
   return lowest;
 }
@@ -49,7 +49,7 @@ auto PHOTO::PICTURE::STACK::freed(Picture &picture, Whole group)
     layer.facts.clipped = layer.facts.clipped || facts.clipped;
     freed.insert(freed.begin(), layer.number);
   }
-  picture.layers.erase(picture.layers.begin() + Integer(entry));
+  picture.layers.erase(picture.layers.begin() + Wide(entry));
   return freed;
 }
 

@@ -7,14 +7,14 @@
 namespace {
 using namespace PHOTO;
 
-constexpr Integer STEP = PICTURE::SIDE;
+constexpr Wide STEP = PICTURE::SIDE;
 
 auto counted(Whole side) -> Whole {
   return (side + PICTURE::SIDE - 1) / PICTURE::SIDE;
 }
 
-auto held(Integer value, Whole most) -> Integer {
-  return std::clamp<Integer>(value, 0, Integer(most));
+auto held(Wide value, Whole most) -> Wide {
+  return std::clamp<Wide>(value, 0, Wide(most));
 }
 
 }  // namespace
@@ -24,7 +24,7 @@ auto PHOTO::PICTURE::fits(Size size) -> Flag {
   return w > 0 && h > 0 && w <= MOST && h <= MOST && w * h <= AREA;
 }
 
-auto PHOTO::PICTURE::floored(Integer value, Integer by) -> Integer {
+auto PHOTO::PICTURE::floored(Wide value, Wide by) -> Wide {
   return value / by - (value % by < 0 ? 1 : 0);
 }
 
@@ -43,35 +43,35 @@ auto PHOTO::PICTURE::seat(Size size, Cell cell) -> Whole {
 
 auto PHOTO::PICTURE::corner(Size size, Whole tile) -> Cell {
   const Whole row = std::max<Whole>(across(size), 1);
-  return {Integer(tile % row) * ::STEP, Integer(tile / row) * ::STEP};
+  return {Wide(tile % row) * ::STEP, Wide(tile / row) * ::STEP};
 }
 
 auto PHOTO::PICTURE::met(Size size, const Window &window) -> Vector<Whole> {
-  const Integer west = ::held(window.from.x, size.w) / ::STEP;
-  const Integer east = ::held(window.to.x, size.w);
-  const Integer north = ::held(window.from.y, size.h) / ::STEP;
-  const Integer south = ::held(window.to.y, size.h);
+  const Wide west = ::held(window.from.x, size.w) / ::STEP;
+  const Wide east = ::held(window.to.x, size.w);
+  const Wide north = ::held(window.from.y, size.h) / ::STEP;
+  const Wide south = ::held(window.to.y, size.h);
   Vector<Whole> reached;
   if (
-    window.from.x >= std::min(window.to.x, Integer(size.w)) ||
-    window.from.y >= std::min(window.to.y, Integer(size.h)))
+    window.from.x >= std::min(window.to.x, Wide(size.w)) ||
+    window.from.y >= std::min(window.to.y, Wide(size.h)))
     return reached;
-  for (Integer y = north; y * ::STEP < south; ++y)
-    for (Integer x = west; x * ::STEP < east; ++x)
+  for (Wide y = north; y * ::STEP < south; ++y)
+    for (Wide x = west; x * ::STEP < east; ++x)
       reached.push_back(Whole(y) * across(size) + Whole(x));
   return reached;
 }
 
 auto PHOTO::PICTURE::window(Size size) -> Window {
-  return {{0, 0}, {Integer(size.w), Integer(size.h)}};
+  return {{0, 0}, {Wide(size.w), Wide(size.h)}};
 }
 
 auto PHOTO::PICTURE::inside(Size size, Whole tile) -> Rows {
   Rows rows{};
   const Cell at = corner(size, tile);
-  const Integer wide = Integer(size.w) - at.x, deep = Integer(size.h) - at.y;
+  const Wide wide = Wide(size.w) - at.x, deep = Wide(size.h) - at.y;
   if (wide <= 0) return rows;
   const Row row = wide >= ::STEP ? ~Row{0} : (Row{1} << wide) - 1;
-  for (Integer y = 0; y < std::min(deep, ::STEP); ++y) rows[Whole(y)] = row;
+  for (Wide y = 0; y < std::min(deep, ::STEP); ++y) rows[Whole(y)] = row;
   return rows;
 }

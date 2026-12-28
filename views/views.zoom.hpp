@@ -4,7 +4,7 @@
 
 namespace PHOTO::VIEWS::ZOOM {
 
-auto step(Integer turns) -> Flag;
+auto step(Wide turns) -> Flag;
 
 auto to(Float scale) -> Flag;
 

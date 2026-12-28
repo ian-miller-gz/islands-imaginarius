@@ -35,7 +35,7 @@ auto PHOTO::COMPOSITE::quick(Flat &flat, const Picture &picture, Whole tile)
   const Whole from = lowest(whole);
   if (mark <= from) return laid(whole, corner);
   auto &[sheets, under, effects] = found->second;
-  Stack held(whole.begin() + Integer(from), whole.begin() + Integer(mark));
+  Stack held(whole.begin() + Wide(from), whole.begin() + Wide(mark));
   if (sheets != held) {
     under.clear();
     run(under, held.data(), held.data() + held.size(), corner);

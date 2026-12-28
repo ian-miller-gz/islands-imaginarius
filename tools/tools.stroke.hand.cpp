@@ -14,10 +14,10 @@ constexpr Float CORNER = 45.2549f;
 
 auto box(const Leg &leg, Float reach) -> PICTURE::Window {
   const auto low = [&](Float a, Float b) {
-    return Integer(std::floor(std::min(a, b) - reach));
+    return Wide(std::floor(std::min(a, b) - reach));
   };
   const auto high = [&](Float a, Float b) {
-    return Integer(std::ceil(std::max(a, b) + reach));
+    return Wide(std::ceil(std::max(a, b) + reach));
   };
   return {
     {low(leg.ax, leg.bx), low(leg.ay, leg.by)},

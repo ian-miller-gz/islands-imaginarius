@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-#include <algorithm>
 #include <filesystem>
 
 #include "file.hpp"
@@ -8,18 +7,15 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::VIEWS;
 using Path = std::filesystem::path;
-namespace KEPT = SESSION::FILE;
+namespace KEPT = SESSION::FILING;
 namespace FOLDERS = SESSION::FOLDERS;
 
 constexpr STRING::Hot OPEN = "file.open", SAVE = "file.save";
-constexpr Char BETWEEN = '/', INSTEAD = '-';
 
 Whole named = 0;
 
 auto written(Whole document) -> String {
-  String name = KEPT::GET::name(document);
-  std::ranges::replace(name, ::BETWEEN, ::INSTEAD);
-  return name;
+  return PHOTO::PALETTE::FILING::fitted(KEPT::GET::name(document));
 }
 
 void raised(Whole document, const String &folder, const String &name) {
@@ -30,7 +26,7 @@ void raised(Whole document, const String &folder, const String &name) {
      .folder = folder,
      .name = name,
      .ending = KEPT::ENDING},
-    FILE::DOOR);
+    FILING::DOOR);
 }
 
 void saved(const String &path) {
@@ -42,19 +38,19 @@ void saved(const String &path) {
   DISK::Stand stand;
   const Flag own = whole == KEPT::GET::path(::named) &&
                    DISK::stand(whole, stand) == DISK::DONE;
-  if (own) return FILE::over(::named, whole);
+  if (own) return FILING::over(::named, whole);
   KEPT::save(::named, whole, false);
 }
 
 }  // namespace
 
-void PHOTO::VIEWS::FILE::open() {
+void PHOTO::VIEWS::FILING::open() {
   CHOOSER::raise(
     ::OPEN, {.mode = CHOOSER::OPEN, .folder = FOLDERS::standing(FOLDERS::OPEN)},
     DOOR);
 }
 
-void PHOTO::VIEWS::FILE::save(Whole document) {
+void PHOTO::VIEWS::FILING::save(Whole document) {
   TRANSFORM::settle();
   LIQUIFY::settle();
   const String path = KEPT::GET::path(document);
@@ -62,7 +58,7 @@ void PHOTO::VIEWS::FILE::save(Whole document) {
   KEPT::save(document, path, false);
 }
 
-void PHOTO::VIEWS::FILE::ask(Whole document) {
+void PHOTO::VIEWS::FILING::ask(Whole document) {
   TRANSFORM::settle();
   LIQUIFY::settle();
   const String own = KEPT::GET::path(document);
@@ -74,11 +70,11 @@ void PHOTO::VIEWS::FILE::ask(Whole document) {
     ::written(document));
 }
 
-void PHOTO::VIEWS::FILE::ask(Whole document, const String &path) {
+void PHOTO::VIEWS::FILING::ask(Whole document, const String &path) {
   ::raised(document, Path(path).parent_path().string(), FILES::named(path));
 }
 
-void PHOTO::VIEWS::FILE::chosen() {
+void PHOTO::VIEWS::FILING::chosen() {
   String path;
   if (CHOOSER::taken(::OPEN, path) && !path.empty()) KEPT::open(path);
   if (CHOOSER::taken(::SAVE, path)) ::saved(path);

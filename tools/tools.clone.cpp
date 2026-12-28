@@ -10,17 +10,15 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer STEP = SIDE;
+constexpr Wide STEP = SIDE;
 
 void copied(Pixels &made, const Pixels &held, Cell lies, Cell from, Size size) {
-  const Integer west = std::max(lies.x, from.x);
-  const Integer east =
-    std::min(std::min(lies.x, from.x) + ::STEP, Integer(size.w));
-  const Integer north = std::max(lies.y, from.y);
-  const Integer south =
-    std::min(std::min(lies.y, from.y) + ::STEP, Integer(size.h));
+  const Wide west = std::max(lies.x, from.x);
+  const Wide east = std::min(std::min(lies.x, from.x) + ::STEP, Wide(size.w));
+  const Wide north = std::max(lies.y, from.y);
+  const Wide south = std::min(std::min(lies.y, from.y) + ::STEP, Wide(size.h));
   if (east <= west) return;
-  for (Integer y = north; y < south; ++y)
+  for (Wide y = north; y < south; ++y)
     std::copy_n(
       held.begin() + (y - lies.y) * ::STEP + west - lies.x, east - west,
       made.begin() + (y - from.y) * ::STEP + west - from.x);

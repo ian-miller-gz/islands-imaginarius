@@ -33,7 +33,7 @@ auto PHOTO::PICTURE::BEYOND::narrow(Layer wide, const Window &window, Size size)
                regathered(wide.tiles, back, across(size), tile), size, tile)});
   for (const Whole tile : met(
          wide.tiles.size,
-         {back, {back.x + Integer(size.w), back.y + Integer(size.h)}})) {
+         {back, {back.x + Wide(size.w), back.y + Wide(size.h)}})) {
     const Cell lies = corner(wide.tiles.size, tile);
     const Rows held =
       ::covered(size, {lies.x + window.from.x, lies.y + window.from.y});

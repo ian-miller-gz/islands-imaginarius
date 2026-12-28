@@ -8,11 +8,11 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer LONG = Integer(SIDE);
+constexpr Wide LONG = Wide(SIDE);
 
-void widened(Window &found, const Colour *row, Integer y) {
-  const auto seen = [row](Integer x) { return row[x].alpha != 0; };
-  Integer first = 0, last = ::LONG;
+void widened(Window &found, const Colour *row, Wide y) {
+  const auto seen = [row](Wide x) { return row[x].alpha != 0; };
+  Wide first = 0, last = ::LONG;
   while (first < last && !seen(first)) ++first;
   if (first == last) return;
   while (!seen(last - 1)) --last;
@@ -28,7 +28,7 @@ auto PHOTO::ALIGN::drawn(const Tiles &tiles, const WORK::Share &share)
     const Tile &tile = at(tiles, place);
     if (!tile) return true;
     Window found;
-    for (Integer y = 0; y < ::LONG; ++y)
+    for (Wide y = 0; y < ::LONG; ++y)
       ::widened(found, tile->data() + Whole(y) * SIDE, y);
     const auto [x, y] = corner(tiles.size, place);
     boxes[place] = {

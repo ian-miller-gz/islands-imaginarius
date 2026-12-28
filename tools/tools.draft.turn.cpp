@@ -14,7 +14,7 @@ auto taken(Draft &draft, Whole tiles, const Window &view) -> Vector<Whole> {
   for (const Whole tile : met(draft.before.size, view)) seen[tile] = true;
   Vector<Whole> &stale = draft.stale;
   std::ranges::stable_partition(stale, [&](Whole tile) { return seen[tile]; });
-  const auto end = stale.begin() + Integer(std::min(tiles, stale.size()));
+  const auto end = stale.begin() + Wide(std::min(tiles, stale.size()));
   Vector<Whole> taken(stale.begin(), end);
   stale.erase(stale.begin(), end);
   for (const Whole tile : taken) draft.awaited[tile] = false;

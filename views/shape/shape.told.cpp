@@ -19,13 +19,13 @@ void turned() {
   if (now.document == 0 || !now.shown) return;
   const auto &[x, y, w, h] = now.box;
   Vector<String> parts = {
-    std::to_string(std::lround(std::abs(w))),
-    std::to_string(std::lround(std::abs(h)))};
+    std::to_string(std::llround(std::abs(w))),
+    std::to_string(std::llround(std::abs(h)))};
   const Flag line = std::string_view(now.tool) == SHAPE::LINE;
   if (line)
     parts.push_back(
       std::to_string(
-        std::lround(std::atan2(-h, w) * ::HALF / std::numbers::pi)));
+        std::llround(std::atan2(-h, w) * ::HALF / std::numbers::pi)));
   FOOT::say(FOOT::PULL, PHOTO::TEXT::fill(line ? ::LEAN : ::SIZE, parts));
 }
 

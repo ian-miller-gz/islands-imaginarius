@@ -20,8 +20,8 @@ auto whole(Float side) -> Float {
   return std::clamp(std::round(side), 1.0f, ::MOST);
 }
 
-auto pulled(Integer from, Integer to, Flag centred) -> Float {
-  const Integer reach = std::abs(to - from);
+auto pulled(Wide from, Wide to, Flag centred) -> Float {
+  const Wide reach = std::abs(to - from);
   return Float(centred ? 2 * reach + 1 : reach + 1);
 }
 
@@ -39,8 +39,8 @@ auto sides(Cell from, Cell to, const Rule &rule) -> Sides {
   return rule.square ? ::kept(free, {}) : free;
 }
 
-auto placed(Integer from, Integer to, Whole wide, Flag centred) -> Integer {
-  const Integer reach = Integer(wide) - 1;
+auto placed(Wide from, Wide to, Whole wide, Flag centred) -> Wide {
+  const Wide reach = Wide(wide) - 1;
   if (centred) return from - reach / 2;
   return to < from ? from - reach : from;
 }
@@ -48,10 +48,10 @@ auto placed(Integer from, Integer to, Whole wide, Flag centred) -> Integer {
 }  // namespace
 
 auto PHOTO::TOOLS::SELECT::held(Cell cell, PICTURE::Size picture) -> Cell {
-  constexpr Integer BEYOND = PICTURE::MOST;
+  constexpr Wide BEYOND = PICTURE::MOST;
   return {
-    std::clamp(cell.x, -BEYOND, Integer(picture.w) - 1 + BEYOND),
-    std::clamp(cell.y, -BEYOND, Integer(picture.h) - 1 + BEYOND)};
+    std::clamp(cell.x, -BEYOND, Wide(picture.w) - 1 + BEYOND),
+    std::clamp(cell.y, -BEYOND, Wide(picture.h) - 1 + BEYOND)};
 }
 
 auto PHOTO::TOOLS::SELECT::box(Cell from, Cell to, const Rule &rule) -> Box {

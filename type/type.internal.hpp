@@ -15,15 +15,14 @@ struct Metre {
 };
 auto metre(const Font &font) -> Metre;
 
-auto glyph(const Font &font, Whole code) -> Integer;
+auto glyph(const Font &font, Whole code) -> Wide;
 
-auto advance(const Font &font, Integer glyph) -> double;
+auto advance(const Font &font, Wide glyph) -> double;
 
-auto kern(const Font &font, Integer from, Integer to) -> double;
+auto kern(const Font &font, Wide from, Wide to) -> double;
 
 void draw(
-  const Font &font, Integer glyph, PATH::Point at, double size,
-  PATH::Path &path);
+  const Font &font, Wide glyph, PATH::Point at, double size, PATH::Path &path);
 
 void join(PATH::Path &path);
 
@@ -31,7 +30,7 @@ struct Letter {
   Whole from = 0;
   Whole code = 0;
   std::shared_ptr<const Font> font;
-  Integer glyph = 0;
+  Wide glyph = 0;
   double wide = 0;
   double kern = 0;
 };

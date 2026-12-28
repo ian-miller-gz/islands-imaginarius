@@ -12,12 +12,11 @@ auto tick(STRING::Hot id, Float resting) -> SHEET::Field {
 }
 
 auto other(const SHEET::Values &values) -> Flag {
-  const SHEET::Values now =
-    SHEET::held(GRADIENT::sheet(), GRADIENT::got());
+  const SHEET::Values now = SHEET::held(GRADIENT::sheet(), GRADIENT::got());
   const Whole form = SHEET::find(GRADIENT::sheet(), "form");
   const Whole ends = SHEET::place(GRADIENT::sheet(), form, 0, now);
   return SHEET::place(GRADIENT::sheet(), form, 0, values) != ends ||
-         !std::equal(now.begin(), now.begin() + Integer(ends), values.begin());
+         !std::equal(now.begin(), now.begin() + Wide(ends), values.begin());
 }
 
 }  // namespace
@@ -41,8 +40,14 @@ auto PHOTO::VIEWS::GRADIENT::sheet() -> const SHEET::Sheet & {
 auto PHOTO::VIEWS::GRADIENT::got() -> SHEET::Values {
   const Choice &now = GET::choice();
   SHEET::Values made = {
-    0, 0, Float(now.form), Float(now.blend), Float(now.opacity),
-    Float(now.reverse), Float(now.dither), Float(now.clear)};
+    0,
+    0,
+    Float(now.form),
+    Float(now.blend),
+    Float(now.opacity),
+    Float(now.reverse),
+    Float(now.dither),
+    Float(now.clear)};
   RECIPE::STOPS::put(made, 0, RAMP::worn(now.whose, now.own));
   return made;
 }

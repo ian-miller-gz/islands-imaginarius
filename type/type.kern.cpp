@@ -14,14 +14,14 @@ using TABLES::two;
 
 constexpr Whole ADVANCE = 4;
 
-auto advanced(const Vector<Byte> &bytes, Whole at, Whole form) -> Integer {
+auto advanced(const Vector<Byte> &bytes, Whole at, Whole form) -> Wide {
   if ((form & ::ADVANCE) == 0) return 0;
   const Whole before = Whole(std::popcount(form & (::ADVANCE - 1)));
   return std::int16_t(two(bytes, at + 2 * before));
 }
 
 auto spaced(const Vector<Byte> &bytes, Whole table, Whole from, Whole to)
-  -> std::optional<Integer> {
+  -> std::optional<Wide> {
   const Whole place = KERN::covered(bytes, table + two(bytes, table + 2), from);
   if (place == NONE) return {};
   const Whole one = two(bytes, table + 4), other = two(bytes, table + 6);
@@ -50,8 +50,8 @@ auto spaced(const Vector<Byte> &bytes, Whole table, Whole from, Whole to)
 
 auto PHOTO::FONTS::KERN::between(
   const Vector<Byte> &bytes, const Lookups &lookups, Whole from, Whole to)
-  -> Integer {
-  Integer sum = 0;
+  -> Wide {
+  Wide sum = 0;
   for (const Vector<Whole> &tables : lookups)
     for (const Whole table : tables)
       if (const auto far = ::spaced(bytes, table, from, to)) {

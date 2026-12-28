@@ -10,15 +10,15 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer STEP = SIDE;
+constexpr Wide STEP = SIDE;
 
 void copied(const Cells &source, Size inside, Cell by, Cells &made) {
-  const Integer west = std::max<Integer>(by.x, 0);
-  const Integer east = std::min(::STEP, by.x + Integer(inside.w));
-  const Integer north = std::max<Integer>(by.y, 0);
-  const Integer south = std::min(::STEP, by.y + Integer(inside.h));
+  const Wide west = std::max<Wide>(by.x, 0);
+  const Wide east = std::min(::STEP, by.x + Wide(inside.w));
+  const Wide north = std::max<Wide>(by.y, 0);
+  const Wide south = std::min(::STEP, by.y + Wide(inside.h));
   if (east <= west) return;
-  for (Integer y = north; y < south; ++y)
+  for (Wide y = north; y < south; ++y)
     std::copy_n(
       source.begin() + (y - by.y) * ::STEP + west - by.x, east - west,
       made.begin() + y * ::STEP + west);
@@ -50,8 +50,8 @@ auto PHOTO::PICTURE::room(Size size, Whole tile) -> Size {
     std::min(SIDE, size.w - Whole(at.x)), std::min(SIDE, size.h - Whole(at.y))};
 }
 
-auto PHOTO::PICTURE::shifted(
-  const Cover &cover, Integer x, Integer y, Size size) -> Cover {
+auto PHOTO::PICTURE::shifted(const Cover &cover, Wide x, Wide y, Size size)
+  -> Cover {
   return covered(size, cover.rest, [&](Whole tile) {
     const Cell at = corner(size, tile);
     return settled(::gathered(cover, {at.x - x, at.y - y}), room(size, tile));

@@ -47,11 +47,10 @@ void worn(const PICTURE::Recipe &recipe) {
   const PRESS::GET::Hover hover = PRESS::GET::hovered();
   if (!hover.over) return;
   const RESHAPE::Grip under =
-    handle().document != 0
-      ? handle().grip
-      : RESHAPE::grip(
-          recipe, {double(hover.at.x), double(hover.at.y)},
-          HANDLES::unit(hover.region));
+    handle().document != 0 ? handle().grip
+                           : RESHAPE::grip(
+                               recipe, {double(hover.at.x), double(hover.at.y)},
+                               HANDLES::unit(hover.region));
   if (under.hold == RESHAPE::NOTHING) return;
   const Flag boxed = under.hold == RESHAPE::BOX;
   HANDLES::wear(
@@ -65,7 +64,7 @@ void said(const PICTURE::Recipe &recipe) {
     return double(RECIPE::VECTOR::number(recipe, id));
   };
   const auto whole = [](double one) {
-    return std::to_string(std::lround(std::abs(one)));
+    return std::to_string(std::llround(std::abs(one)));
   };
   if (handle().grip.hold == RESHAPE::ROUND)
     return FOOT::say(
@@ -75,9 +74,9 @@ void said(const PICTURE::Recipe &recipe) {
       ? std::atan2(-told("h"), told("w")) * 180 / std::numbers::pi
       : told("angle");
   FOOT::say(
-    FOOT::PULL,
-    PHOTO::TEXT::fill(
-      ::LEAN, {whole(told("w")), whole(told("h")), std::format("{:g}", std::round(lean * 10) / 10)}));
+    FOOT::PULL, PHOTO::TEXT::fill(
+                  ::LEAN, {whole(told("w")), whole(told("h")),
+                           std::format("{:g}", std::round(lean * 10) / 10)}));
 }
 
 void shown() {
@@ -92,6 +91,10 @@ void shown() {
 }
 
 const Flag filed = VIEWS::offer(
-  Turn{.name = "shape.grip.show", .stage = TURN, .rank = ::SHOWN, .turn = ::shown});
+  Turn{
+    .name = "shape.grip.show",
+    .stage = TURN,
+    .rank = ::SHOWN,
+    .turn = ::shown});
 
 }  // namespace

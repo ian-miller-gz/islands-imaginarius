@@ -19,7 +19,7 @@ constexpr Whole SHARE = 64;
 void opened() {
   Store &now = store();
   const Whole side =
-    Whole(std::lround(LAYERS::THUMBS::SIDE * GFX::TEXT::GET::scale()));
+    Whole(std::llround(LAYERS::THUMBS::SIDE * GFX::TEXT::GET::scale()));
   if (now.plate == 0) now.plate = PLATE::create({WIDE, WIDE});
   if (now.side == side || side == 0) return;
   now.side = side;

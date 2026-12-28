@@ -7,14 +7,14 @@
 namespace {
 using namespace PHOTO;
 
-auto floored(Float at) -> Integer { return Integer(std::floor(at)); }
+auto floored(Float at) -> Wide { return Wide(std::floor(at)); }
 
-auto raised(Float at) -> Integer { return Integer(std::ceil(at)); }
+auto raised(Float at) -> Wide { return Wide(std::ceil(at)); }
 
 auto held(PICTURE::Cell cell, PICTURE::Size size) -> PICTURE::Cell {
   return {
-    std::clamp(cell.x, Integer{0}, Integer(size.w)),
-    std::clamp(cell.y, Integer{0}, Integer(size.h))};
+    std::clamp(cell.x, Wide{0}, Wide(size.w)),
+    std::clamp(cell.y, Wide{0}, Wide(size.h))};
 }
 
 }  // namespace
@@ -30,8 +30,8 @@ auto PHOTO::VIEWPORT::cell(Point at) -> Cell {
 }
 
 auto PHOTO::VIEWPORT::inside(Cell cell, Size picture) -> Flag {
-  return cell.x >= 0 && cell.y >= 0 && cell.x < Integer(picture.w) &&
-         cell.y < Integer(picture.h);
+  return cell.x >= 0 && cell.y >= 0 && cell.x < Wide(picture.w) &&
+         cell.y < Wide(picture.h);
 }
 
 auto PHOTO::VIEWPORT::whole(const Window &window, Size picture)

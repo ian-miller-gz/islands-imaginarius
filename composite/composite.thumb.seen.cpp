@@ -20,9 +20,9 @@ auto length(Whole whole, double share) -> Whole {
   return Whole(std::ceil(double(whole) * share - ::DUST));
 }
 
-auto between(double middle, Whole length, Whole most) -> Integer {
+auto between(double middle, Whole length, Whole most) -> Wide {
   const double from = middle - double(length) / 2;
-  return Integer(std::clamp(from, 0.0, double(most - length)));
+  return Wide(std::clamp(from, 0.0, double(most - length)));
 }
 
 auto peak(const Tiles &tiles, const Window &window) -> Channel {
@@ -39,7 +39,7 @@ void strengthened(Vector<Byte> &cell, Channel peak) {
     most = std::max(most, Channel(cell[at]));
   const double gain = std::clamp(double(peak) / double(most), 1.0, ::GAIN);
   for (Whole at = ::ALPHA; at < cell.size(); at += sizeof(Colour))
-    cell[at] = Byte(std::lround(double(Channel(cell[at])) * gain));
+    cell[at] = Byte(std::llround(double(Channel(cell[at])) * gain));
 }
 
 }  // namespace
@@ -56,9 +56,9 @@ auto PHOTO::COMPOSITE::THUMB::seen(Size size, const Window &drawn, Whole side)
   if (share > ::SMALL) return whole;
   const Whole w = ::length(size.w, share);
   const Whole h = ::length(size.h, share);
-  const Integer x = ::between(drawn.from.x + wide / 2, w, size.w);
-  const Integer y = ::between(drawn.from.y + deep / 2, h, size.h);
-  return {{x, y}, {x + Integer(w), y + Integer(h)}};
+  const Wide x = ::between(drawn.from.x + wide / 2, w, size.w);
+  const Wide y = ::between(drawn.from.y + deep / 2, h, size.h);
+  return {{x, y}, {x + Wide(w), y + Wide(h)}};
 }
 
 void PHOTO::COMPOSITE::THUMB::lay(

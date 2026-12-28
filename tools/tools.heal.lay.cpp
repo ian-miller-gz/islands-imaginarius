@@ -25,7 +25,7 @@ auto repaired(const Work &work, Whole tile, const Shade &cover) -> Tile {
   const Whole wide = work.grids.front().wide;
   for (Whole each = 0; each < made->size(); ++each) {
     const Cell cell = {
-      corner.x + Integer(each % SIDE), corner.y + Integer(each / SIDE)};
+      corner.x + Wide(each % SIDE), corner.y + Wide(each / SIDE)};
     if ((*cover)[each] == 0 || seat(work.picture.size, cell) == NONE) continue;
     const Colour read = given(work, cell);
     if (read.alpha == 0) continue;
@@ -50,10 +50,9 @@ auto PHOTO::TOOLS::HEAL::settle(Work &work, const WORK::Share &share) -> Flag {
     for (Whole at = 0; at < values.size(); ++at) {
       if (grid.states[at] != RIM) continue;
       const Cell cell =
-        moved(work.corner, {Integer(at % grid.wide), Integer(at / grid.wide)});
-      values[at] =
-        Float(colour(work.own, cell).*PARTS[part]) -
-        Float(given(work, cell).*PARTS[part]);
+        moved(work.corner, {Wide(at % grid.wide), Wide(at / grid.wide)});
+      values[at] = Float(colour(work.own, cell).*PARTS[part]) -
+                   Float(given(work, cell).*PARTS[part]);
     }
     solve(work.grids, values);
     work.values[part] = std::move(values);

@@ -15,10 +15,10 @@ struct Part {
 
 template <typename Act>
 void parted(Size size, const Run &run, Cell at, Act act) {
-  const Integer y = at.y + run.from.y, x = at.x + run.from.x;
+  const Wide y = at.y + run.from.y, x = at.x + run.from.x;
   if (y < 0 || Whole(y) >= size.h) return;
-  const Integer end = std::min(x + Integer(run.wide), Integer(size.w));
-  for (Whole from = Whole(std::max<Integer>(x, 0)); Integer(from) < end;) {
+  const Wide end = std::min(x + Wide(run.wide), Wide(size.w));
+  for (Whole from = Whole(std::max<Wide>(x, 0)); Wide(from) < end;) {
     const Whole to = std::min(Whole(end), (from / SIDE + 1) * SIDE);
     const Row bits = ~Row{0} >> (SIDE - (to - from)) << from % SIDE;
     act(

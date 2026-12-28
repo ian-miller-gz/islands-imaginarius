@@ -22,13 +22,12 @@ constexpr Float MILLION = 1'000'000.0f;
 auto given(GUI::Handle page, STRING::Hot id, Whole standing, Whole most)
   -> Whole {
   return Whole(
-    std::clamp<Integer>(
-      NUMBER::given(page, id, Integer(standing)), 1, Integer(most)));
+    std::clamp<Wide>(NUMBER::given(page, id, Wide(standing)), 1, Wide(most)));
 }
 
 void written(GUI::Handle page, STRING::Hot id, Whole number, Whole most) {
   const Whole end = std::clamp(2 * number, std::min(::NEAREST, most), most);
-  NUMBER::write(page, {id, Integer(number), 1, Integer(end)});
+  NUMBER::write(page, {id, Wide(number), 1, Wide(end)});
 }
 
 void typed(GUI::Handle page) {

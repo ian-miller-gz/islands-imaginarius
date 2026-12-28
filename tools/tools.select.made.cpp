@@ -39,17 +39,17 @@ auto hard(const Figure &figure, PICTURE::Size size, const WORK::Share &share)
 auto PHOTO::TOOLS::SELECT::window(const Figure &figure) -> PICTURE::Window {
   if (figure.kind == FREEHAND) return PATH::box(::freehand(figure.spots));
   const auto &[x, y, w, h] = figure.box;
-  return {{x, y}, {x + Integer(w), y + Integer(h)}};
+  return {{x, y}, {x + Wide(w), y + Wide(h)}};
 }
 
 auto PHOTO::TOOLS::SELECT::cost(const Figure &figure, PICTURE::Size size)
   -> Whole {
-  const Integer reach = Integer(figure.feather * ::REACH);
+  const Wide reach = Wide(figure.feather * ::REACH);
   const auto [from, to] = window(figure);
-  const Integer w = std::min<Integer>(to.x + reach, size.w) -
-                    std::max<Integer>(from.x - reach, 0);
-  const Integer h = std::min<Integer>(to.y + reach, size.h) -
-                    std::max<Integer>(from.y - reach, 0);
+  const Wide w =
+    std::min<Wide>(to.x + reach, size.w) - std::max<Wide>(from.x - reach, 0);
+  const Wide h =
+    std::min<Wide>(to.y + reach, size.h) - std::max<Wide>(from.y - reach, 0);
   if (w <= 0 || h <= 0) return 0;
   return Whole(w) * Whole(h) * (reach > 0 ? ::PASSES : 1);
 }

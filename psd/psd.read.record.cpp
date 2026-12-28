@@ -9,11 +9,11 @@ using namespace PHOTO;
 using namespace PHOTO::PSD;
 
 constexpr Whole NUMBER = 4, SHORT = 2, LANES = 56, HEAD = 12, REAL = 18;
-constexpr Integer FAR = Integer{1} << 20, WIDE = 300000;
+constexpr Wide FAR = Wide{1} << 20, WIDE = 300000;
 
 auto window(Body &body) -> PICTURE::Window {
-  std::array<Integer, 4> sides{};
-  for (Integer &one : sides) {
+  std::array<Wide, 4> sides{};
+  for (Wide &one : sides) {
     one = integer(body, ::NUMBER);
     if (one < -::FAR || one > ::FAR) refuse(body);
   }
@@ -71,7 +71,7 @@ auto PHOTO::PSD::entry(Body &body) -> Entry {
   Whole count = whole(body, ::SHORT);
   if (count > ::LANES) refuse(body);
   for (; count > 0 && body.good; --count) {
-    const Integer id = integer(body, ::SHORT);
+    const Wide id = integer(body, ::SHORT);
     entry.lanes.push_back({id, whole(body, ::NUMBER), {}});
   }
   if (text(body, ::NUMBER) != MARK) refuse(body);

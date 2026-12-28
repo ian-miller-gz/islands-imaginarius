@@ -27,13 +27,13 @@ struct Way {
   Spot middle;
   Flag rays = false;
   std::function<Path(const Spot &pixel)> path;
-  std::function<Stem(Whole band, Integer place)> stem;
+  std::function<Stem(Whole band, Wide place)> stem;
   std::function<Step(double share)> step;
   Whole finer = 1;
 };
 
 constexpr double SHORT = 16;
-constexpr Integer STRIP = 64;
+constexpr Wide STRIP = 64;
 
 void averaged(Reader &from, const Way &way, Field &to);
 

@@ -42,7 +42,7 @@ void told(const DOCUMENTS::Told &told) {
   MARQUEE::Act &now = act();
   if (told.edit.kind != PICTURE::FRAMED || told.document != now.document)
     return;
-  const Integer sign = told.way == DOCUMENTS::UNDONE ? 1 : -1;
+  const Wide sign = told.way == DOCUMENTS::UNDONE ? 1 : -1;
   const auto moved = [&](PICTURE::Cell &cell) {
     cell.x += sign * told.edit.corner.x;
     cell.y += sign * told.edit.corner.y;

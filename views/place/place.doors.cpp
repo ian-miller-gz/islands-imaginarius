@@ -11,7 +11,7 @@ using namespace PHOTO::VIEWS;
 namespace FOLDERS = SESSION::FOLDERS;
 
 constexpr STRING::Hot WINDOW = "file.place", LIST = "file";
-constexpr STRING::Hot TABS[] = {SESSION::FILE::ENDING, ".psd"};
+constexpr STRING::Hot TABS[] = {SESSION::FILING::ENDING, ".psd"};
 constexpr Whole RANK = 40;
 
 Whole named = 0;
@@ -19,7 +19,7 @@ Whole named = 0;
 auto front() -> Whole { return SESSION::DOCUMENTS::GET::front(); }
 
 auto cell(VIEWPORT::Point at) -> PICTURE::Cell {
-  return {Integer(std::floor(at.x)), Integer(std::floor(at.y))};
+  return {Wide(std::floor(at.x)), Wide(std::floor(at.y))};
 }
 
 auto layered(const String &path) -> Flag {
@@ -36,7 +36,7 @@ void dropped(const Vector<String> &paths, Whole region, VIEWPORT::Point at) {
   SPLIT::focus(region);
   SESSION::PLACE::ask(REGIONS::GET::document(region), images, ::cell(at));
   for (const String &path : paths)
-    if (::layered(path)) SESSION::FILE::open(path);
+    if (::layered(path)) SESSION::FILING::open(path);
 }
 
 void chosen() {

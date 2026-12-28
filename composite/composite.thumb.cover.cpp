@@ -15,10 +15,10 @@ struct Inside {
 };
 
 auto inside(Cell corner, const Window &window) -> Inside {
-  const Integer side = SIDE;
+  const Wide side = SIDE;
   return {
-    Whole(std::max<Integer>(window.from.x - corner.x, 0)),
-    Whole(std::max<Integer>(window.from.y - corner.y, 0)),
+    Whole(std::max<Wide>(window.from.x - corner.x, 0)),
+    Whole(std::max<Wide>(window.from.y - corner.y, 0)),
     Whole(std::min(window.to.x - corner.x, side)),
     Whole(std::min(window.to.y - corner.y, side))};
 }

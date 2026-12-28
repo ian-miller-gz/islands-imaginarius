@@ -12,7 +12,7 @@ constexpr STRING::Hot IN = "Zoom in", OUT = "Zoom out", FIT = "Fit on screen";
 constexpr STRING::Hot ACTUAL = "100 %";
 constexpr Float DOUBLE = 2.0f;
 
-template <Integer TURNS>
+template <Wide TURNS>
 auto stepped() -> Flag {
   return ZOOM::step(TURNS);
 }

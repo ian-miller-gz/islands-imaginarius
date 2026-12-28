@@ -21,7 +21,7 @@ auto selected() -> Flag {
 
 void rotated() { RAISED::raise(RESIZE::TURN, ::DOOR); }
 
-template <Integer DEGREES>
+template <Wide DEGREES>
 void turned() {
   const PICTURE::Size size = DOCUMENTS::GET::picture(free()).size;
   FRAMING::ask(free(), FRAMES::turned(size, DEGREES), "act.rotate");

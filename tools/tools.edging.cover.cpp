@@ -23,7 +23,7 @@ auto shaped(const Cover &cover, Flag turned) -> Shape {
 }
 
 auto grown(const Window &window, Whole by) -> Window {
-  const Integer rim = Integer(by);
+  const Wide rim = Wide(by);
   return {
     {window.from.x - rim, window.from.y - rim},
     {window.to.x + rim, window.to.y + rim}};
@@ -44,8 +44,8 @@ auto shaded(const Plane &plane, Cell from, Cell corner, Size size) -> Shade {
     const Float *cells = plane.cells.data() + (y + row) * plane.w + x;
 #pragma GCC ivdep
     for (Whole at = 0; at < wide; ++at)
-      made[row * SIDE + at] = Channel(
-        std::clamp(cells[at], 0.0f, 1.0f) * ::FULL + 0.5f);
+      made[row * SIDE + at] =
+        Channel(std::clamp(cells[at], 0.0f, 1.0f) * ::FULL + 0.5f);
   }
   return PICTURE::shade(made);
 }
@@ -58,10 +58,11 @@ auto PHOTO::TOOLS::EDGING::rim(Float reach) -> Whole {
 
 auto PHOTO::TOOLS::EDGING::blocks(const Cover &shape, const Reach &reach)
   -> Vector<Block> {
-  const Whole wide = across(shape.size), rim = std::max<Whole>(
-    {EDGING::rim(reach.in), EDGING::rim(reach.out), 1});
+  const Whole wide = across(shape.size),
+              rim = std::max<Whole>(
+                {EDGING::rim(reach.in), EDGING::rim(reach.out), 1});
   const Shape held = ::shaped(shape, false);
-  const Integer side = Integer(::ACROSS * SIDE);
+  const Wide side = Wide(::ACROSS * SIDE);
   Vector<Block> made;
   for (Whole tile = 0; tile < tiles(shape.size); ++tile) {
     if (tile % wide % ::ACROSS != 0 || tile / wide % ::ACROSS != 0) continue;
@@ -87,7 +88,7 @@ auto PHOTO::TOOLS::EDGING::covers(
   }
   Vector<Shade> made;
   for (const Whole tile : block.tiles)
-    made.push_back(::shaded(
-      plane, block.window.from, corner(shape.size, tile), shape.size));
+    made.push_back(
+      ::shaded(plane, block.window.from, corner(shape.size, tile), shape.size));
   return made;
 }

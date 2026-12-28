@@ -34,7 +34,7 @@ auto came(GUI::Handle page, STRING::Hot id) -> Flag {
 }  // namespace
 
 auto PHOTO::VIEWS::NUMBER::walked(
-  GUI::Handle page, STRING::Hot id, Integer standing, Flag ended) -> String {
+  GUI::Handle page, STRING::Hot id, Wide standing, Flag ended) -> String {
   const String at(GUI::GET::editing(page));
   if (::now.poll + 1 < GUI::GET::polls()) ::now = {}, ::left = {};
   if (at == id && ::came(page, id) && !ended) type(page, id, standing);

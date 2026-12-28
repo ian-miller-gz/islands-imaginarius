@@ -14,7 +14,7 @@ auto grained(const Shade &cover, Float weight, Cell corner) -> Shade {
   for (Whole at = 0; at < made.size(); at += BATCH) {
     COMPOSITE::Amount some =
       COMPOSITE::amount(cover->data() + at, 1.0f, weight);
-    COMPOSITE::grain(some, {corner.x, corner.y + Integer(at / SIDE)});
+    COMPOSITE::grain(some, {corner.x, corner.y + Wide(at / SIDE)});
     for (Whole each = 0; each < BATCH; ++each)
       made[at + each] = some[each] > 0.0f ? PALETTE::WHOLE : Channel{0};
   }

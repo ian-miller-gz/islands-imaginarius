@@ -13,7 +13,7 @@ using PICTURE::Window;
 using RECIPE::Field;
 
 constexpr Float DIRECT = 7.5f, WIDE = 20, FULL = 255;
-constexpr Integer BLOCK = 128;
+constexpr Wide BLOCK = 128;
 
 auto straight(const Field &from, const Vector<Float> &plane) -> Source {
   Source made{from.window, plane, from.alpha};
@@ -28,8 +28,8 @@ void put(
   const auto &[from, last] = to.window;
   const Whole row = Whole(last.x - from.x);
   Whole one = 0;
-  for (Integer y = window.from.y; y < window.to.y; ++y)
-    for (Integer x = window.from.x; x < window.to.x; ++x, ++one) {
+  for (Wide y = window.from.y; y < window.to.y; ++y)
+    for (Wide x = window.from.x; x < window.to.x; ++x, ++one) {
       const Whole at = Whole(y - from.y) * row + Whole(x - from.x);
       plane[at] = made[one] / ::FULL * to.alpha[at];
     }
@@ -38,8 +38,8 @@ void put(
 void lay(const Source &from, const Reach &reach, Field &to, auto &plane) {
   const auto [first, last] = to.window;
   const Flag grid = reach.radius >= ::DIRECT;
-  for (Integer y = first.y; y < last.y; y += ::BLOCK)
-    for (Integer x = first.x; x < last.x; x += ::BLOCK) {
+  for (Wide y = first.y; y < last.y; y += ::BLOCK)
+    for (Wide x = first.x; x < last.x; x += ::BLOCK) {
       const Window window{
         {x, y}, {std::min(x + ::BLOCK, last.x), std::min(y + ::BLOCK, last.y)}};
       ::put(
@@ -56,7 +56,7 @@ auto gather(const PICTURE::Recipe &recipe, const RECIPE::Place &place)
   return [reach](RECIPE::Reader &from, Field &to) {
     Field near;
     const Flag grid = reach.radius >= ::DIRECT;
-    const Whole halo = Whole(std::lround(reach.radius));
+    const Whole halo = Whole(std::llround(reach.radius));
     read(
       from, 0,
       grid ? need(to.window, reach) : RECIPE::BLUR::grown(to.window, 0, halo),

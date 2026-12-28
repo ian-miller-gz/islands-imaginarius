@@ -8,15 +8,15 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-auto walled(Integer from, Integer to, Whole picture, Integer by) -> Integer {
-  const Integer least = std::min(from, from - to + 1);
-  const Integer most = std::max(from, Integer(picture) - 1);
+auto walled(Wide from, Wide to, Whole picture, Wide by) -> Wide {
+  const Wide least = std::min(from, from - to + 1);
+  const Wide most = std::max(from, Wide(picture) - 1);
   return std::clamp(from + by, least, most) - from;
 }
 
 }  // namespace
 
-auto PHOTO::TOOLS::MOVE::held(Integer x, Integer y, Flag straight) -> Cell {
+auto PHOTO::TOOLS::MOVE::held(Wide x, Wide y, Flag straight) -> Cell {
   if (!straight) return {x, y};
   return std::abs(x) < std::abs(y) ? Cell{0, y} : Cell{x, 0};
 }

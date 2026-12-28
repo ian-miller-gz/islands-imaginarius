@@ -2,7 +2,7 @@
 #pragma once
 #include <common.hpp>
 
-namespace PHOTO::SESSION::FILE {
+namespace PHOTO::SESSION::FILING {
 
 constexpr STRING::Hot ENDING = ".photo", PNG = ".png";
 
@@ -68,4 +68,4 @@ auto folder() -> String;
 
 }  // namespace GET
 
-}  // namespace PHOTO::SESSION::FILE
+}  // namespace PHOTO::SESSION::FILING

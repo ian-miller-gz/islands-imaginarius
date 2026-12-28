@@ -16,21 +16,20 @@ struct Between {
 using Line = Vector<Between>;
 
 struct Side {
-  Integer from = 0;
+  Wide from = 0;
   Whole room = 0;
 };
 
 auto line(const Side &from, Whole times, const Side &to) -> Line {
   const Float shrunk = 1.0f / Float(Whole{1} << times);
-  const auto held = [&](Integer at) {
-    return Whole(
-      std::clamp<Integer>(at - from.from, 0, Integer(from.room) - 1));
+  const auto held = [&](Wide at) {
+    return Whole(std::clamp<Wide>(at - from.from, 0, Wide(from.room) - 1));
   };
   Line made(to.room);
   for (Whole at = 0; at < to.room; ++at) {
-    const Float place = (Float(to.from + Integer(at)) + 0.5f) * shrunk - 0.5f;
+    const Float place = (Float(to.from + Wide(at)) + 0.5f) * shrunk - 0.5f;
     const Float low = std::floor(place);
-    made[at] = {held(Integer(low)), held(Integer(low) + 1), place - low};
+    made[at] = {held(Wide(low)), held(Wide(low) + 1), place - low};
   }
   return made;
 }

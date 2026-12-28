@@ -8,7 +8,7 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::TOOLS::QUICK;
 
-constexpr Integer ROUND = 2;
+constexpr Wide ROUND = 2;
 constexpr Whole SEEN = 2;
 
 auto hole(const Field &field, Vector<Byte> &seen, Whole from) -> Vector<Whole> {
@@ -40,13 +40,13 @@ void filled(Field &field) {
 
 void rounded(Field &field) {
   const Vector<Byte> before = field.found;
-  const Integer wide = Integer(field.wide), high = Integer(field.high);
-  for (Integer y = 0; y < high; ++y)
-    for (Integer x = 0; x < wide; ++x) {
+  const Wide wide = Wide(field.wide), high = Wide(field.high);
+  for (Wide y = 0; y < high; ++y)
+    for (Wide x = 0; x < wide; ++x) {
       Whole sum = 0, all = 0;
-      for (Integer down = -::ROUND; down <= ::ROUND; ++down)
-        for (Integer across = -::ROUND; across <= ::ROUND; ++across) {
-          const Integer east = x + across, south = y + down;
+      for (Wide down = -::ROUND; down <= ::ROUND; ++down)
+        for (Wide across = -::ROUND; across <= ::ROUND; ++across) {
+          const Wide east = x + across, south = y + down;
           if (east < 0 || south < 0 || east >= wide || south >= high) continue;
           sum += before[Whole(south * wide + east)];
           ++all;

@@ -6,7 +6,7 @@ using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 using Join = auto (*)(Row one, Row other) -> Row;
 
-constexpr Integer STEP = SIDE;
+constexpr Wide STEP = SIDE;
 
 auto joined(const Mask &one, const Mask &other, Join join) -> Mask {
   if (other.size != one.size)
@@ -24,8 +24,8 @@ auto joined(const Mask &one, const Mask &other, Join join) -> Mask {
 }
 
 void copied(const Rows &source, Cell by, Rows &made) {
-  for (Integer y = 0; y < ::STEP; ++y) {
-    const Integer from = y - by.y;
+  for (Wide y = 0; y < ::STEP; ++y) {
+    const Wide from = y - by.y;
     if (from < 0 || from >= ::STEP) continue;
     const Row row = source[Whole(from)];
     made[Whole(y)] |= by.x < 0 ? row >> -by.x : row << by.x;
@@ -68,7 +68,7 @@ auto PHOTO::PICTURE::gathered(const Mask &mask, Cell from) -> Rows {
   return made;
 }
 
-auto PHOTO::PICTURE::shifted(const Mask &mask, Integer x, Integer y, Size size)
+auto PHOTO::PICTURE::shifted(const Mask &mask, Wide x, Wide y, Size size)
   -> Mask {
   Mask made{size, {}};
   Window lies = box(mask);

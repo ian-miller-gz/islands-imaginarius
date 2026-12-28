@@ -26,7 +26,7 @@ auto parts(HISTOGRAM::View view) -> double {
 
 auto counted(double pixels) -> String {
   String made = std::format("{:.0f}", pixels);
-  for (Integer at = Integer(made.size()) - 3; at > 0; at -= 3)
+  for (Wide at = Wide(made.size()) - 3; at > 0; at -= 3)
     made.insert(Whole(at), ",");
   return made;
 }
@@ -42,7 +42,7 @@ auto whole(const std::array<Whole, 256> &channel, double parts) -> Facts {
 
 auto pointed(const std::array<Whole, 256> &channel, double parts, Whole level)
   -> Facts {
-  const auto end = channel.begin() + Integer(level) + 1;
+  const auto end = channel.begin() + Wide(level) + 1;
   const double below = double(std::accumulate(channel.begin(), end, Whole{0}));
   const double all =
     double(std::accumulate(channel.begin(), channel.end(), Whole{0}));

@@ -11,14 +11,14 @@ using EDGE::Plane;
 using EDGE::Soft;
 
 struct Between {
-  Integer first = 0;
+  Wide first = 0;
   Float part = 0;
 };
 
-auto between(Integer pixel, Float moved, Float side) -> Between {
+auto between(Wide pixel, Float moved, Float side) -> Between {
   const Float place = (Float(pixel) + 0.5f - moved) / side - 0.5f;
   const Float low = std::floor(place);
-  return {Integer(low), place - low};
+  return {Wide(low), place - low};
 }
 
 }  // namespace
@@ -38,11 +38,10 @@ void PHOTO::RECIPE::EDGE::WIDE::laid(
   const Soft &soft, Float side, Plane &to) {
   Vector<Between> across(to.w);
   for (Whole x = 0; x < to.w; ++x)
-    across[x] = ::between(window.from.x + Integer(x), soft.x, side);
+    across[x] = ::between(window.from.x + Wide(x), soft.x, side);
   Vector<Float> mixed(squares.w);
   for (Whole y = 0; y < to.h; ++y) {
-    const auto [first, part] =
-      ::between(window.from.y + Integer(y), soft.y, side);
+    const auto [first, part] = ::between(window.from.y + Wide(y), soft.y, side);
     const Float *north =
       squares.cells.data() + Whole(first - from.y) * squares.w;
     const Float *south = north + squares.w;

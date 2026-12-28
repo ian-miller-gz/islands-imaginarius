@@ -67,7 +67,7 @@ void tried(const SHEET::Values &values) {
   TRIAL::show(
     BAKE::Want{
       .blend = PICTURE::Blend(Whole(SHEET::told(::sheet(), values, "mode"))),
-      .opacity = PICTURE::Channel(std::lround(opacity * WHOLE)),
+      .opacity = PICTURE::Channel(std::llround(opacity * WHOLE)),
       .under = ::under});
 }
 

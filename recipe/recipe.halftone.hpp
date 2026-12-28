@@ -12,7 +12,7 @@ struct Grid {
 
 struct Screen {
   Float cosine = 1, sine = 0, pitch = 1;
-  Integer west = 0, north = 0;
+  Wide west = 0, north = 0;
   Whole wide = 0;
   Vector<Float> radii;
 };

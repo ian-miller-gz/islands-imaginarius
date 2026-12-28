@@ -43,9 +43,9 @@ auto seated(const Tiles &tiles, Size canvas, Cell middle) -> Tiles {
   return TOOLS::CLIP::layered(clip, at, create(canvas)).tiles;
 }
 
-auto taken(FILE::Opening &opening) -> Tiles {
-  while (!FILE::turn(opening)) continue;
-  if (opening.answer != FILE::DONE) return {};
+auto taken(FILING::Opening &opening) -> Tiles {
+  while (!FILING::turn(opening)) continue;
+  if (opening.answer != FILING::DONE) return {};
   const Picture &picture = opening.picture;
   const Flag one = opening.image && picture.layers.size() == 1;
   return one ? picture.layers.front().tiles : ::flat(picture);
@@ -56,22 +56,22 @@ auto taken(FILE::Opening &opening) -> Tiles {
 auto PHOTO::SESSION::PLACE::turn(Work &work) -> Flag {
   const Float files = Float(work.paths.size());
   ::share.store(1.0f / files);
-  FILE::tell(0.0f);
+  FILING::tell(0.0f);
   ::before.store(Float(work.next) / files);
-  FILE::Opening opening;
+  FILING::Opening opening;
   opening.path = work.paths[work.next++];
   Tiles tiles = ::taken(opening);
-  if (opening.answer == FILE::DONE) {
+  if (opening.answer == FILING::DONE) {
     const Size to = fitted(tiles.size, work.canvas);
     tiles = ::seated(::reduced(std::move(tiles), to), work.canvas, work.middle);
     work.images.push_back(
       {std::filesystem::path(opening.path).stem().string(), std::move(tiles)});
-  } else if (work.answer == FILE::DONE) {
+  } else if (work.answer == FILING::DONE) {
     work.answer = opening.answer;
   }
   return work.next == work.paths.size();
 }
 
 auto PHOTO::SESSION::PLACE::GET::done() -> Float {
-  return ::before.load() + ::share.load() * ::READ * FILE::GET::opening();
+  return ::before.load() + ::share.load() * ::READ * FILING::GET::opening();
 }

@@ -50,11 +50,11 @@ void PHOTO::RESAMPLE::measure(
 auto PHOTO::RESAMPLE::within(
   const PICTURE::Window &window, PICTURE::Size size, Whole level)
   -> PICTURE::Window {
-  const Integer half = Integer(1) << level;
-  const auto side = [&](Integer from, Integer to, Whole whole) {
-    const Integer past = (to + half - 1) / half;
-    const Integer first = (from + half - 1) / half;
-    const Integer last = to == Integer(whole) ? past : to / half;
+  const Wide half = Wide(1) << level;
+  const auto side = [&](Wide from, Wide to, Whole whole) {
+    const Wide past = (to + half - 1) / half;
+    const Wide first = (from + half - 1) / half;
+    const Wide last = to == Wide(whole) ? past : to / half;
     return first < last ? std::pair{first, last} : std::pair{from / half, past};
   };
   const auto [west, east] = side(window.from.x, window.to.x, size.w);

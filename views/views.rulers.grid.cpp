@@ -13,8 +13,8 @@ Flag cells = false;
 Whole pace = RULERS::RESTING;
 
 auto spaced(Whole, const String &value) -> Flag {
-  const Integer read = STRING::number<Integer>(value);
-  if (read < 1 || read > Integer(RULERS::WIDEST)) return false;
+  const Wide read = STRING::number<Integer>(value);
+  if (read < 1 || read > Wide(RULERS::WIDEST)) return false;
   RULERS::space(Whole(read));
   return true;
 }

@@ -7,22 +7,22 @@ using namespace PHOTO::VIEWS;
 using HEARING::Answer;
 namespace NATIVE = INPUT::KEYS;
 
-auto open() -> Flag { return GUI::GET::seated(FACE::GET::page(RAMP::NAME)); }
+auto opened() -> Flag { return GUI::GET::seated(FACE::GET::page(RAMP::NAME)); }
 
 auto deleted() -> Answer {
-  if (::open()) return HEARING::PASSED;
+  if (::opened()) return HEARING::PASSED;
   RAMP::remove();
   return HEARING::TAKEN;
 }
 
 auto undone() -> Answer {
-  if (::open()) return HEARING::PASSED;
+  if (::opened()) return HEARING::PASSED;
   static_cast<void>(RAMP::undo());
   return HEARING::TAKEN;
 }
 
 auto entered() -> Answer {
-  if (::open()) return HEARING::PASSED;
+  if (::opened()) return HEARING::PASSED;
   RAISED::lower();
   return HEARING::TAKEN;
 }

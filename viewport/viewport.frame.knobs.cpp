@@ -15,7 +15,7 @@ struct Three {
   Flag room = false;
 };
 
-auto three(Integer corner, Whole side, Float unit) -> Three {
+auto three(Wide corner, Whole side, Float unit) -> Three {
   const Float from = Float(corner), wide = Float(side), knob = KNOB * unit;
   const Flag narrow = wide < FRAME::NARROW * unit;
   const Float out = narrow ? knob : knob * ::HALF;

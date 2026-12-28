@@ -9,7 +9,7 @@ namespace PHOTO::TOOLS::SELECT {
 enum Join { NEW, ADD, SUBTRACT, INTERSECT };
 
 struct Box {
-  Integer x = 0, y = 0;
+  Wide x = 0, y = 0;
   Whole w = 1, h = 1;
   auto operator==(const Box &) const -> Flag = default;
 };

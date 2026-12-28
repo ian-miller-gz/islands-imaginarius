@@ -8,7 +8,6 @@
 namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
-using Wide = std::int64_t;
 using Rule = auto (*)(Whole x, Whole y, Size size) -> Flag;
 
 auto squared(Wide value) -> Wide { return value * value; }
@@ -39,13 +38,13 @@ auto first(Whole from, Whole y, Size size, Rule rule) -> Whole {
 auto figure(Cell from, Size size, const Window &window, Rule rule)
   -> Vector<Run> {
   Vector<Run> runs;
-  const Integer south = std::min(window.to.y, from.y + Integer(size.h));
+  const Wide south = std::min(window.to.y, from.y + Wide(size.h));
   Whole first = 0;
-  for (Integer y = std::max(window.from.y, from.y); y < south; ++y) {
+  for (Wide y = std::max(window.from.y, from.y); y < south; ++y) {
     first = ::first(first, Whole(y - from.y), size, rule);
-    const Integer in = Integer(first);
-    const Integer west = std::max(window.from.x, from.x + in);
-    const Integer east = std::min(window.to.x, from.x + Integer(size.w) - in);
+    const Wide in = Wide(first);
+    const Wide west = std::max(window.from.x, from.x + in);
+    const Wide east = std::min(window.to.x, from.x + Wide(size.w) - in);
     if (west < east) runs.push_back({{west, y}, Whole(east - west)});
   }
   return runs;

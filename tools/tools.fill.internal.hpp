@@ -15,7 +15,7 @@ struct Around {
   std::array<PICTURE::Tile, NEAR> tiles = {};
   std::array<Flag, NEAR> known = {};
 
-  auto at(Integer x, Integer y) -> Float;
+  auto at(Wide x, Wide y) -> Float;
 };
 
 auto solid(const PICTURE::Rows &rows) -> PICTURE::Shade;

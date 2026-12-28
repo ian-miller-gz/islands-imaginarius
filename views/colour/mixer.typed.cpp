@@ -6,11 +6,11 @@ using namespace PHOTO;
 using namespace PHOTO::VIEWS;
 namespace MIXER = COLOUR::MIXER;
 
-String open;
+String standing;
 Flag forsaken = false;
 
 auto escaped() -> Flag {
-  ::forsaken = !::open.empty();
+  ::forsaken = !::standing.empty();
   return false;
 }
 
@@ -28,7 +28,7 @@ void reached(GUI::Handle page) {
 auto PHOTO::VIEWS::COLOUR::MIXER::typed(GUI::Handle page, STRING::Hot id)
   -> Flag {
   if (GUI::GET::committed(page, id)) return true;
-  return ::open == id && !::forsaken && editing(page) != id;
+  return ::standing == id && !::forsaken && editing(page) != id;
 }
 
 auto PHOTO::VIEWS::COLOUR::MIXER::editing(GUI::Handle page) -> String {
@@ -40,7 +40,7 @@ void PHOTO::VIEWS::COLOUR::MIXER::leave(GUI::Handle page) {
   for (const GUI::Event &event : GUI::GET::events(page))
     if (event.kind == GUI::Event::COMMITTED && event.id == now) {
       GUI::edit(page, "");
-      ::open.clear();
+      ::standing.clear();
       return;
     }
 }
@@ -48,10 +48,10 @@ void PHOTO::VIEWS::COLOUR::MIXER::leave(GUI::Handle page) {
 void PHOTO::VIEWS::COLOUR::MIXER::note(GUI::Handle page) {
   ::reached(page);
   const String now = editing(page);
-  if (!now.empty() && now != ::open)
+  if (!now.empty() && now != ::standing)
     GUI::set(
       page, now.c_str(),
       GUI::Caret{GUI::GET::text(page, now.c_str()).size(), 0});
-  ::open = now;
+  ::standing = now;
   ::forsaken = false;
 }

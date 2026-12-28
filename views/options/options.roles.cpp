@@ -11,7 +11,7 @@ constexpr Float QUARTER = 25.0f;
 auto (*spared)(SHEET::Role role, Float value) -> Flag = nullptr;
 void (*raised)(const RAISED::Control &at) = nullptr;
 
-auto stepped(const SHEET::Field &field, Float now, Integer turns) -> Float {
+auto stepped(const SHEET::Field &field, Float now, Wide turns) -> Float {
   if (field.role == SHEET::SIZE) return SHEET::sized(now, turns);
   return now + Float(turns) * ::QUARTER;
 }
@@ -30,7 +30,7 @@ auto put(SHEET::Role role, auto &&another) -> Flag {
 
 }  // namespace
 
-auto PHOTO::VIEWS::OPTIONS::turn(SHEET::Role role, Integer turns) -> Flag {
+auto PHOTO::VIEWS::OPTIONS::turn(SHEET::Role role, Wide turns) -> Flag {
   return ::put(role, [turns](const SHEET::Field &field, Float now) {
     return ::stepped(field, now, turns);
   });
@@ -43,7 +43,7 @@ auto PHOTO::VIEWS::OPTIONS::give(SHEET::Role role, Float value) -> Flag {
 }
 
 void PHOTO::VIEWS::OPTIONS::spare(
-  auto (*take)(SHEET::Role role, Float value) -> Flag) {
+  auto (*take)(SHEET::Role role, Float value)->Flag) {
   ::spared = take;
 }
 

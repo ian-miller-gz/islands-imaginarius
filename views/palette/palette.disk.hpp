@@ -7,7 +7,7 @@
 namespace PHOTO::VIEWS::PALETTE::STORE {
 
 struct Told {
-  SESSION::FILE::Answer answer = SESSION::FILE::DONE;
+  SESSION::FILING::Answer answer = SESSION::FILING::DONE;
   String path;
   PHOTO::PALETTE::Palette palette;
   Whole left = 0;

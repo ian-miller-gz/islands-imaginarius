@@ -86,7 +86,7 @@ auto PHOTO::TOOLS::SMUDGE::turn(
     if (seconds > 0 && laid > 0 && Clock::now() - since > most) break;
     dab(smudge, smudge.dabs[laid++], share);
   }
-  smudge.dabs.erase(smudge.dabs.begin(), smudge.dabs.begin() + Integer(laid));
+  smudge.dabs.erase(smudge.dabs.begin(), smudge.dabs.begin() + Wide(laid));
   ::dried(smudge, share);
   return smudge.drawn;
 }

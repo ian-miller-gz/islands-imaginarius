@@ -59,7 +59,7 @@ auto PHOTO::BAKE::faded(const Work &work, Whole tile) -> Tile {
     COMPOSITE::Amount by;
     by.fill(Float(work.want.opacity) / Float(PALETTE::WHOLE));
     if (work.want.blend == DISSOLVE)
-      COMPOSITE::grain(by, {place.x, place.y + Integer(from / SIDE)});
+      COMPOSITE::grain(by, {place.x, place.y + Wide(from / SIDE)});
     Strip below, above;
     ::loaded(under, from, below);
     ::loaded(top, from, above);

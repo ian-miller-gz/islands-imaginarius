@@ -80,7 +80,8 @@ auto PHOTO::VIEWS::VALUES::CHART::hand(STRING::Hot page, STRING::Hot board)
 auto PHOTO::VIEWS::VALUES::CHART::ink(STRING::Hot style) -> PICTURE::Colour {
   const GFX::Color one = GUI::GET::style(FACE::GET::page(::PAGE), style).color;
   const auto byte = [](Float part) {
-    return PICTURE::Channel(std::lround(std::clamp(part, 0.0f, 1.0f) * ::FULL));
+    return PICTURE::Channel(
+      std::llround(std::clamp(part, 0.0f, 1.0f) * ::FULL));
   };
   return {byte(one.r), byte(one.g), byte(one.b), byte(one.a)};
 }

@@ -16,10 +16,9 @@ auto PHOTO::TOOLS::QUICK::read(
     if (!tile) return true;
     const auto &[from, to] = field.window;
     const PICTURE::Cell at = PICTURE::corner(size, tiles[part]);
-    const Integer side = Integer(PICTURE::SIDE);
-    for (Integer y = std::max(at.y, from.y); y < std::min(at.y + side, to.y);
-         ++y)
-      for (Integer x = std::max(at.x, from.x); x < std::min(at.x + side, to.x);
+    const Wide side = Wide(PICTURE::SIDE);
+    for (Wide y = std::max(at.y, from.y); y < std::min(at.y + side, to.y); ++y)
+      for (Wide x = std::max(at.x, from.x); x < std::min(at.x + side, to.x);
            ++x)
         field.colours[Whole(y - from.y) * field.wide + Whole(x - from.x)] =
           (*tile)[Whole((y - at.y) * side + x - at.x)];

@@ -27,7 +27,7 @@ auto PHOTO::PICTURE::STACK::parted(
   Vector<Flag> taken(picture.layers.size(), false);
   for (const Whole root : roots) {
     const auto [from, count] = TREE::span(picture, root);
-    std::fill_n(taken.begin() + Integer(from), count, true);
+    std::fill_n(taken.begin() + Wide(from), count, true);
   }
   Parted parted;
   for (Whole place = 0; place < taken.size(); ++place)
@@ -53,7 +53,7 @@ auto PHOTO::PICTURE::STACK::placed(
   const Whole count = parted.left.size();
   after.layers = std::move(parted.left);
   after.layers.insert(
-    after.layers.begin() + Integer(count - std::min(rows, count)),
+    after.layers.begin() + Wide(count - std::min(rows, count)),
     std::make_move_iterator(parted.taken.begin()),
     std::make_move_iterator(parted.taken.end()));
   joined(picture, after, roots);

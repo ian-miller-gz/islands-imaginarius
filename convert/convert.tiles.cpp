@@ -15,12 +15,12 @@ using PICTURE::Colour, PICTURE::Pixels, PICTURE::SIDE;
 constexpr Whole DEEP = sizeof(Colour);
 static_assert(DEEP == 4);
 
-auto row(const Byte *from, Integer step, Whole count, Colour *to)
+auto row(const Byte *from, Wide step, Whole count, Colour *to)
   -> std::pair<Whole, Whole> {
   Whole all = PALETTE::WHOLE, any = 0;
   if (step == 1) std::memcpy(static_cast<void *>(to), from, count * ::DEEP);
   if (step != 1)
-    for (Whole x = 0; x < count; ++x, from += step * Integer(::DEEP))
+    for (Whole x = 0; x < count; ++x, from += step * Wide(::DEEP))
       std::memcpy(static_cast<void *>(to + x), from, ::DEEP);
   for (Whole x = 0; x < count; ++x) {
     all &= to[x].alpha;
@@ -44,10 +44,9 @@ auto taken(Work &work, Whole tile) -> Flag {
   auto made = std::make_shared<Pixels>();
   Whole all = PALETTE::WHOLE, any = 0;
   for (Whole y = 0; y < deep; ++y) {
-    const Integer first = from + (at.y + Integer(y)) * down + at.x * right;
+    const Wide first = from + (at.y + Wide(y)) * down + at.x * right;
     const auto [every, some] = ::row(
-      work.rgba + first * Integer(::DEEP), right, wide,
-      made->data() + y * SIDE);
+      work.rgba + first * Wide(::DEEP), right, wide, made->data() + y * SIDE);
     all &= every;
     any |= some;
   }

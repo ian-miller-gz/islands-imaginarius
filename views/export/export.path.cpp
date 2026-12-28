@@ -10,7 +10,7 @@ using namespace PHOTO;
 using namespace PHOTO::VIEWS;
 using Path = std::filesystem::path;
 using VIEWS::EXPORT::standing;
-namespace KEPT = SESSION::FILE;
+namespace KEPT = SESSION::FILING;
 
 constexpr STRING::Hot FOLDER = "export.folder", CELL = "export.name";
 constexpr STRING::Hot SHOWN = "export.folder.chosen";
@@ -23,8 +23,7 @@ auto brief(const String &folder) -> String {
 
 void named(const String &name) {
   const String own = Path(name).extension().string();
-  const auto *format =
-    PHOTO::EXPORT::ended(PHOTO::PALETTE::NAMES::folded(own));
+  const auto *format = PHOTO::EXPORT::ended(PHOTO::PALETTE::NAMES::folded(own));
   standing().name =
     format == nullptr ? name : name.substr(0, name.size() - own.size());
   if (format != nullptr) standing().choice.format = format->name;
@@ -38,8 +37,7 @@ void placed(const Path &path) {
 void typed(GUI::Handle page) {
   static String text;
   static Flag stood = false;
-  const Flag open =
-    GUI::GET::seated(page) && GUI::GET::editing(page) == ::CELL;
+  const Flag open = GUI::GET::seated(page) && GUI::GET::editing(page) == ::CELL;
   const Flag ended = GUI::GET::committed(page, ::CELL);
   if (open || ended) text = String(GUI::GET::text(page, ::CELL));
   if (ended || (stood && !open)) ::named(STRING::trim(text));

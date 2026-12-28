@@ -32,9 +32,9 @@ auto PHOTO::PSD::entries(const File &file) -> Entries {
   if (left(body) < ::SHORT) body = ::behind(all);
   Entries made;
   if (left(body) < ::SHORT) return made;
-  const Integer count = integer(body, ::SHORT);
+  const Wide count = integer(body, ::SHORT);
   made.clear = count < 0;
-  for (Integer at = 0; at < std::abs(count) && body.good; ++at)
+  for (Wide at = 0; at < std::abs(count) && body.good; ++at)
     made.all.push_back(entry(body));
   for (Entry &one : made.all) {
     if (file.mode == GREY) one.rule = greyed(one.rule);
@@ -59,12 +59,12 @@ auto PHOTO::PSD::kept(const Entry &entry, PICTURE::Size size)
 
 auto PHOTO::PSD::seen(const PICTURE::Window &room, PICTURE::Size size)
   -> PICTURE::Window {
-  const Integer wide = Integer(size.w), high = Integer(size.h);
+  const Wide wide = Wide(size.w), high = Wide(size.h);
   const PICTURE::Window made{
-    {std::clamp<Integer>(room.from.x, 0, wide),
-     std::clamp<Integer>(room.from.y, 0, high)},
-    {std::clamp<Integer>(room.to.x, 0, wide),
-     std::clamp<Integer>(room.to.y, 0, high)}};
+    {std::clamp<Wide>(room.from.x, 0, wide),
+     std::clamp<Wide>(room.from.y, 0, high)},
+    {std::clamp<Wide>(room.to.x, 0, wide),
+     std::clamp<Wide>(room.to.y, 0, high)}};
   if (made.from.x >= made.to.x || made.from.y >= made.to.y) return {};
   return made;
 }

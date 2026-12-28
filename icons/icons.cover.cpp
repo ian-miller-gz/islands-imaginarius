@@ -71,7 +71,7 @@ auto PHOTO::ICONS::drawn(const String &paths, Whole side) -> Vector<Byte> {
   for (Whole at = 0; at < side * side; ++at) {
     const Spot spot{
       (Float(at % side) + ::HALF) / scale, (Float(at / side) + ::HALF) / scale};
-    bytes.push_back(Byte(std::lround(::covered(read, spot, scale) * ::WHOLE)));
+    bytes.push_back(Byte(std::llround(::covered(read, spot, scale) * ::WHOLE)));
   }
   return bytes;
 }

@@ -9,9 +9,9 @@ using HEARING::Act;
 namespace NATIVE = INPUT::KEYS;
 
 constexpr STRING::Hot NEAR = "Nudge", FAR = "Nudge by 10";
-constexpr Integer LONG = 10;
+constexpr Wide LONG = 10;
 
-template <Integer X, Integer Y>
+template <Wide X, Wide Y>
 auto near() -> Flag {
   return MOVE::nudge({X, Y});
 }
@@ -24,7 +24,7 @@ auto arrow(NATIVE::Action key, Flag shift) -> KEYS::Row {
     .repeats = true};
 }
 
-template <Integer X, Integer Y>
+template <Wide X, Wide Y>
 auto offered(NATIVE::Action key) -> Flag {
   return HEARING::offer(Act{::arrow(key, false), ::near<X, Y>}) &&
          HEARING::offer(Act{::arrow(key, true), ::near<X* ::LONG, Y* ::LONG>});

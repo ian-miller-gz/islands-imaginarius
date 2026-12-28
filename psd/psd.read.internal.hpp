@@ -8,7 +8,7 @@
 namespace PHOTO::PSD {
 
 struct Lane {
-  Integer id = 0;
+  Wide id = 0;
   Whole size = 0;
   Body data;
 };

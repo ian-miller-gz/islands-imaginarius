@@ -39,8 +39,7 @@ void go(const stbtt_vertex &next, const Seat &seat, Line &line) {
 }  // namespace
 
 void PHOTO::FONTS::draw(
-  const Font &font, Integer glyph, PATH::Point at, double size,
-  PATH::Path &path) {
+  const Font &font, Wide glyph, PATH::Point at, double size, PATH::Path &path) {
   stbtt_vertex *shape = nullptr;
   const int count = stbtt_GetGlyphShape(&font.info, int(glyph), &shape);
   const ::Seat seat{at, size * font.scale};

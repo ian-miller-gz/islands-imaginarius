@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
-#include <common.hpp>
+#include "../cartridge.hpp"
 
 namespace PHOTO::DISK {
 
@@ -10,7 +10,7 @@ enum Failure { NOTHING, WRITE, SYNC, ROOM };
 
 struct Stand {
   Whole size = 0;
-  Integer time = 0;
+  Wide time = 0;
   Flag folder = false;
 };
 
@@ -39,7 +39,7 @@ void fail(Failure failure);
 
 namespace GET {
 
-auto now() -> Integer;
+auto now() -> Wide;
 
 auto clock() -> Float;
 

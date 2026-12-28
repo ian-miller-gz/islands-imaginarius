@@ -21,7 +21,7 @@ auto acted() -> Flag {
   return front != 0;
 }
 
-template <Integer UP>
+template <Wide UP>
 void chosen(Whole document) {
   const Whole at = LAYERS::line(DOCUMENTS::GET::picture(document).aimed);
   const Whole next = LAYERS::layer(at - Whole(UP));

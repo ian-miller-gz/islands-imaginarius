@@ -11,7 +11,7 @@ constexpr Whole EVERY = 120, BACK = 230, TWICE = 410;
 
 auto front() -> Whole { return DOCUMENTS::GET::front(); }
 
-auto open() -> Flag { return ::front() != 0; }
+auto opened() -> Flag { return ::front() != 0; }
 
 auto able() -> Flag {
   return REVERT::GET::able(::front()) && !STEPS::GET::standing();
@@ -20,8 +20,8 @@ auto able() -> Flag {
 constexpr STRING::Hot ALL = "Close all";
 
 auto closed() -> Flag {
-  if (::open()) LEAVING::close(DOCUMENTS::GET::all());
-  return ::open();
+  if (::opened()) LEAVING::close(DOCUMENTS::GET::all());
+  return ::opened();
 }
 
 const KEYS::Row CLOSING = {
@@ -35,15 +35,15 @@ const Flag filed =
     Turn{.name = "file.revert", .stage = HEAD, .turn = REVERT::turn}) &&
   MENU::offer(
     MENU::Row{
-      .menu = FILE::NAME,
+      .menu = FILING::NAME,
       .id = "file.close.all",
       .rank = ::EVERY,
       .act = [] { static_cast<void>(::closed()); },
-      .able = ::open,
+      .able = ::opened,
       .key = ::ALL}) &&
   MENU::offer(
     MENU::Row{
-      .menu = FILE::NAME,
+      .menu = FILING::NAME,
       .id = "file.revert",
       .rank = ::BACK,
       .act = [] { REVERT::ask(::front()); },
@@ -54,6 +54,6 @@ const Flag filed =
       .id = "image.duplicate",
       .rank = ::TWICE,
       .act = [] { FILES::twin(::front()); },
-      .able = ::open});
+      .able = ::opened});
 
 }  // namespace

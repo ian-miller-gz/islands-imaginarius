@@ -50,7 +50,7 @@ auto less(const Cover &one, const Cover &other) -> Cover;
 
 auto rest(const Cover &cover) -> Cover;
 
-auto shifted(const Cover &cover, Integer x, Integer y, Size size) -> Cover;
+auto shifted(const Cover &cover, Wide x, Wide y, Size size) -> Cover;
 
 auto regathered(const Cover &cover, Cell from, Whole across, Whole tile)
   -> Shade;

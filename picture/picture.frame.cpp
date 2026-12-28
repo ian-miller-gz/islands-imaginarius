@@ -10,13 +10,13 @@ using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 using FRAME::FAR;
 
-constexpr Integer LONG = FRAME::MOST;
+constexpr Wide LONG = FRAME::MOST;
 
 struct Span {
-  Integer from = 0, to = 1;
+  Wide from = 0, to = 1;
 };
 
-auto pulled(Span span, Integer side, Integer by) -> Span {
+auto pulled(Span span, Wide side, Wide by) -> Span {
   if (side > 0)
     span.to = std::clamp(span.to + by, span.from + 1, span.from + ::LONG);
   else if (side < 0)
@@ -26,12 +26,12 @@ auto pulled(Span span, Integer side, Integer by) -> Span {
   return span;
 }
 
-auto carried(Integer from, Integer by) -> Integer {
+auto carried(Wide from, Wide by) -> Wide {
   return std::clamp(from + by, -::FAR, ::FAR);
 }
 
-auto drawn(Integer from, Integer to) -> Span {
-  const Integer held = std::clamp(from, -::FAR, ::FAR);
+auto drawn(Wide from, Wide to) -> Span {
+  const Wide held = std::clamp(from, -::FAR, ::FAR);
   if (to >= held) return {held, std::clamp(to, held + 1, held + ::LONG)};
   return {std::clamp(to, std::max(held - ::LONG, -::FAR), held), held};
 }
@@ -54,13 +54,13 @@ auto PHOTO::PICTURE::FRAME::framed(const Window &box) -> Frame {
     {box.from.y, std::max(box.to.y, box.from.y + 1)});
 }
 
-auto PHOTO::PICTURE::FRAME::pulled(
-  const Frame &from, Side side, Integer x, Integer y) -> Frame {
+auto PHOTO::PICTURE::FRAME::pulled(const Frame &from, Side side, Wide x, Wide y)
+  -> Frame {
   if (side == Side{})
     return {::carried(from.x, x), ::carried(from.y, y), from.w, from.h};
   return ::framed(
-    ::pulled({from.x, from.x + Integer(from.w)}, side.across, x),
-    ::pulled({from.y, from.y + Integer(from.h)}, side.down, y));
+    ::pulled({from.x, from.x + Wide(from.w)}, side.across, x),
+    ::pulled({from.y, from.y + Wide(from.h)}, side.down, y));
 }
 
 auto PHOTO::PICTURE::FRAME::drawn(Cell from, Cell to) -> Frame {

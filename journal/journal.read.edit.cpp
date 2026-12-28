@@ -13,12 +13,12 @@ using HISTORY::Entry;
 using HISTORY::History;
 using PICTURE::Edit;
 
-constexpr Integer FAR = PICTURE::FRAME::FAR;
+constexpr Wide FAR = PICTURE::FRAME::FAR;
 
 auto corner(BYTES::Body &body, PICTURE::Kind kind) -> PICTURE::Cell {
   if (kind != PICTURE::FRAMED) return {};
-  const Integer x = BYTES::integer(body, ::FAR);
-  return {x, BYTES::integer(body, ::FAR)};
+  const Wide x = Wide(BYTES::integer(body, ::FAR));
+  return {x, Wide(BYTES::integer(body, ::FAR))};
 }
 
 void added(Reading &reading, Edit edit, Whole number, Whole base) {

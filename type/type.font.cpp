@@ -31,17 +31,17 @@ auto PHOTO::FONTS::metre(const Font &font) -> Metre {
   return {rise * font.scale, -fall * font.scale};
 }
 
-auto PHOTO::FONTS::glyph(const Font &font, Whole code) -> Integer {
+auto PHOTO::FONTS::glyph(const Font &font, Whole code) -> Wide {
   return stbtt_FindGlyphIndex(&font.info, int(code));
 }
 
-auto PHOTO::FONTS::advance(const Font &font, Integer glyph) -> double {
+auto PHOTO::FONTS::advance(const Font &font, Wide glyph) -> double {
   int wide = 0;
   stbtt_GetGlyphHMetrics(&font.info, int(glyph), &wide, nullptr);
   return wide * font.scale;
 }
 
-auto PHOTO::FONTS::kern(const Font &font, Integer from, Integer to) -> double {
+auto PHOTO::FONTS::kern(const Font &font, Wide from, Wide to) -> double {
   if (!font.pairs.empty())
     return KERN::between(font.bytes, font.pairs, Whole(from), Whole(to)) *
            font.scale;

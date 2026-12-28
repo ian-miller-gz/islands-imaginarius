@@ -17,29 +17,29 @@ constexpr STRING::Hot ACT = "act.revert";
 
 struct Read {
   Whole document = 0;
-  std::shared_ptr<FILE::Opening> opening;
+  std::shared_ptr<FILING::Opening> opening;
   Flag whole = false;
 };
 Vector<Read> asked;
 
 auto source(Whole document) -> String {
-  const String own = FILE::GET::path(document);
-  return own.empty() ? FILE::GET::image(document) : own;
+  const String own = FILING::GET::path(document);
+  return own.empty() ? FILING::GET::image(document) : own;
 }
 
 void landed(Whole document) {
   const auto one = std::ranges::find(::asked, document, &Read::document);
   one->whole = true;
-  if (one->opening->answer == FILE::DONE) return;
-  FILE::land(
-    {.kind = FILE::OPENED,
+  if (one->opening->answer == FILING::DONE) return;
+  FILING::land(
+    {.kind = FILING::OPENED,
      .answer = one->opening->answer,
      .path = one->opening->path});
   ::asked.erase(one);
 }
 
-void laid(Whole document, FILE::Opening &opening) {
-  FILE::christen(opening);
+void laid(Whole document, FILING::Opening &opening) {
+  FILING::christen(opening);
   const PICTURE::Picture &picture = DOCUMENTS::GET::picture(document);
   const DOCUMENTS::Answer answer = DOCUMENTS::apply(
     document,
@@ -55,7 +55,7 @@ auto settled(const Read &one) -> Flag {
   const Flag stands = DOCUMENTS::GET::stands(one.document);
   if (stands && !DOCUMENTS::ready(one.document)) return false;
   if (stands) ::laid(one.document, *one.opening);
-  FILE::end(FILE::OPENED);
+  FILING::end(FILING::OPENED);
   return true;
 }
 
@@ -63,12 +63,12 @@ auto settled(const Read &one) -> Flag {
 
 void PHOTO::SESSION::REVERT::ask(Whole document) {
   if (!GET::able(document)) return;
-  const auto opening = std::make_shared<FILE::Opening>();
+  const auto opening = std::make_shared<FILING::Opening>();
   opening->path = ::source(document);
-  FILE::begin(FILE::OPENED);
+  FILING::begin(FILING::OPENED);
   ::asked.push_back({document, opening});
   WORK::SAVES::ask(
-    {.turn = [opening] { return FILE::turn(*opening); },
+    {.turn = [opening] { return FILING::turn(*opening); },
      .land = [document] { ::landed(document); },
      .drop = nullptr});
 }
@@ -76,7 +76,7 @@ void PHOTO::SESSION::REVERT::ask(Whole document) {
 void PHOTO::SESSION::REVERT::turn() { std::erase_if(::asked, ::settled); }
 
 auto PHOTO::SESSION::REVERT::GET::able(Whole document) -> Flag {
-  return DOCUMENTS::GET::stands(document) && FILE::GET::unsaved(document) &&
-         !FILE::GET::saving(document) && !::source(document).empty() &&
+  return DOCUMENTS::GET::stands(document) && FILING::GET::unsaved(document) &&
+         !FILING::GET::saving(document) && !::source(document).empty() &&
          !std::ranges::contains(::asked, document, &Read::document);
 }

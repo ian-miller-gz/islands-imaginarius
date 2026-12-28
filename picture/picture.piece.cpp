@@ -29,8 +29,7 @@ auto PHOTO::PICTURE::PIECE::size(const Piece &piece) -> Size {
 auto PHOTO::PICTURE::PIECE::corner(const Piece &piece) -> Cell {
   const Size lying = size(piece);
   return {
-    floored(piece.x - Integer(lying.w), 2),
-    floored(piece.y - Integer(lying.h), 2)};
+    floored(piece.x - Wide(lying.w), 2), floored(piece.y - Wide(lying.h), 2)};
 }
 
 auto PHOTO::PICTURE::PIECE::plain(const Piece &piece) -> Flag {
@@ -51,8 +50,7 @@ auto PHOTO::PICTURE::PIECE::reached(const Piece &piece, Size picture)
   -> Vector<Whole> {
   const Cell from = corner(piece);
   const Size lying = size(piece);
-  return met(
-    picture, {from, {from.x + Integer(lying.w), from.y + Integer(lying.h)}});
+  return met(picture, {from, {from.x + Wide(lying.w), from.y + Wide(lying.h)}});
 }
 
 auto PHOTO::PICTURE::PIECE::laid(

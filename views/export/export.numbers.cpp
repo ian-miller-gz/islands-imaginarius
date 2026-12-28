@@ -39,7 +39,7 @@ void PHOTO::VIEWS::EXPORT::numbered(SENT::Choice &choice) {
   VALUES::Standing now{before};
   static_cast<void>(VALUES::turn(VIEWS::EXPORT::NAME, ::sheet, now));
   VALUES::loosen(VIEWS::EXPORT::NAME, ::sheet);
-  choice.quality = Whole(std::lround(now.values[QUALITY]));
+  choice.quality = Whole(std::llround(now.values[QUALITY]));
   choice.percent = now.values[PERCENT];
   if (now.values[WIDE] != before[WIDE])
     choice.percent = SENT::FULL * now.values[WIDE] / Float(wide);

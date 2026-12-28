@@ -8,12 +8,12 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::TOOLS::QUICK::EDGE;
 
-constexpr Integer BAND = 3;
+constexpr Wide BAND = 3;
 constexpr int PLAIN = 6;
 
 struct Way {
   int cost = 0;
-  Integer at = 0;
+  Wide at = 0;
   Byte side = OUT;
 };
 
@@ -25,11 +25,11 @@ auto later(const Way &one, const Way &other) -> Flag {
   return one.cost > other.cost;
 }
 
-void opened(Sides &sides, Integer step) {
+void opened(Sides &sides, Wide step) {
   const Sides before = sides;
-  for (Integer at = 0; at < Integer(ALL); ++at) {
-    const Integer place = step == 1 ? at % WIDE : at / WIDE;
-    for (Integer by = -BAND; by <= BAND; ++by)
+  for (Wide at = 0; at < Wide(ALL); ++at) {
+    const Wide place = step == 1 ? at % WIDE : at / WIDE;
+    for (Wide by = -BAND; by <= BAND; ++by)
       if (
         place + by >= 0 && place + by < WIDE &&
         before[Whole(at + by * step)] != before[Whole(at)])
@@ -38,8 +38,8 @@ void opened(Sides &sides, Integer step) {
 }
 
 void gone(Ways &ways, const Sides &sides, const Inks &inks, const Way &from) {
-  const Integer x = from.at % WIDE, y = from.at / WIDE;
-  const auto go = [&](Flag inside, Integer to) {
+  const Wide x = from.at % WIDE, y = from.at / WIDE;
+  const auto go = [&](Flag inside, Wide to) {
     if (!inside || sides[Whole(to)] != OPEN) return;
     const int change =
       TOOLS::QUICK::apart(inks[Whole(from.at)], inks[Whole(to)]);
@@ -59,7 +59,7 @@ void PHOTO::TOOLS::QUICK::EDGE::settle(Sides &sides, const Inks &inks) {
   ::opened(sides, 1);
   ::opened(sides, WIDE);
   Ways ways;
-  for (Integer at = 0; at < Integer(ALL); ++at)
+  for (Wide at = 0; at < Wide(ALL); ++at)
     if (sides[Whole(at)] != OPEN)
       ::gone(ways, sides, inks, {0, at, sides[Whole(at)]});
   while (!ways.heap.empty()) {

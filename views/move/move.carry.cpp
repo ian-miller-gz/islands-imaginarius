@@ -53,7 +53,7 @@ void told(const DOCUMENTS::Told &told) {
     told.edit.kind != PICTURE::FRAMED || told.document != now.press.document ||
     !now.press.standing)
     return;
-  const Integer sign = told.way == DOCUMENTS::UNDONE ? 1 : -1;
+  const Wide sign = told.way == DOCUMENTS::UNDONE ? 1 : -1;
   now.from.x += sign * told.edit.corner.x;
   now.from.y += sign * told.edit.corner.y;
 }

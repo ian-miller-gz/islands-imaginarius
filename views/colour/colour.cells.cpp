@@ -14,21 +14,21 @@ namespace HSV = PHOTO::PALETTE::HSV;
 using HSV::Mix;
 
 constexpr STRING::Hot ALPHA = "colour.a", LETTER = "colour.a.name";
-constexpr Integer DEGREES = Integer(HSV::ROUND) - 1;
-constexpr Integer PARTS = Integer(HSV::HUNDRED);
-constexpr Integer FULL = PHOTO::PALETTE::WHOLE;
+constexpr Wide DEGREES = Wide(HSV::ROUND) - 1;
+constexpr Wide PARTS = Wide(HSV::HUNDRED);
+constexpr Wide FULL = PHOTO::PALETTE::WHOLE;
 
 struct Cell {
   STRING::Hot id = "";
-  Integer most = 0;
+  Wide most = 0;
   auto (*told)(const Mark &now) -> Whole = nullptr;
-  void (*take)(Mark now, Integer number) = nullptr;
+  void (*take)(Mark now, Wide number) = nullptr;
 };
 
 template <Float Mix::*PART>
 constexpr Cell PORTION = {
   "", ::PARTS, [](const Mark &now) { return HSV::percent(now.mix.*PART); },
-  [](Mark now, Integer number) {
+  [](Mark now, Wide number) {
     now.mix.*PART = Float(number) / HSV::HUNDRED;
     COLOUR::give(now.mix);
   }};
@@ -36,7 +36,7 @@ constexpr Cell PORTION = {
 template <Channel Colour::*PART>
 constexpr Cell BYTE = {
   "", ::FULL, [](const Mark &now) { return Whole(now.colour.*PART); },
-  [](Mark now, Integer number) {
+  [](Mark now, Wide number) {
     now.colour.*PART = Channel(number);
     COLOUR::give(now.colour);
   }};
@@ -48,7 +48,7 @@ constexpr auto named(STRING::Hot id, Cell cell) -> Cell {
 
 constexpr Cell NUMBERS[] = {
   {"colour.h", ::DEGREES, [](const Mark &now) { return HSV::degrees(now.mix); },
-   [](Mark now, Integer number) {
+   [](Mark now, Wide number) {
      now.mix.hue = Float(number);
      COLOUR::give(now.mix);
    }},
@@ -59,21 +59,21 @@ constexpr Cell NUMBERS[] = {
   ::named("colour.b", ::BYTE<&Colour::blue>),
   ::named(::ALPHA, ::BYTE<&Colour::alpha>)};
 
-auto given(GUI::Handle page, const Cell &cell, Integer stood) -> Integer {
-  Integer number = stood;
+auto given(GUI::Handle page, const Cell &cell, Wide stood) -> Wide {
+  Wide number = stood;
   if (GUI::GET::dialled(page, cell.id) && !COLOUR::deaf())
-    number = Integer(std::lround(GUI::GET::value(page, cell.id)));
+    number = Wide(std::llround(GUI::GET::value(page, cell.id)));
   if (COLOUR::typed(page, cell.id))
     number = STRING::number<Integer>(
       STRING::trim(String(GUI::GET::text(page, cell.id))), stood);
-  return std::clamp(number, Integer{0}, cell.most);
+  return std::clamp(number, Wide{0}, cell.most);
 }
 
 void taken(GUI::Handle page) {
   for (const Cell &cell : ::NUMBERS) {
     const Mark now = COLOUR::GET::now();
-    const Integer stood = Integer(cell.told(now));
-    const Integer number = ::given(page, cell, stood);
+    const Wide stood = Wide(cell.told(now));
+    const Wide number = ::given(page, cell, stood);
     if (number != stood) cell.take(now, number);
   }
 }
@@ -81,7 +81,7 @@ void taken(GUI::Handle page) {
 void shown(GUI::Handle page) {
   const Mark now = COLOUR::GET::now();
   for (const auto &[id, most, told, take] : ::NUMBERS)
-    NUMBER::write(page, {id, Integer(told(now)), 0, most});
+    NUMBER::write(page, {id, Wide(told(now)), 0, most});
   const Flag clears = COLOUR::GET::subject().kind != COLOUR::SWATCH;
   GUI::set(page, ::ALPHA, GUI::Visibility{clears});
   GUI::set(page, ::LETTER, GUI::Visibility{clears});

@@ -4,8 +4,9 @@
 #include <charconv>
 
 namespace {
+using PHOTO::Wide;
 constexpr Whole DIGITS = 9;
-constexpr Integer HEX = 16;
+constexpr Wide HEX = 16;
 constexpr Whole RED = 24, GREEN = 16, BLUE = 8;
 }  // namespace
 

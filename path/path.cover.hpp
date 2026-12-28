@@ -11,12 +11,12 @@ enum Winding { NONZERO, EVEN };
 
 struct Edge {
   double x = 0, y = 0, slope = 0, end = 0;
-  Integer way = 1;
+  Wide way = 1;
 };
 
 struct Edges {
   Vector<Edge> edges;
-  Integer top = 0;
+  Wide top = 0;
   Vector<Whole> seats, first;
 };
 

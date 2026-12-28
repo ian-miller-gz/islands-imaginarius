@@ -19,7 +19,7 @@ struct Held {
 Held held;
 
 auto seed() -> String {
-  return SESSION::FILE::GET::free(PHOTO::TEXT::get(::UNTITLED));
+  return SESSION::FILING::GET::free(PHOTO::TEXT::get(::UNTITLED));
 }
 
 auto offered() -> Blank {

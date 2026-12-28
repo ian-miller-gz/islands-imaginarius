@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+#include <common/platform/selection.hpp>
+
+#include "disk.system.hpp"
+
+#if SR_PLATFORM != SR_WINDOWS
+#include <cstdio>
 #include <filesystem>
 
 #include <sys/file.h>
 #include <unistd.h>
-
-#include "disk.system.hpp"
 
 namespace {
 using namespace PHOTO::DISK;
@@ -37,6 +41,18 @@ void PHOTO::DISK::SYSTEM::settle(const String &path) {
   close(handle);
 }
 
+auto PHOTO::DISK::SYSTEM::rename(const String &from, const String &to)
+  -> Answer {
+  return ::told(std::rename(from.c_str(), to.c_str()));
+}
+
+auto PHOTO::DISK::SYSTEM::spelled(const String &path) -> String { return path; }
+
+auto PHOTO::DISK::SYSTEM::allowed(const String &folder) -> Flag {
+  return ::access(folder.c_str(), W_OK | X_OK) == 0;
+}
+
 auto PHOTO::DISK::SYSTEM::barred(const String &path) -> Flag {
   return ::access(path.c_str(), F_OK) == 0 && ::access(path.c_str(), W_OK) != 0;
 }
+#endif

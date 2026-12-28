@@ -13,7 +13,7 @@ using RESIZE::Standing;
 constexpr STRING::Hot WIDTH = "resize.width", HEIGHT = "resize.height";
 constexpr STRING::Hot DOTS = "resize.dots";
 constexpr double WHOLE = 100, TENTHS = 10;
-constexpr Integer LARGEST = 100000, DENSEST = 9999;
+constexpr Wide LARGEST = 100000, DENSEST = 9999;
 constexpr Whole REACH = 600;
 
 auto shown(Whole side, Whole old, Flag percent) -> double {
@@ -75,7 +75,7 @@ void PHOTO::VIEWS::RESIZE::read(GUI::Handle page) {
     if (now.linked) now.size.w = ::sided(part, wide, true);
   }
   const double dots = std::round(::given(page, ::DOTS, double(now.dots)));
-  now.dots = std::clamp<Integer>(Integer(dots), 1, ::DENSEST);
+  now.dots = std::clamp<Wide>(Wide(dots), 1, ::DENSEST);
 }
 
 void PHOTO::VIEWS::RESIZE::write(GUI::Handle page) {
@@ -83,6 +83,5 @@ void PHOTO::VIEWS::RESIZE::write(GUI::Handle page) {
   const auto [wide, high] = SESSION::DOCUMENTS::GET::picture(now.document).size;
   ::wrote(page, ::WIDTH, now.size.w, wide);
   ::wrote(page, ::HEIGHT, now.size.h, high);
-  NUMBER::write(
-    page, {::DOTS, now.dots, 1, std::max<Integer>(now.dots, ::REACH)});
+  NUMBER::write(page, {::DOTS, now.dots, 1, std::max<Wide>(now.dots, ::REACH)});
 }

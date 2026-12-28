@@ -22,7 +22,7 @@ auto listed(const Work &work, const Grid &grid) -> Listed {
   for (Whole at = 0; at < grid.states.size(); ++at) {
     if (grid.states[at] != RIM) continue;
     const Cell cell =
-      moved(work.corner, {Integer(at % grid.wide), Integer(at / grid.wide)});
+      moved(work.corner, {Wide(at % grid.wide), Wide(at / grid.wide)});
     const Colour here = colour(work.own, cell);
     const Colour there = given(work, cell);
     rim.at.push_back(at);
@@ -34,7 +34,7 @@ auto listed(const Work &work, const Grid &grid) -> Listed {
 }
 
 auto middle(Vector<Float> values) -> Float {
-  const auto half = values.begin() + Integer(values.size() / 2);
+  const auto half = values.begin() + Wide(values.size() / 2);
   std::ranges::nth_element(values, half);
   return *half;
 }

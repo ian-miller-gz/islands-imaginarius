@@ -7,7 +7,7 @@ namespace PHOTO::RECIPE::CLOUDS {
 struct Octave {
   Float scale = 1;
   Float height = 1;
-  Integer wide = 0, deep = 0;
+  Wide wide = 0, deep = 0;
   std::uint32_t seed = 0;
 };
 

@@ -25,21 +25,21 @@ void ended() {
 }
 
 auto written() -> Flag {
-  for (const FILE::Landed &one : FILE::GET::landed())
+  for (const FILING::Landed &one : FILING::GET::landed())
     if (
-      one.kind == FILE::SAVED && one.answer == FILE::DONE &&
+      one.kind == FILING::SAVED && one.answer == FILING::DONE &&
       one.document == standing().document)
       return true;
   return false;
 }
 
 void settled() {
-  const auto [document, work, quitting, saving, ending, rest, dropped, passed,
-               due] =
-    standing();
+  const auto
+    [document, work, quitting, saving, ending, rest, dropped, passed, due] =
+      standing();
   if (work != nullptr) return work->unsaved() ? void() : onward();
-  if (FILE::GET::saving(document)) return;
-  const Flag unsaved = FILE::GET::unsaved(document);
+  if (FILING::GET::saving(document)) return;
+  const Flag unsaved = FILING::GET::unsaved(document);
   if (unsaved && !::written()) return;
   if (quitting) return onward();
   Vector<Whole> all = {document};
@@ -69,10 +69,10 @@ void PHOTO::VIEWS::LEAVING::onward() {
   now.document = 0;
   now.work = nullptr;
   for (const Whole document : DOCUMENTS::GET::all()) {
-    if (!FILE::GET::unsaved(document)) continue;
+    if (!FILING::GET::unsaved(document)) continue;
     if (std::ranges::contains(now.dropped, document)) continue;
     now.document = document;
-    now.saving = FILE::GET::saving(document);
+    now.saving = FILING::GET::saving(document);
     DOCUMENTS::front(document);
     return now.saving ? void() : ask(document, true);
   }
@@ -88,7 +88,7 @@ void PHOTO::VIEWS::LEAVING::follow() {
   if (now.document != 0 && !DOCUMENTS::GET::stands(now.document))
     return now.quitting ? onward() : stay();
   if (now.saving) ::settled();
-  const Flag idle = FILE::GET::working(FILE::SAVED) == 0 &&
-                    FILE::GET::working(FILE::EXPORTED) == 0;
+  const Flag idle = FILING::GET::working(FILING::SAVED) == 0 &&
+                    FILING::GET::working(FILING::EXPORTED) == 0;
   if (now.ending && idle) ::ended();
 }

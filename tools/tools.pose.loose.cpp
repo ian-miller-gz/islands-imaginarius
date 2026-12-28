@@ -14,8 +14,8 @@ auto piece(const TOOLS::POSE::Held &held) -> Piece {
   const Picture &body = held.body.pictures.front();
   Piece made{.tiles = body.layers.front().tiles, .mask = body.selection};
   made.layer = held.layers.front();
-  made.x = held.from.x * 2 + Integer(body.size.w);
-  made.y = held.from.y * 2 + Integer(body.size.h);
+  made.x = held.from.x * 2 + Wide(body.size.w);
+  made.y = held.from.y * 2 + Wide(body.size.h);
   made.hole = {layer(held.before, made.layer).tiles, held.before.selection};
   return made;
 }

@@ -11,7 +11,7 @@ using namespace PHOTO::SESSION;
 using std::filesystem::path;
 
 auto imaged(Whole document) -> const PHOTO::EXPORT::Format * {
-  const path image(FILE::GET::image(document));
+  const path image(FILING::GET::image(document));
   return PHOTO::EXPORT::ended(
     PALETTE::NAMES::folded(image.extension().string()));
 }

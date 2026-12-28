@@ -11,9 +11,8 @@ constexpr Float WHOLE = 2.0f * std::numbers::pi_v<Float>;
 
 auto PHOTO::COMMANDS::spiral(PICTURE::Size size, Whole tip, Whole apart)
   -> Spiral {
-  const Integer half = Integer(tip) / 2;
-  const PICTURE::Cell middle{
-    Integer(size.w) / 2 - half, Integer(size.h) / 2 - half};
+  const Wide half = Wide(tip) / 2;
+  const PICTURE::Cell middle{Wide(size.w) / 2 - half, Wide(size.h) / 2 - half};
   return {
     .middle = middle,
     .at = middle,
@@ -26,7 +25,7 @@ auto PHOTO::COMMANDS::next(Spiral &spiral) -> PICTURE::Cell {
   spiral.turned += spiral.apart / std::max(reach(), spiral.pitch);
   const Float far = reach();
   spiral.at = {
-    spiral.middle.x + std::lround(far * std::cos(spiral.turned)),
-    spiral.middle.y + std::lround(far * std::sin(spiral.turned))};
+    spiral.middle.x + std::llround(far * std::cos(spiral.turned)),
+    spiral.middle.y + std::llround(far * std::sin(spiral.turned))};
   return spiral.at;
 }

@@ -9,7 +9,7 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer STEP = SIDE;
+constexpr Wide STEP = SIDE;
 
 }  // namespace
 
@@ -50,7 +50,7 @@ auto PHOTO::PICTURE::BEYOND::known(const Layer &layer) -> Cover {
 }
 
 auto PHOTO::PICTURE::BEYOND::lies(Size size, Cell cell) -> Lies {
-  const Integer w = Integer(size.w), h = Integer(size.h);
+  const Wide w = Wide(size.w), h = Wide(size.h);
   if (cell.x >= w || cell.y >= h) return OUTSIDE;
   if (cell.x <= -::STEP || cell.y <= -::STEP) return OUTSIDE;
   const Flag held =

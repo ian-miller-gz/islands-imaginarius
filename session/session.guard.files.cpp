@@ -47,7 +47,7 @@ auto PHOTO::SESSION::GUARD::GET::folder() -> String {
 }
 
 auto PHOTO::SESSION::GUARD::named(
-  Whole number, Integer began, JOURNAL::Cause cause) -> String {
+  Whole number, Wide began, JOURNAL::Cause cause) -> String {
   return std::format("{}.{}.{}{}", number, began, ::CAUSES[cause], ::ENDING);
 }
 

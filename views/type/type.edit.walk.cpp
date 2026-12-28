@@ -43,7 +43,7 @@ auto ended(const String &words, const FONTS::Laid &laid, Whole row) -> Whole {
   return broken ? ::before(words, to, false) : to;
 }
 
-auto level(Edit &edit, const FONTS::Laid &laid, Integer way) -> Whole {
+auto level(Edit &edit, const FONTS::Laid &laid, Wide way) -> Whole {
   const Line &now = edit.now;
   const Whole row = ::rowed(now, laid);
   const double x = edit.across.value_or(FONTS::stop(laid, now.words, now.at).x);

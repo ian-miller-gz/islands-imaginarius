@@ -14,7 +14,7 @@ constexpr Float LEVELS = 4;
 
 struct Rows {
   const Float *from = nullptr, *alpha = nullptr;
-  Integer stride = 0;
+  Wide stride = 0;
 };
 
 auto straight(const Vector<Float> &from, const Vector<Float> &alpha)
@@ -25,12 +25,12 @@ auto straight(const Vector<Float> &from, const Vector<Float> &alpha)
   return made;
 }
 
-auto slope(const Rows &rows, Integer at) -> Float {
+auto slope(const Rows &rows, Wide at) -> Float {
   const Float mine = rows.from[at];
-  const auto seen = [&](Integer step) {
+  const auto seen = [&](Wide step) {
     return rows.alpha[at + step] > 0 ? rows.from[at + step] : mine;
   };
-  const Integer down = rows.stride;
+  const Wide down = rows.stride;
   const Float northwest = seen(-down - 1), southeast = seen(down + 1);
   const Float northeast = seen(-down + 1), southwest = seen(down - 1);
   const Float wide =
@@ -42,7 +42,7 @@ auto slope(const Rows &rows, Integer at) -> Float {
 
 void trace(const Rows &rows, Float strength, Float *to, Whole count) {
   for (Whole at = 0; at < count; ++at) {
-    const Float slope = ::slope(rows, Integer(at));
+    const Float slope = ::slope(rows, Wide(at));
     to[at] = (1.0f - std::min(1.0f, strength * slope)) * rows.alpha[at];
   }
 }
@@ -58,7 +58,7 @@ void laid(const Field &from, Float strength, Field &to) {
     Whole at = first;
     for (Whole next = 0; next < traced.size(); next += count, at += stride)
       ::trace(
-        {&flat[at], &from.alpha[at], Integer(stride)}, strength, &traced[next],
+        {&flat[at], &from.alpha[at], Wide(stride)}, strength, &traced[next],
         count);
   };
   plane(from.red, to.red);

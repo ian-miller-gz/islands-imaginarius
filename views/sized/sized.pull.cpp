@@ -47,8 +47,8 @@ auto wants(const Pull &pull) -> Flag {
 void turned(const Pull &pull) {
   if (SIZED::GET::working()) return;
   const auto &[before, grip] = ::hold;
-  const Integer x = std::lround(pull.to.x - pull.from.x);
-  const Integer y = std::lround(pull.to.y - pull.from.y);
+  const Wide x = std::llround(pull.to.x - pull.from.x);
+  const Wide y = std::llround(pull.to.y - pull.from.y);
   if (grip.held)
     SIZED::stand(pull.document, FRAME::pulled(before, grip.side, x, y));
   else if (pull.dragged)

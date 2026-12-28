@@ -27,7 +27,7 @@ void raised() {
   TRANSFORM::raise(front(), MODE);
 }
 
-template <Integer DEGREES>
+template <Wide DEGREES>
 void turned() {
   constexpr STRING::Hot ACT = DEGREES == 90    ? "act.turn.right"
                               : DEGREES == -90 ? "act.turn.left"

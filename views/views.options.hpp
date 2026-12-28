@@ -10,11 +10,11 @@ namespace PHOTO::VIEWS::OPTIONS {
 constexpr STRING::Hot NAME = "options";
 constexpr STRING::Hot TIP = "options.tip";
 
-auto turn(SHEET::Role role, Integer turns) -> Flag;
+auto turn(SHEET::Role role, Wide turns) -> Flag;
 
 auto give(SHEET::Role role, Float value) -> Flag;
 
-void spare(auto (*take)(SHEET::Role role, Float value) -> Flag);
+void spare(auto (*take)(SHEET::Role role, Float value)->Flag);
 
 void tipped(void (*raise)(const RAISED::Control &at));
 

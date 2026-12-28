@@ -9,7 +9,7 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::SESSION::RECOVER;
 
-constexpr Integer DAY = 24 * 60 * 60;
+constexpr Wide DAY = 24 * 60 * 60;
 
 auto newer(const Vector<Entry> &entries, Whole one, Whole other) -> Flag {
   if (entries[one].number != entries[other].number) return false;
@@ -23,7 +23,7 @@ auto PHOTO::SESSION::RECOVER::waits(const Entry &entry) -> Flag {
   return entry.cause == JOURNAL::OPEN && entry.owed;
 }
 
-auto PHOTO::SESSION::RECOVER::gone(const Vector<Entry> &entries, Integer now)
+auto PHOTO::SESSION::RECOVER::gone(const Vector<Entry> &entries, Wide now)
   -> Vector<Whole> {
   const auto time = [&](Whole entry) {
     return std::min(entries[entry].time, now);

@@ -16,15 +16,15 @@ auto between(const Four &one, const Four &other, double part) -> Four {
   return made;
 }
 
-auto sum(const Table &table, Integer line, double place) -> Four {
+auto sum(const Table &table, Wide line, double place) -> Four {
   const double at = place + 0.5 - double(table.extent.cell);
   const double low = std::floor(at);
-  const Integer row = line * (table.extent.cells + 1);
-  const Four *sums = table.sums.data() + row + Integer(low);
+  const Wide row = line * (table.extent.cells + 1);
+  const Four *sums = table.sums.data() + row + Wide(low);
   return ::between(sums[0], sums[1], at - low);
 }
 
-auto along(const Table &table, Integer line, const Path &path) -> Four {
+auto along(const Table &table, Wide line, const Path &path) -> Four {
   const Four from = ::sum(table, line, path.from);
   Four made = ::sum(table, line, path.to);
   for (Whole at = 0; at < 4; ++at)
@@ -42,16 +42,16 @@ auto PHOTO::RECIPE::LINES::extent(const Vector<Path> &paths) -> Extent {
     most.line = std::max(most.line, path.line);
     most.to = std::max(most.to, path.to);
   }
-  const Integer line = Integer(std::floor(least.line));
-  const Integer cell = Integer(std::floor(least.from + 0.5));
+  const Wide line = Wide(std::floor(least.line));
+  const Wide cell = Wide(std::floor(least.from + 0.5));
   return {
-    line, Integer(std::floor(most.line)) + 2 - line, cell,
-    Integer(std::floor(most.to + 0.5)) + 1 - cell};
+    line, Wide(std::floor(most.line)) + 2 - line, cell,
+    Wide(std::floor(most.to + 0.5)) + 1 - cell};
 }
 
 auto PHOTO::RECIPE::LINES::mean(const Table &table, const Path &path) -> Four {
   const double low = std::floor(path.line);
-  const Integer line = Integer(low) - table.extent.line;
+  const Wide line = Wide(low) - table.extent.line;
   return ::between(
     ::along(table, line, path), ::along(table, line + 1, path),
     path.line - low);

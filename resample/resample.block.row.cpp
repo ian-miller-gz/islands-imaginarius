@@ -35,8 +35,7 @@ auto held(const PICTURE::Cover &from, Whole tile) -> PICTURE::Shade {
 }
 
 template <class Plane>
-auto passed(const Plane &from, Integer y, Integer west, Integer east, Dot *to)
-  -> Flag {
+auto passed(const Plane &from, Wide y, Wide west, Wide east, Dot *to) -> Flag {
   Flag drawn = false;
   while (west < east) {
     const Whole x = Whole(west) % SIDE;
@@ -47,7 +46,7 @@ auto passed(const Plane &from, Integer y, Integer west, Integer east, Dot *to)
     else
       std::fill_n(to, count, Dot{});
     drawn = drawn || tile;
-    west += Integer(count);
+    west += Wide(count);
     to += count;
   }
   return drawn;
@@ -56,13 +55,11 @@ auto passed(const Plane &from, Integer y, Integer west, Integer east, Dot *to)
 }  // namespace
 
 auto PHOTO::RESAMPLE::row(
-  const PICTURE::Tiles &from, Integer y, Integer west, Integer east, Dot *to)
-  -> Flag {
+  const PICTURE::Tiles &from, Wide y, Wide west, Wide east, Dot *to) -> Flag {
   return ::passed(from, y, west, east, to);
 }
 
 auto PHOTO::RESAMPLE::row(
-  const PICTURE::Cover &from, Integer y, Integer west, Integer east, Dot *to)
-  -> Flag {
+  const PICTURE::Cover &from, Wide y, Wide west, Wide east, Dot *to) -> Flag {
   return ::passed(from, y, west, east, to);
 }

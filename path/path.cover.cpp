@@ -31,13 +31,13 @@ void PHOTO::PATH::cover(
   const Whole wide = Whole(window.to.x - window.from.x);
   rows.assign(wide * Whole(window.to.y - window.from.y), 0.0f);
   if (edges.edges.empty()) return;
-  const Integer end = edges.top + Integer(edges.first.size()) - 1;
+  const Wide end = edges.top + Wide(edges.first.size()) - 1;
   const Whole lines = smooth ? ::LINES : 1;
   Sum sum{
     Vector<Float>(wide, 0.0f), Vector<Float>(wide + 1, 0.0f),
     double(window.from.x)};
   Vector<Crossing> crossings;
-  for (Integer y = std::max(window.from.y, edges.top);
+  for (Wide y = std::max(window.from.y, edges.top);
        y < std::min(window.to.y, end); ++y) {
     for (Whole line = 0; line < lines; ++line) {
       const double at = double(y) + (double(line) + 0.5) / double(lines);

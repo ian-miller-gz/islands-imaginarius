@@ -41,8 +41,7 @@ auto PHOTO::SHEET::along(const Field &field, Float value) -> Float {
   if (!spans(field))
     return std::pow((held - field.least) / (most - field.least), back);
   const Float middle = ::zero(field);
-  if (held >= 0)
-    return middle + (1 - middle) * std::pow(held / most, back);
+  if (held >= 0) return middle + (1 - middle) * std::pow(held / most, back);
   return middle - middle * std::pow(held / field.least, back);
 }
 
@@ -60,7 +59,7 @@ auto PHOTO::SHEET::valued(const Field &field, Float along) -> Float {
   return ::rounded(field, value);
 }
 
-auto PHOTO::SHEET::stepped(const Field &field, Float value, Integer turns)
+auto PHOTO::SHEET::stepped(const Field &field, Float value, Wide turns)
   -> Float {
   const double fine = std::pow(10.0, field.places);
   return ::kept(

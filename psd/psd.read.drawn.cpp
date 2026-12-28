@@ -23,9 +23,9 @@ struct Asked {
   Plane *plane = nullptr;
 };
 
-auto placed(const File &file, Integer id) -> Whole {
+auto placed(const File &file, Wide id) -> Whole {
   if (id == ALPHA) return COLOURS;
-  const Integer colours = file.mode == GREY ? 1 : Integer(COLOURS);
+  const Wide colours = file.mode == GREY ? 1 : Wide(COLOURS);
   return id >= 0 && id < colours ? Whole(id) : LANES;
 }
 

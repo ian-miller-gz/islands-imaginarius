@@ -10,7 +10,7 @@ using namespace PHOTO;
 using namespace PHOTO::SESSION;
 using namespace PHOTO::SESSION::RECOVER;
 
-constexpr Integer SECOND = 1;
+constexpr Wide SECOND = 1;
 
 auto bare(const GUARD::Found &found, JOURNAL::Health health) -> Entry {
   return {

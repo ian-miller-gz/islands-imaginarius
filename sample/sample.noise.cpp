@@ -6,6 +6,7 @@
 
 namespace {
 using namespace PHOTO::SAMPLE;
+using PHOTO::Wide;
 
 constexpr std::uint32_t ACROSS = 374761393U, DOWN = 668265263U;
 constexpr std::uint32_t STIR = 1274126177U;
@@ -18,13 +19,13 @@ auto along(Float from, Float to, Float part) -> Float {
   return from + (to - from) * part;
 }
 
-auto floored(Float value) -> Integer {
-  const Integer whole = Integer(value);
+auto floored(Float value) -> Wide {
+  const Wide whole = Wide(value);
   return whole - (Float(whole) > value ? 1 : 0);
 }
 
 auto smooth(Float x, Float y) -> Float {
-  const Integer i = ::floored(x), j = ::floored(y);
+  const Wide i = ::floored(x), j = ::floored(y);
   const Float across = ::curved(x - Float(i)), down = ::curved(y - Float(j));
   const Float upper = ::along(chance(i, j), chance(i + 1, j), across);
   const Float lower = ::along(chance(i, j + 1), chance(i + 1, j + 1), across);
@@ -33,7 +34,7 @@ auto smooth(Float x, Float y) -> Float {
 
 }  // namespace
 
-auto PHOTO::SAMPLE::chance(Integer x, Integer y) -> Float {
+auto PHOTO::SAMPLE::chance(Wide x, Wide y) -> Float {
   std::uint32_t mix =
     std::uint32_t(x) * ::ACROSS + std::uint32_t(y) * ::DOWN + ::STIR;
   mix = (mix ^ mix >> ::FIRST) * ::STIR;

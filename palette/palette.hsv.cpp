@@ -7,6 +7,7 @@
 namespace {
 using namespace PHOTO::PALETTE;
 using HSV::Mix;
+using PHOTO::Wide;
 
 constexpr Float THIRD = HSV::ROUND / 3.0f, SIXTH = HSV::ROUND / 6.0f;
 
@@ -18,12 +19,12 @@ auto full(Float hue, Float own) -> Float {
 }
 
 auto byte(Float part) -> Channel {
-  return Channel(std::lround(::held(part) * Float(WHOLE)));
+  return Channel(std::llround(::held(part) * Float(WHOLE)));
 }
 
-auto hued(Colour colour, Integer most, Integer range) -> Float {
-  const Integer red = colour.red, green = colour.green, blue = colour.blue;
-  const auto from = [range](Float own, Integer ahead, Integer behind) {
+auto hued(Colour colour, Wide most, Wide range) -> Float {
+  const Wide red = colour.red, green = colour.green, blue = colour.blue;
+  const auto from = [range](Float own, Wide ahead, Wide behind) {
     const Float hue = own + ::SIXTH * Float(ahead - behind) / Float(range);
     return hue < 0.0f ? hue + HSV::ROUND : hue;
   };
@@ -46,7 +47,7 @@ auto PHOTO::PALETTE::HSV::mix(Colour colour, const Mix &kept) -> Mix {
   const auto [least, most] =
     std::minmax({colour.red, colour.green, colour.blue});
   if (most == 0) return {kept.hue, kept.saturation, 0.0f};
-  const Integer range = most - least;
+  const Wide range = most - least;
   const Float value = Float(most) / Float(WHOLE);
   if (range == 0) return {kept.hue, 0.0f, value};
   return {::hued(colour, most, range), Float(range) / Float(most), value};
@@ -58,9 +59,9 @@ auto PHOTO::PALETTE::HSV::square(Float across, Float down, const Mix &mix)
 }
 
 auto PHOTO::PALETTE::HSV::degrees(const Mix &mix) -> Whole {
-  return Whole(std::lround(mix.hue)) % Whole(ROUND);
+  return Whole(std::llround(mix.hue)) % Whole(ROUND);
 }
 
 auto PHOTO::PALETTE::HSV::percent(Float part) -> Whole {
-  return Whole(std::lround(::held(part) * HUNDRED));
+  return Whole(std::llround(::held(part) * HUNDRED));
 }

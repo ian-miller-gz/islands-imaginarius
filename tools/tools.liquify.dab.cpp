@@ -10,7 +10,7 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::TOOLS::LIQUIFY;
 
-constexpr Integer REACH = 3;
+constexpr Wide REACH = 3;
 
 std::atomic<Whole> numbered{0};
 
@@ -31,7 +31,7 @@ auto farthest(const Tip &tip, const Dab &dab) -> Float {
 auto met(const Mesh &mesh, const Tip &tip, const Dab &dab) -> PICTURE::Window {
   const auto knot = [&](Float at, Whole knots) {
     const Float place = std::floor(at / Float(PICTURE::SIDE));
-    return std::clamp<Integer>(Integer(place), 0, Integer(knots));
+    return std::clamp<Wide>(Wide(place), 0, Wide(knots));
   };
   const Whole wide = across(mesh), deep = mesh.knots.size() / wide;
   const Float radius = tip.size / 2.0f;
@@ -43,8 +43,8 @@ auto met(const Mesh &mesh, const Tip &tip, const Dab &dab) -> PICTURE::Window {
 
 auto plane(const Mesh &mesh, const PICTURE::Window &knots, Float farthest)
   -> Plane {
-  constexpr Integer SIDE = KNOTS;
-  const Integer more = Integer(farthest / Float(PITCH)) + ::REACH;
+  constexpr Wide SIDE = KNOTS;
+  const Wide more = Wide(farthest / Float(PITCH)) + ::REACH;
   Plane made{
     .from = {knots.from.x * SIDE - more, knots.from.y * SIDE - more},
     .w = Whole((knots.to.x - knots.from.x) * SIDE + 2 * more),
@@ -54,7 +54,7 @@ auto plane(const Mesh &mesh, const PICTURE::Window &knots, Float farthest)
 }
 
 auto laid(const Work &work, PICTURE::Cell knot, const Knot &old) -> Knot {
-  constexpr Integer SIDE = KNOTS;
+  constexpr Wide SIDE = KNOTS;
   const auto made =
     old ? std::make_shared<Nodes>(*old) : std::make_shared<Nodes>();
   if (!moved(work, {knot.x * SIDE, knot.y * SIDE}, *made)) return old;
@@ -73,12 +73,11 @@ void PHOTO::TOOLS::LIQUIFY::lay(
   const auto [from, to] = ::met(mesh, tip, dab);
   if (from.x >= to.x || from.y >= to.y) return;
   const Work work{
-    tip, dab, ::weights(tip),
-    ::plane(mesh, {from, to}, ::farthest(tip, dab))};
+    tip, dab, ::weights(tip), ::plane(mesh, {from, to}, ::farthest(tip, dab))};
   const Whole wide = Whole(to.x - from.x), row = across(mesh);
   share(wide * Whole(to.y - from.y), [&](Whole part) {
     const PICTURE::Cell knot = {
-      from.x + Integer(part % wide), from.y + Integer(part / wide)};
+      from.x + Wide(part % wide), from.y + Wide(part / wide)};
     Knot &one = mesh.knots[Whole(knot.y) * row + Whole(knot.x)];
     one = ::laid(work, knot, one);
     return true;

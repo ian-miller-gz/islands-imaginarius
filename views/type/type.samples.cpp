@@ -32,7 +32,7 @@ auto scaled() -> double {
 }
 
 auto key(const String &family) -> String {
-  return family + "|" + std::to_string(std::lround(::scaled() * 100));
+  return family + "|" + std::to_string(std::llround(::scaled() * 100));
 }
 
 void landed(const Making &making) {
@@ -61,8 +61,8 @@ void PHOTO::VIEWS::TYPING::LIST::draw(const Vector<String> &families) {
   const auto making = std::make_shared<Making>();
   making->scale = ::scaled();
   making->size = {
-    Whole(std::lround(WIDE * making->scale)),
-    Whole(std::lround(DEEP * making->scale))};
+    Whole(std::llround(WIDE * making->scale)),
+    Whole(std::llround(DEEP * making->scale))};
   making->words = PHOTO::TEXT::get("fonts.sample");
   const auto book = FONTS::book();
   for (const String &one : families)

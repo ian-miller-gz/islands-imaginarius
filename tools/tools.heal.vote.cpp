@@ -11,24 +11,24 @@ using namespace PHOTO::TOOLS::HEAL;
 
 constexpr Whole RUN = 256;
 constexpr Float EVEN = 2;
-constexpr Integer FINE = 2;
+constexpr Wide FINE = 2;
 
 void coloured(const Plate &plate, const Match &match, Whole at, Float *to) {
-  const Integer wide = Integer(plate.grid.wide);
+  const Wide wide = Wide(plate.grid.wide);
   Float least = NEVER, sum[3] = {}, all = 0;
   const auto each = [&](auto act) {
-    for (Integer y = -REACH; y <= REACH; ++y)
-      for (Integer x = -REACH; x <= REACH; ++x) {
-        const Integer by = y * wide + x;
-        const Whole aim = Whole(Integer(at) + by);
+    for (Wide y = -REACH; y <= REACH; ++y)
+      for (Wide x = -REACH; x <= REACH; ++x) {
+        const Wide by = y * wide + x;
+        const Whole aim = Whole(Wide(at) + by);
         if (match.from[aim] != NONE)
-          act(aim, Whole(Integer(match.from[aim]) - by));
+          act(aim, Whole(Wide(match.from[aim]) - by));
       }
   };
   each([&](Whole aim, Whole) { least = std::min(least, match.costs[aim]); });
   each([&](Whole aim, Whole from) {
-    const Float weight = plate.trusts[aim] *
-                         std::exp((least - match.costs[aim]) / (least + EVEN));
+    const Float weight =
+      plate.trusts[aim] * std::exp((least - match.costs[aim]) / (least + EVEN));
     for (Whole part = 0; part < 3; ++part)
       sum[part] += weight * plate.colours[from * 4 + part];
     all += weight;
@@ -39,11 +39,11 @@ void coloured(const Plate &plate, const Match &match, Whole at, Float *to) {
 auto smooth(
   const Plate &plate, const Vector<Float> &grains, Whole at, Whole part)
   -> Float {
-  const Integer wide = Integer(plate.grid.wide);
+  const Wide wide = Wide(plate.grid.wide);
   Float sum = 0, count = 0;
-  for (Integer y = -FINE; y <= FINE; ++y)
-    for (Integer x = -FINE; x <= FINE; ++x) {
-      const Whole one = Whole(Integer(at) + y * wide + x);
+  for (Wide y = -FINE; y <= FINE; ++y)
+    for (Wide x = -FINE; x <= FINE; ++x) {
+      const Whole one = Whole(Wide(at) + y * wide + x);
       if (plate.grid.states[one] != FREE) continue;
       sum += grains[one * 4 + part];
       count += 1;

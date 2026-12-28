@@ -46,7 +46,7 @@ auto turned(const Row &row, Float now) -> std::optional<Float> {
   if (VALUES::pull().stands && VALUES::pull().pulled) return {};
   const Float turns = GUI::GET::value(row.document, row.id);
   if (turns > VALUES::FAR) return VALUES::resting(row);
-  return SHEET::stepped(VALUES::field(row), now, Integer(std::lround(turns)));
+  return SHEET::stepped(VALUES::field(row), now, Wide(std::llround(turns)));
 }
 
 auto typed(const Row &row) -> std::optional<Float> {

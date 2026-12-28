@@ -18,11 +18,10 @@ auto within(const Window &window, Cell cell) -> Flag {
 }
 
 auto shone(const Window &box, const Window &room, Cell from) -> Tile {
-  const Float deep = Float(std::max<Integer>(box.to.y - box.from.y, 1));
+  const Float deep = Float(std::max<Wide>(box.to.y - box.from.y, 1));
   Pixels pixels{};
   for (Whole at = 0; at < pixels.size(); ++at) {
-    const Cell cell = {
-      from.x + Integer(at % SIDE), from.y + Integer(at / SIDE)};
+    const Cell cell = {from.x + Wide(at % SIDE), from.y + Wide(at / SIDE)};
     if (!::within(room, cell)) continue;
     const Float part = (Float(cell.y - box.from.y) + 0.5f) / deep;
     pixels[at] = rounded(mixed(::UPPER, ::LOWER, std::clamp(part, 0.0f, 1.0f)));
@@ -36,10 +35,10 @@ auto PHOTO::SAMPLE::glowing(Size size, const Window &box, const Window &room)
   -> Tiles {
   Vector<Tile> table(PICTURE::tiles(size));
   const Window held = {
-    {std::max<Integer>(room.from.x, 0), std::max<Integer>(room.from.y, 0)},
-    {std::min<Integer>(room.to.x, Integer(size.w)),
-     std::min<Integer>(room.to.y, Integer(size.h))}};
-  constexpr Integer WIDE = Integer(SIDE);
+    {std::max<Wide>(room.from.x, 0), std::max<Wide>(room.from.y, 0)},
+    {std::min<Wide>(room.to.x, Wide(size.w)),
+     std::min<Wide>(room.to.y, Wide(size.h))}};
+  constexpr Wide WIDE = Wide(SIDE);
   for (Whole tile = 0; tile < table.size(); ++tile) {
     const Cell from = corner(size, tile);
     const Flag met = from.x < held.to.x && from.x + WIDE > held.from.x &&

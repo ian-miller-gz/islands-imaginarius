@@ -54,7 +54,7 @@ auto PHOTO::RECIPE::RADIAL::spun(const Round &round, double degrees) -> Way {
         (turn + part / 2) * cells};
     },
     .stem =
-      [=](Whole band, Integer place) {
+      [=](Whole band, Wide place) {
         return ::stem(round.middle, double(place) / ::ringed(band));
       },
     .step = [=](double share) -> Step {
@@ -75,7 +75,7 @@ auto PHOTO::RECIPE::RADIAL::zoomed(const Round &round, double part) -> Way {
         part * radius, band, turn * ::rayed(band), (1 - part) * radius, radius};
     },
     .stem =
-      [=](Whole band, Integer place) {
+      [=](Whole band, Wide place) {
         return ::stem(round.middle, double(place) / ::rayed(band));
       },
     .step = [=](double share) -> Step {

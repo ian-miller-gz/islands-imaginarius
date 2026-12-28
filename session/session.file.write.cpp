@@ -4,7 +4,7 @@
 
 namespace {
 using namespace PHOTO;
-using namespace PHOTO::SESSION::FILE;
+using namespace PHOTO::SESSION::FILING;
 
 auto barred(const Saving &saving) -> Answer {
   DISK::Stand found;
@@ -28,7 +28,7 @@ auto begun(Saving &saving) -> Flag {
 
 }  // namespace
 
-auto PHOTO::SESSION::FILE::turn(Saving &saving) -> Flag {
+auto PHOTO::SESSION::FILING::turn(Saving &saving) -> Flag {
   if (!saving.begun) return ::begun(saving);
   JOURNAL::Bytes bytes;
   const JOURNAL::Share share = WORK::SAVES::share;

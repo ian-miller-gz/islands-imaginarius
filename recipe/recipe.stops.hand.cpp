@@ -18,11 +18,11 @@ template <typename Type>
 auto followed(Vector<Type> &all, Whole stop, Float place) -> Whole {
   Type own = all[stop];
   own.place = std::clamp(place, 0.0f, ::HUNDRED);
-  all.erase(all.begin() + Integer(stop));
+  all.erase(all.begin() + Wide(stop));
   const auto after = std::ranges::upper_bound(all, own.place, {}, &Type::place);
   const auto before =
     std::ranges::lower_bound(all, own.place, {}, &Type::place);
-  const auto at = std::clamp(all.begin() + Integer(stop), before, after);
+  const auto at = std::clamp(all.begin() + Wide(stop), before, after);
   return Whole(all.insert(at, own) - all.begin());
 }
 
@@ -43,8 +43,7 @@ auto PHOTO::RECIPE::STOPS::near(
   const Ramp &ramp, Kind kind, Float place, Float within) -> Whole {
   Whole best = NONE;
   for (Whole one = 0; one < count(ramp, kind); ++one)
-    if (const Float away =
-          std::fabs(STOPS::place(ramp, kind, one) - place);
+    if (const Float away = std::fabs(STOPS::place(ramp, kind, one) - place);
         away <= within) {
       within = away;
       best = one;
@@ -68,9 +67,8 @@ auto PHOTO::RECIPE::STOPS::moved(
   const Ramp &ramp, Kind kind, Whole stop, Float place) -> Held {
   Held made = {ramp, stop};
   if (stop >= count(ramp, kind)) return {ramp, NONE};
-  made.stop = ::of(made.ramp, kind, [&](auto &all) {
-    return ::followed(all, stop, place);
-  });
+  made.stop = ::of(
+    made.ramp, kind, [&](auto &all) { return ::followed(all, stop, place); });
   return made;
 }
 
@@ -80,7 +78,7 @@ auto PHOTO::RECIPE::STOPS::removed(const Ramp &ramp, Kind kind, Whole stop)
   if (stop >= all || all <= LEAST) return {ramp, stop};
   Held made = {ramp, stop == 0 ? 0 : stop - 1};
   ::of(made.ramp, kind, [stop](auto &one) {
-    one.erase(one.begin() + Integer(stop));
+    one.erase(one.begin() + Wide(stop));
   });
   return made;
 }

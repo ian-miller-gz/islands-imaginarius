@@ -6,7 +6,7 @@ namespace PHOTO::CONVERT {
 
 struct Way {
   PICTURE::Size seen;
-  Integer from = 0, right = 1, down = 0;
+  Wide from = 0, right = 1, down = 0;
 };
 
 auto way(PICTURE::Size stored, Whole turn) -> Way;

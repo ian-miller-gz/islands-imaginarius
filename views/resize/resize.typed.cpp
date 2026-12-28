@@ -7,7 +7,7 @@ namespace {
 using namespace PHOTO;
 
 GUI::Handle page = GUI::NONE;
-String open;
+String standing;
 
 auto editing(GUI::Handle page) -> String {
   return GUI::GET::seated(page) ? String(GUI::GET::editing(page)) : String();
@@ -31,7 +31,7 @@ void reached(GUI::Handle page) {
 
 auto PHOTO::VIEWS::RESIZE::typed(GUI::Handle page, STRING::Hot id) -> Flag {
   if (GUI::GET::committed(page, id) || ::editing(page) == id) return true;
-  return ::page == page && ::open == id && ::editing(page) != id;
+  return ::page == page && ::standing == id && ::editing(page) != id;
 }
 
 auto PHOTO::VIEWS::RESIZE::entered(GUI::Handle page) -> Flag {
@@ -42,8 +42,8 @@ auto PHOTO::VIEWS::RESIZE::entered(GUI::Handle page) -> Flag {
 void PHOTO::VIEWS::RESIZE::note(GUI::Handle page) {
   ::reached(page);
   ::page = page;
-  ::open = ::editing(page);
-  if (::taken(page, ::open)) ::open.clear();
+  ::standing = ::editing(page);
+  if (::taken(page, ::standing)) ::standing.clear();
 }
 
 void PHOTO::VIEWS::RESIZE::seat(GUI::Handle page, STRING::Hot id) {

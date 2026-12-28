@@ -39,7 +39,7 @@ struct Stand {
 
 auto held(Float scale) -> Float;
 
-auto stepped(Float scale, Integer turns) -> Float;
+auto stepped(Float scale, Wide turns) -> Float;
 
 auto turned(Float scale, Float notches) -> Float;
 

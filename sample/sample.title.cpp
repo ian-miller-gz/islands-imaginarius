@@ -35,7 +35,7 @@ auto shadow(Size size) -> Rule {
 }
 
 auto roomed(const Window &box, Float high) -> Window {
-  const Integer room = Integer(std::lround(high * ::PADDED));
+  const Wide room = Wide(std::llround(high * ::PADDED));
   return {
     {box.from.x - room, box.from.y - room}, {box.to.x + room, box.to.y + room}};
 }

@@ -5,14 +5,14 @@
 namespace PHOTO::TOOLS::SHAPE {
 
 struct Span {
-  Integer from = 0, to = 0;
+  Wide from = 0, to = 0;
 };
 
 struct Band {
   Span whole, hole;
 };
 
-auto masked(const Vector<Band> &bands, Integer north, PICTURE::Size size)
+auto masked(const Vector<Band> &bands, Wide north, PICTURE::Size size)
   -> PICTURE::Mask;
 
 auto held(PICTURE::Cell cell) -> PICTURE::Cell;

@@ -14,8 +14,8 @@ inline void put(Field &to, Whole at, const Lane &lane) {
 template <class Act>
 void swept(Field &to, const Act &act) {
   Whole at = 0;
-  for (Integer y = to.window.from.y; y < to.window.to.y; ++y)
-    for (Integer x = to.window.from.x; x < to.window.to.x; ++x, ++at)
+  for (Wide y = to.window.from.y; y < to.window.to.y; ++y)
+    for (Wide x = to.window.from.x; x < to.window.to.x; ++x, ++at)
       put(to, at, act(x, y));
 }
 

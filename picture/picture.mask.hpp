@@ -24,7 +24,7 @@ auto both(const Mask &one, const Mask &other) -> Mask;
 
 auto rest(const Mask &mask) -> Mask;
 
-auto shifted(const Mask &mask, Integer x, Integer y, Size size) -> Mask;
+auto shifted(const Mask &mask, Wide x, Wide y, Size size) -> Mask;
 
 auto regathered(const Mask &mask, Cell from, Whole across, Whole tile) -> Rows;
 

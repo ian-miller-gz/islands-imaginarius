@@ -10,13 +10,13 @@ using RECIPE::Lane;
 using RECIPE::Reader;
 
 struct Step {
-  Integer first = 0;
+  Wide first = 0;
   Float part = 0;
 };
 
 auto stepped(Float at) -> Step {
   const Float first = std::floor(at - 0.5f);
-  return {Integer(first), at - 0.5f - first};
+  return {Wide(first), at - 0.5f - first};
 }
 
 auto keys(Float part) -> std::array<Float, 4> {
@@ -34,11 +34,11 @@ auto held(Lane lane) -> Lane {
   return made > none ? made : none;
 }
 
-auto square(Reader &from, Whole coarser, PICTURE::Cell corner, Integer side)
+auto square(Reader &from, Whole coarser, PICTURE::Cell corner, Wide side)
   -> const Lane * {
-  constexpr Integer SIDE = PICTURE::SIDE;
-  const auto joined = [side](Integer at, Whole whole) {
-    return at >= 0 && at + side <= Integer(whole) && at % SIDE <= SIDE - side;
+  constexpr Wide SIDE = PICTURE::SIDE;
+  const auto joined = [side](Wide at, Whole whole) {
+    return at >= 0 && at + side <= Wide(whole) && at % SIDE <= SIDE - side;
   };
   const auto [w, h] = RECIPE::halved(from.place.size, coarser);
   if (!joined(corner.x, w) || !joined(corner.y, h)) return nullptr;
@@ -59,7 +59,7 @@ auto weighed(
 }  // namespace
 
 auto PHOTO::RECIPE::nearest(Reader &from, Float x, Float y) -> Lane {
-  return pixel(from, 0, Integer(std::floor(x)), Integer(std::floor(y)));
+  return pixel(from, 0, Wide(std::floor(x)), Wide(std::floor(y)));
 }
 
 auto PHOTO::RECIPE::linear(Reader &from, Whole coarser, Float x, Float y)
@@ -72,7 +72,7 @@ auto PHOTO::RECIPE::linear(Reader &from, Whole coarser, Float x, Float y)
     const Lane south = under[0] + (under[1] - under[0]) * wide.part;
     return north + (south - north) * deep.part;
   }
-  const auto row = [&](Integer at) {
+  const auto row = [&](Wide at) {
     const Lane west = pixel(from, coarser, wide.first, at);
     const Lane east = pixel(from, coarser, wide.first + 1, at);
     return west + (east - west) * wide.part;
@@ -87,9 +87,9 @@ auto PHOTO::RECIPE::cubic(Reader &from, Float x, Float y) -> Lane {
   if (const auto *all = ::square(from, 0, {wide.first - 1, deep.first - 1}, 4))
     return ::held(::weighed(all, across, down));
   Lane sum = {};
-  for (Integer row = 0; row < 4; ++row) {
+  for (Wide row = 0; row < 4; ++row) {
     Lane line = {};
-    for (Integer at = 0; at < 4; ++at)
+    for (Wide at = 0; at < 4; ++at)
       line += pixel(from, 0, wide.first + at - 1, deep.first + row - 1) *
               across[Whole(at)];
     sum += line * down[Whole(row)];

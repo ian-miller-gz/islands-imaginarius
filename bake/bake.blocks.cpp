@@ -14,11 +14,12 @@ constexpr Whole LEAST = 4, MOST = 16, GATHERED = 8;
 
 auto halo(const Work &work) -> Whole {
   if (!work.kernel || work.row->need == nullptr) return 0;
-  constexpr Window one{{0, 0}, {Integer(SIDE), Integer(SIDE)}};
+  constexpr Window one{{0, 0}, {Wide(SIDE), Wide(SIDE)}};
   const Window need = work.row->need(*work.want.rule, one, work.place);
-  return Whole(std::max(
-    {one.from.x - need.from.x, one.from.y - need.from.y, need.to.x - one.to.x,
-     need.to.y - one.to.y, Integer{0}}));
+  return Whole(
+    std::max(
+      {one.from.x - need.from.x, one.from.y - need.from.y, need.to.x - one.to.x,
+       need.to.y - one.to.y, Wide{0}}));
 }
 
 auto side(const Work &work) -> Whole {
@@ -31,7 +32,7 @@ auto barred(const Work &work, Whole tile) -> Flag {
 }
 
 void take(Block &block, Whole tile, Cell corner) {
-  const Integer side = Integer(SIDE);
+  const Wide side = Wide(SIDE);
   const Cell end{corner.x + side, corner.y + side};
   Window &all = block.window;
   if (block.tiles.empty()) all = {corner, end};
@@ -63,8 +64,7 @@ auto PHOTO::BAKE::blocks(const Work &work, const Window *view)
     if (fresh) blocks.emplace_back();
     ::take(blocks[found->second], tile, corner(size, tile));
   }
-  std::ranges::stable_sort(blocks, {}, [&seen](const Block &block) {
-    return ::away(block, seen);
-  });
+  std::ranges::stable_sort(
+    blocks, {}, [&seen](const Block &block) { return ::away(block, seen); });
   return blocks;
 }

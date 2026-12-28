@@ -10,7 +10,7 @@ constexpr Float APART = 60.0f;
 struct Tick {
   Float at = 0.0f;
   Whole deep = 0;
-  Integer number = 0;
+  Wide number = 0;
 };
 
 auto pace(Float scale, Float least) -> Whole;

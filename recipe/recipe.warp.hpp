@@ -6,9 +6,9 @@ namespace PHOTO::RECIPE {
 
 constexpr Whole COARSEST = 6;
 
-auto pixel(Reader &from, Integer x, Integer y) -> Lane;
+auto pixel(Reader &from, Wide x, Wide y) -> Lane;
 
-void filled(Field &to, const std::function<Lane(Integer x, Integer y)> &act);
+void filled(Field &to, const std::function<Lane(Wide x, Wide y)> &act);
 
 struct Spot {
   Float x = 0, y = 0;

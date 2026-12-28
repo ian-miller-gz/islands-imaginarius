@@ -28,15 +28,15 @@ auto lost(const Making &making) -> Flag {
 void landed(const Held &making) {
   std::erase(standing().making, making);
   Sent *one = sent(making->document);
-  if (making->answer == FILE::DONE && one != nullptr) {
+  if (making->answer == FILING::DONE && one != nullptr) {
     one->last = making->last;
     standing().used = making->last.choice;
     std::erase_if(
       one->wrote, [&](const Wrote &other) { return other.own == making->own; });
     one->wrote.push_back({making->own, making->stand});
   }
-  FILE::land(
-    {.kind = FILE::EXPORTED,
+  FILING::land(
+    {.kind = FILING::EXPORTED,
      .answer = making->answer,
      .document = making->document,
      .path = making->last.path,
@@ -64,13 +64,13 @@ void PHOTO::SESSION::EXPORT::write(
   making->document = document;
   making->coding = {picture, choice, had.whole, had.sized};
   making->file = std::move(had.file);
-  making->last = {FILE::ended(path, format->ending), choice};
+  making->last = {FILING::ended(path, format->ending), choice};
   making->own = DISK::followed(making->last.path);
   making->replace = replace;
   making->wrote = one->wrote;
   one->asked = making->last;
   standing().making.push_back(making);
-  FILE::begin(FILE::EXPORTED);
+  FILING::begin(FILING::EXPORTED);
   ::asked(making);
 }
 

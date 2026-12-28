@@ -24,7 +24,7 @@ auto amount(const Sheet &sheet, Whole part) -> Amount {
 void clear(Strip &strip, Cell corner, Whole part) {
   for (Amount *plane : {&strip.red, &strip.green, &strip.blue, &strip.alpha})
     plane->fill(0);
-  strip.from = {corner.x, corner.y + Integer(part * BATCH / PICTURE::SIDE)};
+  strip.from = {corner.x, corner.y + Wide(part * BATCH / PICTURE::SIDE)};
 }
 
 void laid(Strip &under, const Sheet &sheet, Whole part) {

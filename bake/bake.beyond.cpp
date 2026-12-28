@@ -14,7 +14,7 @@ auto spreads(const BAKE::Work &work) -> Flag {
 
 auto within(const Picture &wide, Whole tile, const Window &held) -> Flag {
   const auto [x, y] = corner(wide.size, tile);
-  const Integer side = SIDE;
+  const Wide side = SIDE;
   return x >= held.from.x && y >= held.from.y && x + side <= held.to.x &&
          y + side <= held.to.y;
 }
@@ -46,7 +46,7 @@ auto PHOTO::BAKE::outer(const Work &work) -> std::shared_ptr<Work> {
   made->kernel = work.kernel;
   made->from = all.from;
   made->place = work.place;
-  const Integer w = Integer(before.size.w), h = Integer(before.size.h);
+  const Wide w = Wide(before.size.w), h = Wide(before.size.h);
   ::trimmed(
     *made, {{-all.from.x, -all.from.y}, {w - all.from.x, h - all.from.y}});
   return made;
@@ -57,9 +57,9 @@ auto PHOTO::BAKE::spread(Work &outer, Picture picture) -> Picture {
   Layer &layer = picture.layers[place(picture, picture.aimed)];
   const auto &[w, h] = wide.size;
   const auto &[x, y] = outer.from;
-  layer.beyond = BEYOND::narrow(
-                   wide.layers.front(),
-                   {{x, y}, {x + Integer(w), y + Integer(h)}}, picture.size)
-                   .beyond;
+  layer.beyond =
+    BEYOND::narrow(
+      wide.layers.front(), {{x, y}, {x + Wide(w), y + Wide(h)}}, picture.size)
+      .beyond;
   return picture;
 }

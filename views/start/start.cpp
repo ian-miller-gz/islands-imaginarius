@@ -69,7 +69,7 @@ void PHOTO::VIEWS::START::press(GUI::Handle page) {
   const Vector<RECENT::Fact> all = files();
   for (Whole row = 0; row < all.size(); ++row)
     if (GUI::GET::clicked(page, std::format("start.{}", row).c_str()))
-      return SESSION::FILE::open(all[row].path);
+      return SESSION::FILING::open(all[row].path);
 }
 
 auto PHOTO::VIEWS::START::files() -> Vector<RECENT::Fact> {

@@ -26,7 +26,7 @@ void said() {
     return FOOT::say(FOOT::PULL, PHOTO::TEXT::fill(::LEVEL, {degrees(angle)}));
   }
   Vector<String> parts = {
-    std::to_string(std::lround(crop.w)), std::to_string(std::lround(crop.h))};
+    std::to_string(std::llround(crop.w)), std::to_string(std::llround(crop.h))};
   if (crop.angle != 0) parts.push_back(degrees(crop.angle));
   FOOT::say(
     FOOT::PULL, PHOTO::TEXT::fill(crop.angle == 0 ? ::SIZE : ::TURNED, parts));

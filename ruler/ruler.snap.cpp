@@ -15,8 +15,8 @@ void met(SNAP::Caught &best, Float edge, Float line, Float reach) {
   best = {by, line, true};
 }
 
-auto ended(Float at, Float other) -> Integer {
-  return at <= other ? Integer(std::floor(at)) : Integer(std::ceil(at)) - 1;
+auto ended(Float at, Float other) -> Wide {
+  return at <= other ? Wide(std::floor(at)) : Wide(std::ceil(at)) - 1;
 }
 
 }  // namespace

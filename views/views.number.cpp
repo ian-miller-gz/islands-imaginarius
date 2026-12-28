@@ -5,29 +5,30 @@
 #include <cmath>
 
 namespace {
+using PHOTO::Wide;
 
 constexpr Whole SHORT = 16, LONG = 128;
-constexpr Integer STEPS = 2;
+constexpr Wide STEPS = 2;
 
 }  // namespace
 
 auto PHOTO::VIEWS::NUMBER::given(
-  GUI::Handle page, STRING::Hot id, Integer standing) -> Integer {
+  GUI::Handle page, STRING::Hot id, Wide standing) -> Wide {
   const Flag ended = GUI::GET::committed(page, id);
   String typed = ended ? String(GUI::GET::text(page, id)) : String();
   const String left = walked(page, id, standing, ended);
   if (!ended) typed = left;
   if (!typed.empty())
-    return STRING::number<Integer>(STRING::trim(typed), standing);
+    return STRING::number(STRING::trim(typed), Integer(standing));
   if (GUI::GET::dialled(page, id))
-    return Integer(std::lround(GUI::GET::value(page, id)));
+    return Wide(std::llround(GUI::GET::value(page, id)));
   return standing;
 }
 
 void PHOTO::VIEWS::NUMBER::write(GUI::Handle page, const Cell &cell) {
   const auto &[id, value, least, most] = cell;
   GUI::Dial dial = GUI::GET::dial(page, id);
-  const Integer end = std::max(most, least + ::STEPS);
+  const Wide end = std::max(most, least + ::STEPS);
   dial.least = Float(least);
   dial.most = Float(end);
   dial.steps = Whole(end - least);
@@ -38,8 +39,7 @@ void PHOTO::VIEWS::NUMBER::write(GUI::Handle page, const Cell &cell) {
     GUI::set(page, id, GUI::Text{std::to_string(value)});
 }
 
-void PHOTO::VIEWS::NUMBER::type(
-  GUI::Handle page, STRING::Hot id, Integer value) {
+void PHOTO::VIEWS::NUMBER::type(GUI::Handle page, STRING::Hot id, Wide value) {
   const String number = std::to_string(value);
   GUI::set(page, id, GUI::Text{number});
   GUI::edit(page, id);

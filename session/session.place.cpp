@@ -31,7 +31,7 @@ void begin(const Held &work) {
 void again(const Held &work) {
   work->next = 0;
   work->images.clear();
-  work->answer = FILE::DONE;
+  work->answer = FILING::DONE;
   ::begin(work);
 }
 

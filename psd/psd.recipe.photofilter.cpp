@@ -25,8 +25,7 @@ auto told(const PICTURE::Recipe &recipe) -> Vector<Block> {
   const Numbers all{RECIPE::row(recipe.name), recipe.values};
   const Whole at = ::coloured(all);
   for (Whole lane = 0; lane <= LANES; ++lane)
-    put(
-      block.body, lane == LANES ? 0 : Integer(all.values[at + lane]) * WORD, 2);
+    put(block.body, lane == LANES ? 0 : Wide(all.values[at + lane]) * WORD, 2);
   put(block.body, PSD::told(recipe, "density"), 4);
   put(block.body, PSD::told(recipe, "keep"), 1);
   return {block};
@@ -34,13 +33,13 @@ auto told(const PICTURE::Recipe &recipe) -> Vector<Block> {
 
 auto colour(Body &body) -> std::optional<PALETTE::Colour> {
   const Whole space = whole(body, 2);
-  std::array<Integer, LANES + 1> all{};
-  for (Integer &one : all) one = integer(body, 2);
+  std::array<Wide, LANES + 1> all{};
+  for (Wide &one : all) one = integer(body, 2);
   const auto part = [&](Whole at) { return double(all[at]) / HUNDRED; };
   if (space == LAB) return lab(part(0), part(1), part(2));
   if (space != 0) return {};
   const auto byte = [&](Whole at) {
-    return PALETTE::Channel((all[at] & 0xffff) / Integer(WORD));
+    return PALETTE::Channel((all[at] & 0xffff) / Wide(WORD));
   };
   return PALETTE::Colour{byte(0), byte(1), byte(2), PALETTE::WHOLE};
 }

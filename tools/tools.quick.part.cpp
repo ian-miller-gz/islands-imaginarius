@@ -19,11 +19,11 @@ constexpr Float BEYOND = 2, SURE = -9;
 constexpr Byte IN = 1, JOINED = 2;
 
 auto reached(const Field &field) -> Window {
-  const Integer wide = Integer(field.wide);
-  Window box{{wide, Integer(field.high)}, {0, 0}};
+  const Wide wide = Wide(field.wide);
+  Window box{{wide, Wide(field.high)}, {0, 0}};
   for (Whole at = 0; at < field.costs.size(); ++at) {
     if (field.costs[at] >= 1) continue;
-    const Integer x = Integer(at) % wide, y = Integer(at) / wide;
+    const Wide x = Wide(at) % wide, y = Wide(at) / wide;
     box.from = {std::min(box.from.x, x), std::min(box.from.y, y)};
     box.to = {std::max(box.to.x, x + 1), std::max(box.to.y, y + 1)};
   }

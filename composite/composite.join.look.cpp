@@ -8,15 +8,15 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer ALPHA = COMPOSITE::JOIN::ROUNDING;
-constexpr Integer COLOUR = ALPHA * PALETTE::WHOLE;
+constexpr Wide ALPHA = COMPOSITE::JOIN::ROUNDING;
+constexpr Wide COLOUR = ALPHA * PALETTE::WHOLE;
 
 auto apart(Colour one, Colour other) -> Flag {
   const auto wide = [&](Channel mine, Channel theirs) {
-    return std::abs(Integer(mine) * one.alpha - Integer(theirs) * other.alpha) >
+    return std::abs(Wide(mine) * one.alpha - Wide(theirs) * other.alpha) >
            ::COLOUR;
   };
-  return std::abs(Integer(one.alpha) - Integer(other.alpha)) > ::ALPHA ||
+  return std::abs(Wide(one.alpha) - Wide(other.alpha)) > ::ALPHA ||
          wide(one.red, other.red) || wide(one.green, other.green) ||
          wide(one.blue, other.blue);
 }

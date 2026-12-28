@@ -20,10 +20,10 @@ struct Near {
   Vector<std::optional<Shade>> held;
 
   auto at(Whole tile) -> const Shade & {
-    const Integer across = Integer(PICTURE::across(source.size));
-    const Integer reach = Integer(source.reach), middle = Integer(first);
-    const Integer x = Integer(tile) % across - middle % across + reach;
-    const Integer y = Integer(tile) / across - middle / across + reach;
+    const Wide across = Wide(PICTURE::across(source.size));
+    const Wide reach = Wide(source.reach), middle = Wide(first);
+    const Wide x = Wide(tile) % across - middle % across + reach;
+    const Wide y = Wide(tile) / across - middle / across + reach;
     const Whole place = Whole(y) * wide + Whole(x);
     std::optional<Shade> &one = held[place];
     if (!one)
@@ -79,7 +79,7 @@ auto PHOTO::COMPOSITE::EFFECTS::fresh(const Source &source, Whole tile)
   ::Near near{source, tile, wide, Vector<std::optional<Shade>>(wide * wide)};
   const Shade shape = near.at(tile);
   const Cell from = corner(source.size, tile);
-  const Integer side = Integer(SIDE);
+  const Wide side = Wide(SIDE);
   ::Making making{
     .source = source,
     .shape = {source.size, [&near](Whole one) { return near.at(one); }},

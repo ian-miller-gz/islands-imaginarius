@@ -18,12 +18,11 @@ struct Best {
   Float square = std::numeric_limits<Float>::max();
 };
 
-void sought(
-  const Squares &all, Cell square, Integer reach, Spot at, Best &best) {
+void sought(const Squares &all, Cell square, Wide reach, Spot at, Best &best) {
   const Whole west = Whole(square.x - reach - all.west);
-  for (Integer row = square.y - reach; row <= square.y + reach; ++row) {
+  for (Wide row = square.y - reach; row <= square.y + reach; ++row) {
     const Point *one = &all.points[Whole(row - all.north) * all.wide + west];
-    for (Integer left = 2 * reach; left >= 0; --left, ++one) {
+    for (Wide left = 2 * reach; left >= 0; --left, ++one) {
       const Float x = one->x - at.x, y = one->y - at.y, far = x * x + y * y;
       if (far < best.square) best = {one, far};
     }
@@ -32,8 +31,8 @@ void sought(
 
 }  // namespace
 
-auto PHOTO::RECIPE::nearest(
-  const Squares &all, Float cell, Integer x, Integer y) -> Lane {
+auto PHOTO::RECIPE::nearest(const Squares &all, Float cell, Wide x, Wide y)
+  -> Lane {
   const Cell square = {RECIPE::square(x, cell), RECIPE::square(y, cell)};
   const Spot at = {Float(x) + 0.5f, Float(y) + 0.5f};
   Best best;

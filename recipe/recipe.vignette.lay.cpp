@@ -57,8 +57,8 @@ auto PHOTO::RECIPE::VIGNETTE::weight(const Oval &oval, Float x, Float y)
 void PHOTO::RECIPE::VIGNETTE::lay(
   const Field &from, const Oval &oval, Float amount, Field &to) {
   Whole at = 0;
-  for (Integer y = to.window.from.y; y < to.window.to.y; ++y)
-    for (Integer x = to.window.from.x; x < to.window.to.x; ++x, ++at) {
+  for (Wide y = to.window.from.y; y < to.window.to.y; ++y)
+    for (Wide x = to.window.from.x; x < to.window.to.x; ++x, ++at) {
       const Float alpha = from.alpha[at];
       const Float drawn = chance(std::uint32_t(x), std::uint32_t(y), 0);
       const ::Mix mix{

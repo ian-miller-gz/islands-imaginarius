@@ -9,13 +9,12 @@ namespace DOCUMENTS = SESSION::DOCUMENTS;
 namespace FOLDERS = SESSION::FOLDERS;
 namespace KEPT = VIEWS::PALETTE::STORE;
 namespace SWATCHES = PHOTO::PALETTE;
-using SESSION::FILE::DONE;
-using SESSION::FILE::STANDS;
+using SESSION::FILING::DONE;
+using SESSION::FILING::STANDS;
 
 constexpr STRING::Hot FETCH = "swatches.import", SEND = "swatches.export";
 constexpr STRING::Hot OVER = "swatches.over", ADDED = "note.added";
-constexpr RAISED::Control DOOR = {
-  VIEWS::PALETTE::PAGE, VIEWS::PALETTE::MORE};
+constexpr RAISED::Control DOOR = {VIEWS::PALETTE::PAGE, VIEWS::PALETTE::MORE};
 
 String asked;
 
@@ -67,7 +66,7 @@ void PHOTO::VIEWS::PALETTE::send() {
     ::SEND,
     {.mode = CHOOSER::SAVE,
      .folder = FOLDERS::standing(FOLDERS::IMPORT),
-     .name = SWATCHES::FILE::named(shown().name),
+     .name = SWATCHES::FILING::named(shown().name),
      .ending = ".gpl"},
     ::DOOR);
 }

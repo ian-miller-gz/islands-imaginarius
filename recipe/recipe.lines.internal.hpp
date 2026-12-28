@@ -7,7 +7,7 @@ namespace PHOTO::RECIPE::LINES {
 using Four = std::array<double, 4>;
 
 struct Extent {
-  Integer line = 0, lines = 0, cell = 0, cells = 0;
+  Wide line = 0, lines = 0, cell = 0, cells = 0;
 };
 
 struct Table {

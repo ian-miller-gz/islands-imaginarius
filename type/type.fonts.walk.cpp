@@ -35,7 +35,7 @@ void gather(
   for (; !refusal && at != Walk() && !halted(); at.increment(refusal)) {
     if (at.depth() >= ::DEEP) at.disable_recursion_pending();
     if (!::served(at->path())) continue;
-    for (Face &face : names(at->path().string()))
+    for (Face &face : names(at->path().generic_string()))
       if (face.family.front() != '.') faces.push_back(std::move(face));
   }
 }

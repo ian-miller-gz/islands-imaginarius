@@ -11,7 +11,7 @@
 namespace {
 using namespace PHOTO;
 using namespace PHOTO::SESSION;
-using namespace PHOTO::SESSION::FILE;
+using namespace PHOTO::SESSION::FILING;
 
 void begin(const Asked &asked);
 
@@ -33,17 +33,17 @@ void landed(const Saving &saving) {
 
 void begin(const Asked &asked) {
   const auto saving = created(asked);
-  FILE::begin(SAVED);
+  FILING::begin(SAVED);
   standing().saving.push_back(asked.document);
   WORK::SAVES::ask(
-    {.turn = [saving] { return FILE::turn(*saving); },
+    {.turn = [saving] { return FILING::turn(*saving); },
      .land = [saving] { ::landed(*saving); },
      .drop = nullptr});
 }
 
 }  // namespace
 
-auto PHOTO::SESSION::FILE::created(const Asked &asked)
+auto PHOTO::SESSION::FILING::created(const Asked &asked)
   -> std::shared_ptr<Saving> {
   const auto &[number, origin, picture, history] =
     DOCUMENTS::GET::document(asked.document);
@@ -69,7 +69,7 @@ auto PHOTO::SESSION::FILE::created(const Asked &asked)
   return saving;
 }
 
-void PHOTO::SESSION::FILE::save(
+void PHOTO::SESSION::FILING::save(
   Whole document, const String &path, Flag replace) {
   if (!DOCUMENTS::GET::stands(document)) return;
   const Asked asked{document, ended(path, ENDING), replace};

@@ -17,10 +17,10 @@ auto whole(Float value) -> Channel {
 template <typename Each>
 void through(Size size, Whole tile, const Each &each) {
   const Cell from = corner(size, tile);
-  const Integer w = std::min<Integer>(SIDE, Integer(size.w) - from.x);
-  const Integer h = std::min<Integer>(SIDE, Integer(size.h) - from.y);
-  for (Integer y = 0; y < h; ++y)
-    for (Integer x = 0; x < w; ++x)
+  const Wide w = std::min<Wide>(SIDE, Wide(size.w) - from.x);
+  const Wide h = std::min<Wide>(SIDE, Wide(size.h) - from.y);
+  for (Wide y = 0; y < h; ++y)
+    for (Wide x = 0; x < w; ++x)
       each(Whole(y) * SIDE + Whole(x), Cell{from.x + x, from.y + y});
 }
 

@@ -37,8 +37,7 @@ auto PHOTO::TOOLS::POSE::held(
   if (bare && held.taking == LAYERS && ::veils(held))
     held.box = {
       {-held.from.x, -held.from.y},
-      {Integer(picture.size.w) - held.from.x,
-       Integer(picture.size.h) - held.from.y}};
+      {Wide(picture.size.w) - held.from.x, Wide(picture.size.h) - held.from.y}};
   held.box.from.x += held.from.x;
   held.box.from.y += held.from.y;
   held.box.to.x += held.from.x;

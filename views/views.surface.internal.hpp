@@ -28,7 +28,7 @@ auto apart(Whole document, Whole region) -> const PICTURE::Picture *;
 
 auto level(Float scale) -> Whole;
 
-auto viewed(const Look &look, PICTURE::Size size, Whole level, Integer more = 0)
+auto viewed(const Look &look, PICTURE::Size size, Whole level, Wide more = 0)
   -> Vector<Whole>;
 
 auto old(Whole region, const Look &look, Whole level) -> const Screen *;

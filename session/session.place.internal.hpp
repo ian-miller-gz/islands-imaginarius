@@ -11,7 +11,7 @@ struct Work {
   PICTURE::Size canvas;
   Whole next = 0;
   Vector<Image> images;
-  FILE::Answer answer = FILE::DONE;
+  FILING::Answer answer = FILING::DONE;
 };
 
 auto turn(Work &work) -> Flag;

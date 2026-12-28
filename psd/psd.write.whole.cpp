@@ -36,10 +36,9 @@ auto cleared(const Tile &tile, const Rows &full) -> Flag {
 
 auto PHOTO::PSD::band(const Work &work, Whole number) -> Band {
   const Size size = work.picture.size;
-  const Integer from = Integer(number * SIDE);
+  const Wide from = Wide(number * SIDE);
   const Window window{
-    {0, from},
-    {Integer(size.w), Integer(std::min(size.h, (number + 1) * SIDE))}};
+    {0, from}, {Wide(size.w), Wide(std::min(size.h, (number + 1) * SIDE))}};
   Band made;
   Vector<Patch> patches;
   for (const Whole tile : met(size, window)) {

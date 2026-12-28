@@ -13,10 +13,10 @@ constexpr Float EXACT = 3.0f, COARSE = 32.0f;
 constexpr Whole QUARTER = 4;
 
 auto weights(Float radius) -> Vector<Float> {
-  const Integer reach = Integer(std::ceil(3.0f * radius));
+  const Wide reach = Wide(std::ceil(3.0f * radius));
   Vector<Float> made;
   Float sum = 0;
-  for (Integer at = -reach; at <= reach; ++at) {
+  for (Wide at = -reach; at <= reach; ++at) {
     const Float gap = Float(at) / radius;
     made.push_back(std::exp(-0.5f * gap * gap));
     sum += made.back();
@@ -58,7 +58,7 @@ auto PHOTO::TOOLS::MODIFY::feathered(
   if (!::blurred(plane, radius / by, share)) return cover;
   return laid(
     cover, window,
-    [&](Integer y, Integer from, Integer to, Channel *row) {
+    [&](Wide y, Wide from, Wide to, Channel *row) {
       enlarged(plane, y, from, to, row);
     },
     share);

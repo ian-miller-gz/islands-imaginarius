@@ -13,13 +13,12 @@ auto near(Whole value, Whole by) -> Whole { return (value + by / 2) / by; }
 
 void PHOTO::COMPOSITE::add(
   Sum &sum, const Tile &tile, Cell corner, const Window &window) {
-  const Integer side = SIDE;
-  const Integer west = std::max<Integer>(window.from.x - corner.x, 0);
-  const Integer east = std::min(window.to.x - corner.x, side);
-  const Integer south = std::min(window.to.y - corner.y, side);
-  for (Integer y = std::max<Integer>(window.from.y - corner.y, 0); y < south;
-       ++y)
-    for (Integer x = west; x < east; ++x) {
+  const Wide side = SIDE;
+  const Wide west = std::max<Wide>(window.from.x - corner.x, 0);
+  const Wide east = std::min(window.to.x - corner.x, side);
+  const Wide south = std::min(window.to.y - corner.y, side);
+  for (Wide y = std::max<Wide>(window.from.y - corner.y, 0); y < south; ++y)
+    for (Wide x = west; x < east; ++x) {
       const Colour &one = (*tile)[Whole(y * side + x)];
       sum.red += Whole(one.red) * one.alpha;
       sum.green += Whole(one.green) * one.alpha;

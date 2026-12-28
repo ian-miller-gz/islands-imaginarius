@@ -28,7 +28,7 @@ auto grained(Flag dither) -> std::array<Grain, 4> {
 
 void shaded(
   const std::array<Float, Shades::STEPS + 2> &table, const Float *grain,
-  Integer from, std::span<const Float> places, Float *to) {
+  Wide from, std::span<const Float> places, Float *to) {
   for (Whole at = 0; at < places.size(); ++at) {
     const Float along = places[at] * Float(Shades::STEPS);
     const Whole step = Whole(std::uint32_t(along));
@@ -50,15 +50,15 @@ void PHOTO::RECIPE::GRADIENT::lay(
   const auto grains = ::grained(dither);
   Vector<Float> places(Whole(end.x - from.x));
   Vector<Float> *planes[] = {&to.red, &to.green, &to.blue, &to.alpha};
-  for (Integer y = from.y; y < end.y; ++y) {
+  for (Wide y = from.y; y < end.y; ++y) {
     const Whole row = Whole(y - from.y) * places.size();
     RECIPE::GRADIENT::places(
       form, ends, Float(from.x) + 0.5f, Float(y) + 0.5f, places);
     for (Whole channel = 0; channel < grains.size(); ++channel)
       ::shaded(
         shades.channels[channel],
-        &grains[channel][Whole(std::uint32_t(y) % SIDE) * SIDE], from.x,
-        places, planes[channel]->data() + row);
+        &grains[channel][Whole(std::uint32_t(y) % SIDE) * SIDE], from.x, places,
+        planes[channel]->data() + row);
     for (Whole at = row; at < row + places.size(); ++at)
       for (Whole channel = 0; channel < ::ALPHA; ++channel)
         (*planes[channel])[at] *= to.alpha[at];

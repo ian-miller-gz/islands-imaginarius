@@ -9,11 +9,12 @@
 
 namespace {
 using namespace PHOTO::PALETTE;
+using PHOTO::Wide;
 
 constexpr Char SIGN = '#';
 constexpr Whole THREE = 3, FOUR = 4, SIX = 6, EIGHT = 8;
 constexpr Whole RED = 24, GREEN = 16, BLUE = 8;
-constexpr Integer BASE = 16;
+constexpr Wide BASE = 16;
 constexpr STRING::Hot OPAQUE = "ff";
 
 auto digit(Char sign) -> Flag {

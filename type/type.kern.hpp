@@ -10,7 +10,7 @@ auto lookups(const Vector<Byte> &bytes, Whole table) -> Lookups;
 
 auto between(
   const Vector<Byte> &bytes, const Lookups &lookups, Whole from, Whole to)
-  -> Integer;
+  -> Wide;
 
 auto covered(const Vector<Byte> &bytes, Whole table, Whole glyph) -> Whole;
 

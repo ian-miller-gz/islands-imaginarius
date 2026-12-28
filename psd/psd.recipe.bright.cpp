@@ -35,7 +35,7 @@ auto made(double brightness, double contrast) -> PICTURE::Rule {
 }
 
 auto old(Body body) -> Taken {
-  const Integer brightness = integer(body, 2), contrast = integer(body, 2);
+  const Wide brightness = integer(body, 2), contrast = integer(body, 2);
   if (!body.good) return {};
   return {::made(double(brightness), double(contrast)), true};
 }

@@ -7,7 +7,7 @@
 
 namespace PHOTO::TOOLS::HEAL {
 
-constexpr Integer REACH = 3;
+constexpr Wide REACH = 3;
 constexpr Float NEVER = std::numeric_limits<Float>::max();
 
 struct Plate {

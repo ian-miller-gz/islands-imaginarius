@@ -27,8 +27,8 @@ auto PHOTO::TOOLS::HEAL::read(
 
 auto PHOTO::TOOLS::HEAL::colour(const Ground &ground, Cell cell) -> Colour {
   if (
-    cell.x < 0 || cell.y < 0 || cell.x >= Integer(ground.size.w) ||
-    cell.y >= Integer(ground.size.h))
+    cell.x < 0 || cell.y < 0 || cell.x >= Wide(ground.size.w) ||
+    cell.y >= Wide(ground.size.h))
     return {};
   const Whole across = (ground.size.w + SIDE - 1) / SIDE;
   const Whole x = Whole(cell.x), y = Whole(cell.y);

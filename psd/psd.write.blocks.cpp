@@ -51,7 +51,7 @@ auto PHOTO::PSD::blocks(
   made.push_back(::named(facts.name));
   made.push_back(::numbered("lyid", std::int64_t(layer.number)));
   if (facts.fill != PALETTE::WHOLE)
-    made.push_back(::numbered("iOpa", Integer(facts.fill) << 24));
+    made.push_back(::numbered("iOpa", Wide(facts.fill) << 24));
   made.push_back(::numbered("lspf", std::int64_t(::locks(facts))));
   if (layer.form == PICTURE::GROUP)
     made.push_back(::section(OPENED, facts.blend));

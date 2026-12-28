@@ -11,7 +11,7 @@ using PICTURE::Layer, PICTURE::Picture;
 constexpr STRING::Hot END = "</Layer group>";
 auto laned(const Layer *layer) -> Vector<Channel> {
   Vector<Channel> all;
-  for (const Integer id : {ALPHA, Integer{0}, Integer{1}, Integer{2}})
+  for (const Wide id : {ALPHA, Wide{0}, Wide{1}, Wide{2}})
     all.push_back({id, {}});
   if (layer != nullptr && layer->mask) all.push_back({VEIL, {}});
   return all;

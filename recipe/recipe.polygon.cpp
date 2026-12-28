@@ -15,7 +15,7 @@ auto path(const PICTURE::Recipe &recipe) -> PATH::Path {
   };
   return PATH::turned(
     PATH::polygon(
-      told("w"), told("h"), Whole(std::lround(told("sides"))),
+      told("w"), told("h"), Whole(std::llround(told("sides"))),
       told("depth") / ::WHOLE),
     FIGURE::placing(recipe));
 }

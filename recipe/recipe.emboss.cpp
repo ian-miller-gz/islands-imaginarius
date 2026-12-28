@@ -29,7 +29,7 @@ auto kernel(const PICTURE::Recipe &recipe, const RECIPE::Place &place)
 auto need(
   const PICTURE::Recipe &recipe, const PICTURE::Window &to,
   const RECIPE::Place &place) -> PICTURE::Window {
-  const Integer more = Integer(std::ceil(::reach(recipe, place))) + 1;
+  const Wide more = Wide(std::ceil(::reach(recipe, place))) + 1;
   return {
     {to.from.x - more, to.from.y - more}, {to.to.x + more, to.to.y + more}};
 }

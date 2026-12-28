@@ -28,7 +28,7 @@ auto paint(PICTURE::Colour colour) -> Paint {
     Float(colour.blue) / 255, Float(colour.alpha) / 255};
 }
 
-auto open(const PATH::Path &path) -> Flag {
+auto ended(const PATH::Path &path) -> Flag {
   return std::ranges::any_of(
     path.lines, [](const PATH::Line &line) { return !line.closed; });
 }
@@ -40,7 +40,7 @@ auto drawn(const PICTURE::Recipe &recipe, Whole level) -> Drawing {
     PATH::turned(VECTOR::path(recipe), PATH::Turn{.a = scale, .d = scale});
   Drawing drawing{.body = ::paint(look.fill), .ink = ::paint(look.ink)};
   drawing.smooth = look.smooth;
-  drawing.side = ::open(path) ? PATH::MIDDLE : look.side;
+  drawing.side = ::ended(path) ? PATH::MIDDLE : look.side;
   const PATH::Flat flat = PATH::flat(path);
   drawing.fill = PATH::edges(flat);
   drawing.box = PATH::box(flat);

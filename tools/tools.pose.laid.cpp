@@ -11,7 +11,7 @@ using namespace PHOTO::PICTURE;
 using namespace PHOTO::TOOLS::POSE;
 
 auto scaled(const Window &window, Whole level) -> Window {
-  const Integer half = Integer(1) << level;
+  const Wide half = Wide(1) << level;
   return {
     {floored(window.from.x, half) - 1, floored(window.from.y, half) - 1},
     {floored(window.to.x + half - 1, half) + 1,

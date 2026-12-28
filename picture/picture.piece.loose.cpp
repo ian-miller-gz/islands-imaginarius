@@ -19,8 +19,8 @@ auto full(const Cover &cover) -> Flag {
 
 auto PHOTO::PICTURE::PIECE::cornered(Piece piece) -> Piece {
   const auto [w, h] = size(piece);
-  piece.x = Integer(w);
-  piece.y = Integer(h);
+  piece.x = Wide(w);
+  piece.y = Wide(h);
   return piece;
 }
 

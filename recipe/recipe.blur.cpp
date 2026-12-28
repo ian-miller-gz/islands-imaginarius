@@ -48,8 +48,8 @@ void PHOTO::RECIPE::BLUR::across(Plane &plane, const Vector<Float> &weights) {
   for (Whole y = 0; y < plane.h; ++y) {
     Float *to = plane.cells.data() + y * wide;
     std::fill_n(line.begin(), reach, to[0]);
-    std::copy_n(to, wide, line.begin() + Integer(reach));
-    std::fill_n(line.end() - Integer(reach), reach, to[wide - 1]);
+    std::copy_n(to, wide, line.begin() + Wide(reach));
+    std::fill_n(line.end() - Wide(reach), reach, to[wide - 1]);
     const Float *from = line.data() + reach;
     for (Whole x = 0; x < wide; ++x) to[x] = weights[0] * from[x];
     for (Whole at = 1; at <= reach; ++at) {
@@ -64,16 +64,16 @@ void PHOTO::RECIPE::BLUR::down(Plane &plane, const Vector<Float> &weights) {
   const Whole reach = weights.size() - 1, wide = plane.w;
   if (reach == 0) return;
   const Vector<Float> from = plane.cells;
-  const auto row = [&](Integer y) {
-    const Integer held = std::clamp<Integer>(y, 0, Integer(plane.h) - 1);
+  const auto row = [&](Wide y) {
+    const Wide held = std::clamp<Wide>(y, 0, Wide(plane.h) - 1);
     return from.data() + Whole(held) * wide;
   };
   for (Whole y = 0; y < plane.h; ++y) {
     Float *to = plane.cells.data() + y * wide;
     for (Whole x = 0; x < wide; ++x) to[x] *= weights[0];
     for (Whole at = 1; at <= reach; ++at) {
-      const Float *north = row(Integer(y) - Integer(at));
-      const Float *south = row(Integer(y + at));
+      const Float *north = row(Wide(y) - Wide(at));
+      const Float *south = row(Wide(y + at));
       const Float weight = weights[at];
       for (Whole x = 0; x < wide; ++x) to[x] += weight * (north[x] + south[x]);
     }

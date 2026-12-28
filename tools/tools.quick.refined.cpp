@@ -16,7 +16,7 @@ struct Laid {
   Flag whole = false;
 };
 
-auto cell(Cell corner, Integer at) -> Cell {
+auto cell(Cell corner, Wide at) -> Cell {
   return {corner.x - AIR + at % WIDE, corner.y - AIR + at / WIDE};
 }
 
@@ -29,7 +29,7 @@ auto laid(const Mask &coarse, Cell corner) -> Laid {
     return {};
   Laid made{std::make_unique<Sides>()};
   Whole sum = 0;
-  for (Integer at = 0; at < Integer(ALL); ++at) {
+  for (Wide at = 0; at < Wide(ALL); ++at) {
     const auto [x, y] = ::cell(corner, at);
     const auto [tile, bit] = near.place({floored(x, 2), floored(y, 2)});
     const Row row = near.held[tile][bit / SIDE];
@@ -44,14 +44,14 @@ auto settled(Laid &one, Size size, const Reader &reader, Whole tile) -> Rows {
   if (!one.sides) return one.whole ? inside(size, tile) : Rows{};
   const auto near = ::around<Tile>(size, tile, reader);
   Inks inks;
-  for (Integer at = 0; at < Integer(ALL); ++at) {
+  for (Wide at = 0; at < Wide(ALL); ++at) {
     const auto [from, bit] = near.place(::cell(corner(size, tile), at));
     inks[Whole(at)] = near.held[from] ? (*near.held[from])[bit] : Colour{};
   }
   settle(*one.sides, inks);
   Rows made{};
-  for (Integer at = 0; at < PART * PART; ++at) {
-    const Integer x = at % PART, y = at / PART;
+  for (Wide at = 0; at < PART * PART; ++at) {
+    const Wide x = at % PART, y = at / PART;
     const Byte in = (*one.sides)[Whole((y + AIR) * WIDE + x + AIR)];
     made[Whole(y)] |= Row(in) << Whole(x);
   }

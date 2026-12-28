@@ -35,8 +35,8 @@ void told(SHELL::Session &session) {
   session.print(
     std::format(
       "tool {} slot {} first {} second {} aimed {} menu {} slots{}", hand.name,
-      Integer(hand.slot), ::coloured(HANDS::first()),
-      ::coloured(HANDS::second()), second ? "second" : "first",
+      Wide(hand.slot), ::coloured(HANDS::first()), ::coloured(HANDS::second()),
+      second ? "second" : "first",
       *MENU::GET::standing() == '\0' ? "none" : MENU::GET::standing(),
       ::shown()));
 }

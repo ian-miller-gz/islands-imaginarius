@@ -17,9 +17,9 @@ constexpr std::array<std::string_view, 2> BOXED = {SIZED::NAME, "rotate"};
 
 auto framed(const Crop &crop) -> PICTURE::FRAME::Frame {
   return {
-    std::lround(crop.middle.x - crop.w / 2),
-    std::lround(crop.middle.y - crop.h / 2), Whole(std::lround(crop.w)),
-    Whole(std::lround(crop.h))};
+    std::llround(crop.middle.x - crop.w / 2),
+    std::llround(crop.middle.y - crop.h / 2), Whole(std::llround(crop.w)),
+    Whole(std::llround(crop.h))};
 }
 
 }  // namespace

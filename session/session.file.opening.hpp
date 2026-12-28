@@ -6,7 +6,7 @@
 
 #include "session.file.internal.hpp"
 
-namespace PHOTO::SESSION::FILE {
+namespace PHOTO::SESSION::FILING {
 
 struct Progress {
   THREADS::Shared<Float> done{0.0f}, next{0.0f}, seconds{0.0f};
@@ -35,4 +35,4 @@ void image(Opening &opening);
 
 void christen(Opening &opening);
 
-}  // namespace PHOTO::SESSION::FILE
+}  // namespace PHOTO::SESSION::FILING

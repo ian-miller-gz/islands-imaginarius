@@ -22,8 +22,8 @@ void PHOTO::VIEWS::LEAVING::next() {
     rest.erase(rest.begin());
     standing() = {.rest = rest};
     if (!DOCUMENTS::GET::stands(document)) continue;
-    const Flag saving = FILE::GET::saving(document);
-    if (saving || FILE::GET::unsaved(document)) {
+    const Flag saving = FILING::GET::saving(document);
+    if (saving || FILING::GET::unsaved(document)) {
       standing() = {.document = document, .saving = saving, .rest = rest};
       return saving ? void() : ask(document, false);
     }

@@ -20,7 +20,7 @@ void passed(
   const Take &take) {
   for (Whole one = 0; one < look.part.size(); ++one) {
     const PICTURE::Cell cell{
-      Integer(std::floor(places.x[one])), Integer(std::floor(places.y[one]))};
+      Wide(std::floor(places.x[one])), Wide(std::floor(places.y[one]))};
     const Whole tile = PICTURE::seat(size, cell);
     if (::holds(look.box, cell) && tile != NONE)
       take(one, tile, Whole(cell.y) % SIDE * SIDE + Whole(cell.x) % SIDE);

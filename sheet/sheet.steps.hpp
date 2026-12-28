@@ -10,9 +10,9 @@ auto along(const Field &field, Float value) -> Float;
 
 auto valued(const Field &field, Float along) -> Float;
 
-auto stepped(const Field &field, Float value, Integer turns) -> Float;
+auto stepped(const Field &field, Float value, Wide turns) -> Float;
 
-auto sized(Float size, Integer turns) -> Float;
+auto sized(Float size, Wide turns) -> Float;
 
 struct Digits {
   Float when = -1;

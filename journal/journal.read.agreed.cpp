@@ -20,11 +20,11 @@ auto framed(const PICTURE::Layer &layer) -> Flag {
   if (!layer.beyond) return true;
   const auto &[from, tiles, mask] = *layer.beyond;
   const PICTURE::Window all = PICTURE::BEYOND::window(layer);
-  constexpr Integer side = PICTURE::SIDE;
+  constexpr Wide side = PICTURE::SIDE;
   return ::over(mask, tiles.size) && from.x <= 0 && from.y <= 0 &&
          from.x % side == 0 && from.y % side == 0 &&
-         all.to.x >= Integer(layer.tiles.size.w) &&
-         all.to.y >= Integer(layer.tiles.size.h);
+         all.to.x >= Wide(layer.tiles.size.w) &&
+         all.to.y >= Wide(layer.tiles.size.h);
 }
 
 }  // namespace

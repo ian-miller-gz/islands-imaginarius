@@ -30,7 +30,7 @@ void told(const DOCUMENTS::Told &told) {
     return void(WAND::withdraw(told.document));
   if (told.edit.kind != PICTURE::FRAMED) return;
   if (found->second.way != TOOLS::WAND::PRESS) return;
-  const Integer sign = told.way == DOCUMENTS::UNDONE ? 1 : -1;
+  const Wide sign = told.way == DOCUMENTS::UNDONE ? 1 : -1;
   found->second.at.x += sign * told.edit.corner.x;
   found->second.at.y += sign * told.edit.corner.y;
 }

@@ -21,9 +21,9 @@ auto PHOTO::VIEWS::TYPING::sampled(
     PATH::cover(
       PATH::edges(
         PATH::flat(PATH::turned(FONTS::laid(text, *font).path, turn))),
-      PATH::NONZERO, {{0, 0}, {Integer(size.w), Integer(size.h)}}, true, rows);
+      PATH::NONZERO, {{0, 0}, {Wide(size.w), Wide(size.h)}}, true, rows);
   }
   for (Whole at = 0; at < rows.size(); ++at)
-    pixels[at * 4 + 3] = Byte(std::lround(rows[at] * 255));
+    pixels[at * 4 + 3] = Byte(std::llround(rows[at] * 255));
   return pixels;
 }

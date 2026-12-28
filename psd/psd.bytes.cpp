@@ -48,9 +48,9 @@ auto PHOTO::PSD::whole(Body &body, Whole count) -> Whole {
   return value;
 }
 
-auto PHOTO::PSD::integer(Body &body, Whole count) -> Integer {
+auto PHOTO::PSD::integer(Body &body, Whole count) -> Wide {
   const Whole above = (sizeof(std::int64_t) - count) * ::EIGHT;
-  return Integer(std::int64_t(whole(body, count) << above) >> above);
+  return Wide(std::int64_t(whole(body, count) << above) >> above);
 }
 
 auto PHOTO::PSD::real(Body &body) -> double {

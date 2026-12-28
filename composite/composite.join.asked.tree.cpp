@@ -18,18 +18,18 @@ auto plain(const Layer &layer) -> Flag {
          layer.form == PIXEL && !layer.mask && layer.effects.empty();
 }
 
-auto open(const Picture &picture, const Layer &layer) -> Flag;
+auto wanted(const Picture &picture, const Layer &layer) -> Flag;
 
 auto bears(const Picture &picture, Whole base) -> Flag {
   if (layer(picture, base).form != GROUP) return TREE::shown(picture, base);
   const auto [from, count] = TREE::span(picture, base);
-  const auto first = picture.layers.begin() + Integer(from);
-  return std::any_of(
-    first, first + Integer(count),
-    [&picture](const Layer &one) { return ::open(picture, one); });
+  const auto first = picture.layers.begin() + Wide(from);
+  return std::any_of(first, first + Wide(count), [&picture](const Layer &one) {
+    return ::wanted(picture, one);
+  });
 }
 
-auto open(const Picture &picture, const Layer &layer) -> Flag {
+auto wanted(const Picture &picture, const Layer &layer) -> Flag {
   if (layer.form == GROUP || !TREE::shown(picture, layer)) return false;
   for (Whole one = layer.number; one != 0;
        one = PICTURE::layer(picture, one).facts.group)
@@ -42,7 +42,7 @@ auto open(const Picture &picture, const Layer &layer) -> Flag {
 auto seen(const Picture &picture) -> Vector<Whole> {
   Vector<Whole> layers;
   for (const Layer &layer : picture.layers)
-    if (::open(picture, layer)) layers.push_back(layer.number);
+    if (::wanted(picture, layer)) layers.push_back(layer.number);
   return layers;
 }
 

@@ -53,7 +53,7 @@ auto pulled(const Row &row, Float now) -> std::optional<Float>;
 
 struct Typing {
   String page, id;
-  Integer turns = 0;
+  Wide turns = 0;
   String text;
 };
 auto typing() -> Typing &;

@@ -21,7 +21,7 @@ struct Part {
   Vector<Path> paths;
   Vector<PICTURE::Cell> pixels;
 };
-using Key = std::pair<Whole, Integer>;
+using Key = std::pair<Whole, Wide>;
 
 void put(Field &to, PICTURE::Cell pixel, const Path &path, const Four &made) {
   const auto &[from, last] = to.window;
@@ -67,8 +67,8 @@ auto parted(Reader &from, const Way &way, Field &to) -> std::map<Key, Part> {
   read(from, 0, RECIPE::BLUR::grown(to.window, 0, ::HALO), near);
   const Vector<Vector<Step>> steps = ::stepped(way);
   std::map<Key, Part> parts;
-  for (Integer y = to.window.from.y; y < to.window.to.y; ++y)
-    for (Integer x = to.window.from.x; x < to.window.to.x; ++x) {
+  for (Wide y = to.window.from.y; y < to.window.to.y; ++y)
+    for (Wide x = to.window.from.x; x < to.window.to.x; ++x) {
       const Path path = way.path({double(x), double(y)});
       if (path.length <= SHORT) {
         const double count = std::round(path.length * double(way.finer));
@@ -79,7 +79,7 @@ auto parted(Reader &from, const Way &way, Field &to) -> std::map<Key, Part> {
         continue;
       }
       const double strip = std::floor(path.line / double(STRIP));
-      Part &part = parts[{path.band, Integer(strip)}];
+      Part &part = parts[{path.band, Wide(strip)}];
       part.paths.push_back(path);
       part.pixels.push_back({x, y});
     }

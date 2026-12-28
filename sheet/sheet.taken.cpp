@@ -47,8 +47,7 @@ auto PHOTO::SHEET::taken(const Field &field, const Values &values, Whole at)
   -> Values {
   const Whole count = length(field, values, at);
   if (count == 0 || at + count > values.size()) return {};
-  Values run(
-    values.begin() + Integer(at), values.begin() + Integer(at + count));
+  Values run(values.begin() + Wide(at), values.begin() + Wide(at + count));
   if (std::ranges::any_of(run, [](Float one) { return !std::isfinite(one); }))
     return {};
   if (field.kind == COLOUR)

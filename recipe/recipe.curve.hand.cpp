@@ -48,7 +48,7 @@ void PHOTO::RECIPE::CURVE::put(
   const Whole to =
     std::min(from + 1 + ::counted(values, at) * 2, values.size());
   const auto place =
-    values.erase(values.begin() + Integer(from), values.begin() + Integer(to));
+    values.erase(values.begin() + Wide(from), values.begin() + Wide(to));
   values.insert(place, run.begin(), run.end());
 }
 
@@ -87,6 +87,6 @@ auto PHOTO::RECIPE::CURVE::moved(const Knots &knots, Whole knot, Knot place)
 auto PHOTO::RECIPE::CURVE::without(const Knots &knots, Whole knot) -> Knots {
   Knots made = knots;
   if (knot < made.size() && made.size() > 2)
-    made.erase(made.begin() + Integer(knot));
+    made.erase(made.begin() + Wide(knot));
   return made;
 }

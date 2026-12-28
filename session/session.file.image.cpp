@@ -11,7 +11,7 @@
 namespace {
 using namespace PHOTO;
 using namespace PHOTO::SESSION;
-using namespace PHOTO::SESSION::FILE;
+using namespace PHOTO::SESSION::FILING;
 namespace HEAD = CONVERT::HEAD;
 
 constexpr Whole LARGEST = Whole{1} << 30;
@@ -67,13 +67,13 @@ void decoded(
 
 }  // namespace
 
-void PHOTO::SESSION::FILE::christen(Opening &opening) {
+void PHOTO::SESSION::FILING::christen(Opening &opening) {
   const String &name = standing().ground;
   if (opening.ground && !name.empty())
     opening.picture.layers.front().facts.name = name;
 }
 
-void PHOTO::SESSION::FILE::image(Opening &opening) {
+void PHOTO::SESSION::FILING::image(Opening &opening) {
   opening.image = true;
   Vector<Byte> bytes;
   const DISK::Answer read = DISK::read(opening.path, bytes, ::LARGEST);

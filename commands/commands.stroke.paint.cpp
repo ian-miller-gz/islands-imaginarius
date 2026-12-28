@@ -76,8 +76,8 @@ void told(SHELL::Session &session) {
   session.print(
     std::format(
       "stroke {} frames {} mean {:.2f} ms most {:.2f} ms",
-      stroke ? "drawing" : "landed", frames, sum / Float(std::max(frames, 1ul)),
-      most));
+      stroke ? "drawing" : "landed", frames,
+      sum / Float(std::max(frames, Whole{1})), most));
 }
 
 const Flag filed =

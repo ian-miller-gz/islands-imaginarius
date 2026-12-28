@@ -15,13 +15,13 @@ void widened(Window &box, Cell at, const Rows &rows) {
   Row wide = 0;
   for (const Row row : rows) wide |= row;
   const auto stands = [](Row row) { return row != 0; };
-  const Integer north = std::ranges::find_if(rows, stands) - rows.begin();
-  const Integer south =
+  const Wide north = std::ranges::find_if(rows, stands) - rows.begin();
+  const Wide south =
     std::find_if(rows.rbegin(), rows.rend(), stands).base() - rows.begin();
-  box.from.x = std::min<Integer>(box.from.x, at.x + std::countr_zero(wide));
-  box.from.y = std::min<Integer>(box.from.y, at.y + north);
-  box.to.x = std::max<Integer>(box.to.x, at.x + std::bit_width(wide));
-  box.to.y = std::max<Integer>(box.to.y, at.y + south);
+  box.from.x = std::min<Wide>(box.from.x, at.x + std::countr_zero(wide));
+  box.from.y = std::min<Wide>(box.from.y, at.y + north);
+  box.to.x = std::max<Wide>(box.to.x, at.x + std::bit_width(wide));
+  box.to.y = std::max<Wide>(box.to.y, at.y + south);
 }
 
 }  // namespace

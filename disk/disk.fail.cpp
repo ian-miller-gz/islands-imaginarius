@@ -18,10 +18,9 @@ void PHOTO::DISK::fail(Failure failure) { ::standing.store(failure); }
 
 auto PHOTO::DISK::failing() -> Failure { return ::standing.load(); }
 
-auto PHOTO::DISK::GET::now() -> Integer {
+auto PHOTO::DISK::GET::now() -> Wide {
   const auto since = std::chrono::system_clock::now().time_since_epoch();
-  return Integer(
-    std::chrono::duration_cast<std::chrono::seconds>(since).count());
+  return Wide(std::chrono::duration_cast<std::chrono::seconds>(since).count());
 }
 
 auto PHOTO::DISK::GET::clock() -> Float {

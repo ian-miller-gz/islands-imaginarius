@@ -11,15 +11,15 @@ using Figure = auto (*)(PICTURE::Cell, PICTURE::Size, const Window &)
   -> Vector<PICTURE::Run>;
 
 struct Range {
-  Integer from = 0, to = 0;
+  Wide from = 0, to = 0;
 };
 
 auto spans(Figure figure, const Box &box, const Range &range) -> Vector<Span> {
   Vector<Span> spans(Whole(range.to - range.from));
-  const Window window{{box.x, range.from}, {box.x + Integer(box.w), range.to}};
+  const Window window{{box.x, range.from}, {box.x + Wide(box.w), range.to}};
   for (const auto &[from, wide] :
        figure({box.x, box.y}, {box.w, box.h}, window))
-    spans[Whole(from.y - range.from)] = {from.x, from.x + Integer(wide)};
+    spans[Whole(from.y - range.from)] = {from.x, from.x + Wide(wide)};
   return spans;
 }
 
@@ -34,15 +34,14 @@ auto inner(const Vector<Span> &rows, Whole at) -> Span {
 
 auto less(const Box &box, Whole size) -> Box {
   if (2 * size >= std::min(box.w, box.h)) return {box.x, box.y, 0, 0};
-  const Integer by = Integer(size);
+  const Wide by = Wide(size);
   return {box.x + by, box.y + by, box.w - 2 * size, box.h - 2 * size};
 }
 
 auto drawn(Figure figure, const Box &box, const Pen &pen, PICTURE::Size size)
   -> PICTURE::Mask {
   const Range seen{
-    std::max<Integer>(box.y, 0),
-    std::min(box.y + Integer(box.h), Integer(size.h))};
+    std::max<Wide>(box.y, 0), std::min(box.y + Wide(box.h), Wide(size.h))};
   if (seen.from >= seen.to) return {size, {}};
   const Range wider{seen.from - 1, seen.to + 1};
   const Vector<Span> whole = ::spans(figure, box, wider);

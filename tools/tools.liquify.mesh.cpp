@@ -19,15 +19,13 @@ auto held(const Mesh &mesh, Whole knot) -> const Nodes & {
 struct Seat {
   Whole knot = 0, at = 0;
 };
-auto seat(Integer node, Whole knots) -> Seat {
+auto seat(Wide node, Whole knots) -> Seat {
   const Whole last = knots * KNOTS - 1;
-  const Whole inside = Whole(std::clamp<Integer>(node, 0, Integer(last)));
+  const Whole inside = Whole(std::clamp<Wide>(node, 0, Wide(last)));
   return {inside / KNOTS, inside % KNOTS};
 }
 
-auto down(const Mesh &mesh) -> Whole {
-  return mesh.size.h / PICTURE::SIDE + 1;
-}
+auto down(const Mesh &mesh) -> Whole { return mesh.size.h / PICTURE::SIDE + 1; }
 
 }  // namespace
 
@@ -49,11 +47,11 @@ auto PHOTO::TOOLS::LIQUIFY::shift(const Mesh &mesh, Float x, Float y) -> Shift {
   const Float east = wide - left, south = deep - top;
   const Whole row = across(mesh);
   Shift sum;
-  for (Integer at = 0; at < 4; ++at) {
-    const ::Seat i = ::seat(Integer(left) + at % 2, row);
-    const ::Seat j = ::seat(Integer(top) + at / 2, ::down(mesh));
-    const Float part = (at % 2 == 0 ? 1.0f - east : east) *
-                       (at / 2 == 0 ? 1.0f - south : south);
+  for (Wide at = 0; at < 4; ++at) {
+    const ::Seat i = ::seat(Wide(left) + at % 2, row);
+    const ::Seat j = ::seat(Wide(top) + at / 2, ::down(mesh));
+    const Float part =
+      (at % 2 == 0 ? 1.0f - east : east) * (at / 2 == 0 ? 1.0f - south : south);
     const Nodes &nodes = ::held(mesh, j.knot * row + i.knot);
     const Whole node = j.at * KNOTS + i.at;
     sum.x += nodes.x[node] * part;
@@ -69,11 +67,11 @@ void PHOTO::TOOLS::LIQUIFY::read(const Mesh &mesh, Plane &plane) {
     one->resize(count);
   Vector<::Seat> seats(plane.w);
   for (Whole x = 0; x < plane.w; ++x)
-    seats[x] = ::seat(plane.from.x + Integer(x * plane.step), row);
+    seats[x] = ::seat(plane.from.x + Wide(x * plane.step), row);
   Whole to = 0;
   for (Whole y = 0; y < plane.h; ++y) {
     const auto [knot, line] =
-      ::seat(plane.from.y + Integer(y * plane.step), ::down(mesh));
+      ::seat(plane.from.y + Wide(y * plane.step), ::down(mesh));
     for (const auto &[beside, node] : seats) {
       const Nodes &nodes = ::held(mesh, knot * row + beside);
       const Whole from = line * KNOTS + node;

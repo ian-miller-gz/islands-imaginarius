@@ -50,7 +50,7 @@ auto PHOTO::TOOLS::SELECT::traced(const Path &path, PICTURE::Size size)
 
 void PHOTO::TOOLS::SELECT::went(Path &path, PICTURE::Spot to) {
   static_cast<void>(
-    along(path, {Integer(std::floor(to.x)), Integer(std::floor(to.y))}));
+    along(path, {Wide(std::floor(to.x)), Wide(std::floor(to.y))}));
   Vector<PICTURE::Spot> &spots = path.spots;
   if (
     !spots.empty() &&

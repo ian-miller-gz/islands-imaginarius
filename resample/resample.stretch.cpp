@@ -16,7 +16,7 @@ struct Axis {
   Whole room = 0;
 };
 
-auto axis(Integer corner, Whole side, double step, Reading reading) -> Axis {
+auto axis(Wide corner, Whole side, double step, Reading reading) -> Axis {
   const double width = std::max(step, 1.0);
   Axis made;
   made.count = std::min(SIDE, side - Whole(corner));
@@ -31,7 +31,7 @@ auto axis(Integer corner, Whole side, double step, Reading reading) -> Axis {
 
 auto window(const Axis &across, const Axis &down) -> PICTURE::Window {
   const auto past = [](const Taps &taps) {
-    return taps.first + Integer(taps.count);
+    return taps.first + Wide(taps.count);
   };
   return {
     {across.taps.front().first, down.taps.front().first},
@@ -39,12 +39,12 @@ auto window(const Axis &across, const Axis &down) -> PICTURE::Window {
 }
 
 auto across(const Block &block, const Axis &axis) -> Vector<Dot> {
-  const Integer north = block.window.from.y;
+  const Wide north = block.window.from.y;
   const Whole high = Whole(block.window.to.y - north);
   Vector<Dot> made(high * SIDE);
   for (Whole y = 0; y < high; ++y)
     for (Whole x = 0; x < axis.count; ++x) {
-      const Dot *from = block.at(axis.taps[x].first, north + Integer(y));
+      const Dot *from = block.at(axis.taps[x].first, north + Wide(y));
       const Float *by = axis.weights.data() + x * axis.room;
       Dot sum{};
       for (Whole one = 0; one < axis.taps[x].count; ++one)
@@ -54,8 +54,7 @@ auto across(const Block &block, const Axis &axis) -> Vector<Dot> {
   return made;
 }
 
-void down(
-  const Vector<Dot> &rows, Integer north, const Axis &axis, Dots &made) {
+void down(const Vector<Dot> &rows, Wide north, const Axis &axis, Dots &made) {
   made.fill(Dot{});
   for (Whole y = 0; y < axis.count; ++y) {
     std::array<Dot, SIDE> sums{};

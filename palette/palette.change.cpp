@@ -7,9 +7,10 @@
 
 namespace {
 using namespace PHOTO::PALETTE;
+using PHOTO::Wide;
 
 auto at(Vector<Swatch> &swatches, Whole place) {
-  return swatches.begin() + Integer(std::min(place, swatches.size()));
+  return swatches.begin() + Wide(std::min(place, swatches.size()));
 }
 
 }  // namespace

@@ -21,7 +21,7 @@ auto written(double value) -> String {
 }
 
 auto sided(double percent, Whole side) -> String {
-  return std::to_string(std::lround(std::abs(percent) * double(side) / 100));
+  return std::to_string(std::llround(std::abs(percent) * double(side) / 100));
 }
 
 void said() {
@@ -30,7 +30,7 @@ void said() {
     TRANSFORM::pull().part == HANDS::INSIDE && act().pulled &&
     !act().numbered) {
     const auto by = [](double value) {
-      return std::format("{:+}", std::lround(value));
+      return std::format("{:+}", std::llround(value));
     };
     const PICTURE::Spot now = act().box.middle;
     const PICTURE::Spot then = TRANSFORM::pull().from.middle;
@@ -44,9 +44,8 @@ void said() {
   FOOT::say(
     FOOT::PULL,
     PHOTO::TEXT::fill(
-      ::NUMBERS,
-      {::sided(told->w, w), ::sided(told->h, h), ::written(told->w),
-       ::written(told->h), ::written(told->angle)}));
+      ::NUMBERS, {::sided(told->w, w), ::sided(told->h, h), ::written(told->w),
+                  ::written(told->h), ::written(told->angle)}));
 }
 
 void worn() {

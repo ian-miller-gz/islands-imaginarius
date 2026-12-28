@@ -12,7 +12,7 @@ auto gather(const PICTURE::Recipe &recipe, const RECIPE::Place &place)
   const Float cell =
     std::ldexp(RECIPE::told(recipe, "cell"), -int(place.level));
   return RECIPE::crystals(
-    cell, std::uint32_t(std::lround(RECIPE::told(recipe, "chance"))));
+    cell, std::uint32_t(std::llround(RECIPE::told(recipe, "chance"))));
 }
 
 const Flag filed = RECIPE::offer(

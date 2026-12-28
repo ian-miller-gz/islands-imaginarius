@@ -46,11 +46,11 @@ auto placed(const Picture &picture) -> String {
   const auto [from, to] =
     PHOTO::PATH::extent(RECIPE::VECTOR::path(*::rule(picture)));
   const auto whole = [](double one) {
-    return std::to_string(std::lround(one));
+    return std::to_string(std::llround(one));
   };
   return PHOTO::TEXT::fill(
-    "property.place", {whole(to.x - from.x), whole(to.y - from.y),
-                       whole(from.x), whole(from.y)});
+    "property.place",
+    {whole(to.x - from.x), whole(to.y - from.y), whole(from.x), whole(from.y)});
 }
 
 const Flag filed = PROPERTY::offer(

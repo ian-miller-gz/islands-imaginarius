@@ -7,7 +7,7 @@
 namespace PHOTO::PSD {
 
 struct Channel {
-  Integer id = 0;
+  Wide id = 0;
   Bytes bytes;
 };
 
@@ -54,7 +54,7 @@ auto rows(
 auto rows(const PICTURE::Cover &cover, const PICTURE::Window &window)
   -> Band::Rows;
 
-auto packed(const Record &record, Integer id) -> Bytes;
+auto packed(const Record &record, Wide id) -> Bytes;
 
 auto band(const Work &work, Whole number) -> Band;
 

@@ -8,10 +8,10 @@
 namespace PHOTO::JOURNAL::LIMIT {
 
 constexpr Whole NUMBER = std::numeric_limits<Whole>::max();
-constexpr Integer TIME = std::numeric_limits<Integer>::max() / 2;
+constexpr Wide TIME = std::numeric_limits<Wide>::max() / 2;
 constexpr Whole NAME = Whole{1} << 12;
 constexpr Whole PATH = Whole{1} << 14;
-constexpr Integer FAR = Integer{1} << 30;
+constexpr Wide FAR = Wide{1} << 30;
 constexpr Whole SCALE = 8, QUARTERS = 3;
 constexpr Whole WIDE = 4;
 constexpr Whole ACT = 64;

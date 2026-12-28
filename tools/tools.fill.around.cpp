@@ -9,13 +9,13 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer WIDE = Integer(SIDE), ROW = 3;
+constexpr Wide WIDE = Wide(SIDE), ROW = 3;
 
 auto differing(Colour one, Colour other) -> Float {
   const auto apart = [&](Channel mine, Channel its) {
-    return std::abs(Integer(mine) * one.alpha - Integer(its) * other.alpha);
+    return std::abs(Wide(mine) * one.alpha - Wide(its) * other.alpha);
   };
-  const Integer most = std::max(
+  const Wide most = std::max(
     {apart(one.red, other.red), apart(one.green, other.green),
      apart(one.blue, other.blue)});
   const Float alpha = std::abs(Float(one.alpha) - Float(other.alpha));
@@ -24,11 +24,11 @@ auto differing(Colour one, Colour other) -> Float {
 
 }  // namespace
 
-auto PHOTO::TOOLS::FILL::Around::at(Integer x, Integer y) -> Float {
+auto PHOTO::TOOLS::FILL::Around::at(Wide x, Wide y) -> Float {
   const auto [left, top] = corner(size, tile);
   const Whole other = seat(size, {left + x, top + y});
   if (other == NONE) return 0.0f;
-  const Integer down = y + ::WIDE, over = x + ::WIDE;
+  const Wide down = y + ::WIDE, over = x + ::WIDE;
   const Whole slot = Whole(down / ::WIDE * ::ROW + over / ::WIDE);
   if (!known[slot]) tiles[slot] = read(other);
   known[slot] = true;

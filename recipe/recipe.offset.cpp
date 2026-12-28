@@ -13,18 +13,18 @@ using RECIPE::Reader;
 enum Edge { TRANSPARENT, REPEAT, WRAP };
 
 struct Shift {
-  Integer whole = 0;
+  Wide whole = 0;
   Float part = 0;
 };
 
 auto shift(Float by, Whole level) -> Shift {
   const Float back = -std::round(by) / Float(Whole{1} << level);
   const Float whole = std::floor(back);
-  return {Integer(whole), back - whole};
+  return {Wide(whole), back - whole};
 }
 
-auto seen(Reader &from, Edge edge, Integer x, Integer y) -> Lane {
-  const Integer w = Integer(from.place.size.w), h = Integer(from.place.size.h);
+auto seen(Reader &from, Edge edge, Wide x, Wide y) -> Lane {
+  const Wide w = Wide(from.place.size.w), h = Wide(from.place.size.h);
   const Flag inside = x >= 0 && y >= 0 && x < w && y < h;
   if (edge == ::TRANSPARENT && !inside) return Lane{};
   if (edge != ::WRAP) return RECIPE::pixel(from, x, y);
@@ -37,11 +37,11 @@ struct Act {
   Edge edge = WRAP;
 };
 
-auto sampled(Reader &from, const Act &act, Integer x, Integer y) -> Lane {
-  const Integer wide = x + act.across.whole, deep = y + act.down.whole;
+auto sampled(Reader &from, const Act &act, Wide x, Wide y) -> Lane {
+  const Wide wide = x + act.across.whole, deep = y + act.down.whole;
   if (act.across.part == 0.0f && act.down.part == 0.0f)
     return ::seen(from, act.edge, wide, deep);
-  const auto row = [&](Integer at) {
+  const auto row = [&](Wide at) {
     const Lane west = ::seen(from, act.edge, wide, at);
     const Lane east = ::seen(from, act.edge, wide + 1, at);
     return west + (east - west) * act.across.part;
@@ -58,7 +58,7 @@ auto gather(const PICTURE::Recipe &recipe, const RECIPE::Place &place)
     Edge(Whole(RECIPE::told(recipe, "edge")))};
   return [act](Reader &from, Field &to) {
     RECIPE::swept(
-      to, [&](Integer x, Integer y) { return ::sampled(from, act, x, y); });
+      to, [&](Wide x, Wide y) { return ::sampled(from, act, x, y); });
   };
 }
 

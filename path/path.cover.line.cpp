@@ -38,7 +38,7 @@ void span(Sum &sum, double from, double to, Flag smooth) {
 void PHOTO::PATH::lay(
   Sum &sum, Vector<Crossing> &crossings, Winding winding, Flag smooth) {
   std::ranges::sort(crossings, {}, &Crossing::x);
-  Integer turns = 0;
+  Wide turns = 0;
   double from = 0;
   for (const Crossing &crossing : crossings) {
     const Flag before = turns != 0;

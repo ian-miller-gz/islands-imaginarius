@@ -6,14 +6,14 @@ namespace PHOTO::VIEWS::TYPING {
 
 struct Side {
   Flag fresh = false;
-  Integer side = 0;
+  Wide side = 0;
   PATH::Point from;
   PICTURE::Rule start;
 
   explicit operator bool() const { return fresh || side != 0; }
 };
 
-auto side(PATH::Point at, double around) -> Integer;
+auto side(PATH::Point at, double around) -> Wide;
 
 auto within(PATH::Point at, double around) -> Flag;
 

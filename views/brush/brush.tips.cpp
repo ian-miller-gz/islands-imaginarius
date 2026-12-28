@@ -6,9 +6,9 @@
 
 namespace {
 using namespace PHOTO;
-using VIEWS::BRUSH::Ready;
 using TOOLS::STROKE::Place;
 using TOOLS::STROKE::Tip;
+using VIEWS::BRUSH::Ready;
 
 constexpr Whole PLACES = 24, DABS = 3;
 constexpr Float FULL = 100.0f;
@@ -75,7 +75,7 @@ void PHOTO::VIEWS::BRUSH::inked(
   PHOTO::PALETTE::Colour ink) {
   const auto [w, h] = cover.size;
   for (Whole each = 0; each < w * h; ++each) {
-    const PICTURE::Cell cell = {Integer(each % w), Integer(each / w)};
+    const PICTURE::Cell cell = {Wide(each % w), Wide(each / w)};
     Byte *at = &rows[((y + each / w) * wide + x + each % w) * ::BYTES];
     at[0] = Byte(ink.red);
     at[1] = Byte(ink.green);

@@ -10,7 +10,7 @@ constexpr Whole NUMBER = 4, SHORT = 2;
 
 void window(Bytes &out, const Record &record, const PICTURE::Window &window) {
   const auto &[x, y] = record.from;
-  for (const Integer side :
+  for (const Wide side :
        {window.from.y + y, window.from.x + x, window.to.y + y, window.to.x + x})
     put(out, side, ::NUMBER);
 }

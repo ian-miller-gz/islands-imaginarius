@@ -37,7 +37,7 @@ void zoomed(Whole region, Float scale) {
 
 }  // namespace
 
-auto PHOTO::VIEWS::ZOOM::step(Integer turns) -> Flag {
+auto PHOTO::VIEWS::ZOOM::step(Wide turns) -> Flag {
   const Whole one = ::region();
   if (one == NONE) return false;
   const Float scale = VIEWPORTS::GET::standing(one).scale;

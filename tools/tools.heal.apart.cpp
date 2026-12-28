@@ -11,15 +11,15 @@ auto PHOTO::TOOLS::HEAL::chance(Whole one, Whole other) -> Whole {
 
 auto PHOTO::TOOLS::HEAL::apart(
   const Plate &plate, Whole one, Whole other, Float most) -> Float {
-  const Integer wide = Integer(plate.grid.wide);
+  const Wide wide = Wide(plate.grid.wide);
   Float sum = 0, count = 0;
   const Float *colours = plate.colours.data();
-  for (Integer y = -REACH; y <= REACH; ++y) {
-    const Integer row = y * wide - REACH;
-    const Float *here = colours + (Integer(one) + row) * 4;
-    const Float *there = colours + (Integer(other) + row) * 4;
-    const Float *trust = plate.trusts.data() + Integer(one) + row;
-    for (Integer x = 0; x <= 2 * REACH; ++x, here += 4, there += 4) {
+  for (Wide y = -REACH; y <= REACH; ++y) {
+    const Wide row = y * wide - REACH;
+    const Float *here = colours + (Wide(one) + row) * 4;
+    const Float *there = colours + (Wide(other) + row) * 4;
+    const Float *trust = plate.trusts.data() + Wide(one) + row;
+    for (Wide x = 0; x <= 2 * REACH; ++x, here += 4, there += 4) {
       const Float red = here[0] - there[0], green = here[1] - there[1];
       const Float blue = here[2] - there[2];
       sum += trust[x] * (red * red + green * green + blue * blue);

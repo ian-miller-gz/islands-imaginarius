@@ -6,6 +6,7 @@
 #include "palette.names.hpp"
 
 namespace {
+using PHOTO::Wide;
 
 auto digit(Char sign) -> Flag {
   return std::isdigit(static_cast<unsigned char>(sign)) != 0;
@@ -22,7 +23,7 @@ auto counted(const String &text, Whole &at) -> std::string_view {
   return std::string_view(text).substr(from, at - from);
 }
 
-auto compared(const String &one, const String &two) -> Integer {
+auto compared(const String &one, const String &two) -> Wide {
   Whole here = 0, there = 0;
   while (here < one.size() && there < two.size()) {
     if (::digit(one[here]) && ::digit(two[there])) {
@@ -36,14 +37,14 @@ auto compared(const String &one, const String &two) -> Integer {
     const auto right = static_cast<unsigned char>(::small(two[there++]));
     if (left != right) return left < right ? -1 : 1;
   }
-  return Integer(one.size() - here > 0) - Integer(two.size() - there > 0);
+  return Wide(one.size() - here > 0) - Wide(two.size() - there > 0);
 }
 
 }  // namespace
 
 auto PHOTO::PALETTE::NAMES::before(const String &one, const String &two)
   -> Flag {
-  const Integer order = ::compared(one, two);
+  const Wide order = ::compared(one, two);
   return order == 0 ? one < two : order < 0;
 }
 

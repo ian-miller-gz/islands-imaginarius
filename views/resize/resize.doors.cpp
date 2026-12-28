@@ -20,7 +20,7 @@ void resized(const RAISED::Control &at) {
   const PICTURE::Picture &picture = DOCUMENTS::GET::picture(free());
   now.document = free();
   now.size = picture.size;
-  now.dots = Integer(picture.dots + 0.5f);
+  now.dots = Wide(picture.dots + 0.5f);
   RAISED::raise(RESIZE::NAME, at);
 }
 

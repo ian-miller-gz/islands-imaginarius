@@ -8,7 +8,7 @@ using namespace PHOTO;
 using namespace PHOTO::VIEWS;
 using SURFACE::Look;
 
-constexpr Integer AROUND = 3 * PICTURE::SIDE;
+constexpr Wide AROUND = 3 * PICTURE::SIDE;
 constexpr Float LEAST = 0.002f;
 constexpr Whole FEW = 32, MOST = 400;
 

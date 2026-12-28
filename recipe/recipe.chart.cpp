@@ -52,7 +52,7 @@ auto PHOTO::RECIPE::CHART::touched(const Image &image, const Box &box)
 
 void PHOTO::RECIPE::CHART::laid(
   Image &image, Whole x, Whole y, PICTURE::Colour ink, Float part) {
-  ink.alpha = PICTURE::Channel(std::lround(Float(ink.alpha) * part));
+  ink.alpha = PICTURE::Channel(std::llround(Float(ink.alpha) * part));
   PICTURE::Colour &under = image.pixels[y * image.size.w + x];
   if (ink.alpha > 0) under = PICTURE::over(ink, under);
 }

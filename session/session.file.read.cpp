@@ -7,7 +7,7 @@
 
 namespace {
 using namespace PHOTO;
-using namespace PHOTO::SESSION::FILE;
+using namespace PHOTO::SESSION::FILING;
 
 constexpr Whole SIGNED = 64;
 
@@ -29,7 +29,7 @@ auto begun(Opening &opening) -> Flag {
 
 }  // namespace
 
-auto PHOTO::SESSION::FILE::turn(Opening &opening) -> Flag {
+auto PHOTO::SESSION::FILING::turn(Opening &opening) -> Flag {
   if (!opening.reading) return ::begun(opening);
   const JOURNAL::Share share = WORK::SAVES::share;
   const Flag ended = JOURNAL::turn(*opening.reading, JOURNAL::SHARED, &share);

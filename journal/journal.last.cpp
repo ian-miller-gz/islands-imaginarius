@@ -12,7 +12,7 @@ using namespace PHOTO::JOURNAL;
 struct Tail {
   Head head;
   Track track;
-  Integer time = 0;
+  Wide time = 0;
 };
 using Teller = Flag (*)(Tail &, BYTES::Body &);
 
@@ -69,7 +69,7 @@ auto PHOTO::JOURNAL::last(const Bytes &bytes) -> Last {
   const Health health = ::ended(bytes, tail);
   const Track &track = tail.track;
   if (!track.begun) return {.health = DAMAGED};
-  const auto stood = track.numbers.begin() + Integer(track.done);
+  const auto stood = track.numbers.begin() + Wide(track.done);
   const auto newer =
     std::upper_bound(track.numbers.begin(), stood, tail.head.standing);
   return {Whole(stood - newer), standing(track), tail.time, health};

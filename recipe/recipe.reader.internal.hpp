@@ -6,6 +6,6 @@ namespace PHOTO::RECIPE {
 
 auto halved(PICTURE::Size size, Whole coarser) -> PICTURE::Size;
 
-auto pixel(Reader &from, Whole coarser, Integer x, Integer y) -> const Lane &;
+auto pixel(Reader &from, Whole coarser, Wide x, Wide y) -> const Lane &;
 
 }  // namespace PHOTO::RECIPE

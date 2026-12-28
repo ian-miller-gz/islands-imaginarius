@@ -2,7 +2,7 @@
 #pragma once
 #include <cstdint>
 
-#include <common.hpp>
+#include "../cartridge.hpp"
 
 namespace PHOTO::PALETTE {
 

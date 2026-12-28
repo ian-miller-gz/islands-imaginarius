@@ -60,16 +60,16 @@ auto PHOTO::TOOLS::QUICK::grained(const Field &field) -> Vector<Byte> {
 }
 
 void PHOTO::TOOLS::QUICK::broaden(Field &field) {
-  const Integer reach = std::max<Integer>(Integer(field.tip / 2), 1);
+  const Wide reach = std::max<Wide>(Wide(field.tip / 2), 1);
   Vector<Float> sums;
   field.broad = field.likes;
   const auto mean = [&](Whole start, Whole step, Whole count) {
     sums.assign(count + 1, 0);
     for (Whole one = 0; one < count; ++one)
       sums[one + 1] = sums[one] + field.broad[start + one * step];
-    for (Integer one = 0; one < Integer(count); ++one) {
-      const Integer from = std::max<Integer>(one - reach, 0);
-      const Integer to = std::min<Integer>(one + reach + 1, Integer(count));
+    for (Wide one = 0; one < Wide(count); ++one) {
+      const Wide from = std::max<Wide>(one - reach, 0);
+      const Wide to = std::min<Wide>(one + reach + 1, Wide(count));
       field.broad[start + Whole(one) * step] =
         (sums[Whole(to)] - sums[Whole(from)]) / Float(to - from);
     }

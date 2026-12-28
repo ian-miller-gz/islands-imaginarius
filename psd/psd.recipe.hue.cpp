@@ -9,8 +9,8 @@ using namespace PHOTO::PSD;
 
 constexpr Whole RANGES = 6, NUMBERS = 3, VERSION = 2, SIDES = 4;
 constexpr STRING::Hot FIELDS[NUMBERS] = {"hue", "saturation", "lightness"};
-constexpr Integer ROUND = 360, HALF = 180, SIXTH = 60;
-constexpr Integer NEAR[SIDES] = {-45, -15, 15, 45};
+constexpr Wide ROUND = 360, HALF = 180, SIXTH = 60;
+constexpr Wide NEAR[SIDES] = {-45, -15, 15, 45};
 constexpr Float TINT = 25, FULL = 100;
 
 auto tinted(Float ours) -> Float {
@@ -21,8 +21,8 @@ auto rested(Float stated) -> Float {
   return over * FULL / (over > 0 ? FULL - TINT : TINT);
 }
 
-auto side(Whole range, Whole at) -> Integer {
-  return (Integer(range) * SIXTH + NEAR[at] + ROUND) % ROUND;
+auto side(Whole range, Whole at) -> Wide {
+  return (Wide(range) * SIXTH + NEAR[at] + ROUND) % ROUND;
 }
 
 void set(Numbers &all, Body &body, Whole page) {
@@ -36,7 +36,7 @@ auto told(const PICTURE::Recipe &recipe) -> Vector<Block> {
   put(block.body, VERSION, 2);
   put(block.body, tints ? 1 : 0, 1);
   put(block.body, 0, 1);
-  const Integer hue = Integer(PSD::told(recipe, "hue"));
+  const Wide hue = Wide(PSD::told(recipe, "hue"));
   put(block.body, tints ? (hue + ROUND) % ROUND : 0, 2);
   const Float saturation = ::tinted(RECIPE::told(recipe, "saturation"));
   put(block.body, std::llround(tints ? saturation : TINT), 2);
@@ -54,8 +54,8 @@ auto told(const PICTURE::Recipe &recipe) -> Vector<Block> {
 auto made(Body body) -> Taken {
   if (whole(body, 2) != VERSION) return {};
   const Flag tints = whole(body, 2) >> 8 != 0;
-  const Integer hue = integer(body, 2), saturation = integer(body, 2);
-  const Integer lightness = integer(body, 2);
+  const Wide hue = integer(body, 2), saturation = integer(body, 2);
+  const Wide lightness = integer(body, 2);
   Numbers all = numbers("hue");
   Taken taken;
   ::set(all, body, 0);

@@ -16,25 +16,24 @@ struct Step {
   Float part = 0;
 };
 
-auto placed(Integer pixel, Whole coarser) -> Float {
+auto placed(Wide pixel, Whole coarser) -> Float {
   return (Float(pixel) + 0.5f) / Float(Whole{1} << coarser) - 0.5f;
 }
 
 auto shrunk(const Window &window, Whole coarser) -> Window {
-  const auto first = [&](Integer pixel) {
-    return Integer(std::floor(::placed(pixel, coarser)));
+  const auto first = [&](Wide pixel) {
+    return Wide(std::floor(::placed(pixel, coarser)));
   };
   return {
     {first(window.from.x), first(window.from.y)},
     {first(window.to.x - 1) + 2, first(window.to.y - 1) + 2}};
 }
 
-auto steps(Integer from, Integer to, Integer first, Whole coarser)
-  -> Vector<Step> {
+auto steps(Wide from, Wide to, Wide first, Whole coarser) -> Vector<Step> {
   Vector<Step> made;
-  for (Integer pixel = from; pixel < to; ++pixel) {
+  for (Wide pixel = from; pixel < to; ++pixel) {
     const Float place = ::placed(pixel, coarser), low = std::floor(place);
-    made.push_back({Whole(Integer(low) - first), place - low});
+    made.push_back({Whole(Wide(low) - first), place - low});
   }
   return made;
 }

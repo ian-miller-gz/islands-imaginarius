@@ -15,13 +15,13 @@ constexpr Lane RED = {FULL * FULL, 0.0f, 0.0f, FULL};
 
 struct Source {
   Size size;
-  Integer x = 0, y = 0;
+  Wide x = 0, y = 0;
   Whole across = 0;
   Vector<Tile> tiles;
 };
 
-auto held(Integer at, Whole side) -> Integer {
-  return std::clamp<Integer>(at, 0, Integer(side) - 1);
+auto held(Wide at, Whole side) -> Wide {
+  return std::clamp<Wide>(at, 0, Wide(side) - 1);
 }
 
 auto source(
@@ -29,26 +29,29 @@ auto source(
   -> Source {
   const auto [west, east] = std::ranges::minmax(from.x);
   const auto [north, south] = std::ranges::minmax(from.y);
-  const auto tile = [](Integer at, Float by, Whole side) {
-    return ::held(at + Integer(std::floor(by)), side) / Integer(SIDE);
+  const auto tile = [](Wide at, Float by, Whole side) {
+    return ::held(at + Wide(std::floor(by)), side) / Wide(SIDE);
   };
-  const Integer end = Integer(SIDE) + 1;
+  const Wide end = Wide(SIDE) + 1;
   const Size size = before.size;
   Source made{
-    size, tile(corner.x - 1, west, size.w), tile(corner.y - 1, north, size.h),
-    0, {}};
-  const Integer x = tile(corner.x + end, east, size.w);
-  const Integer y = tile(corner.y + end, south, size.h);
+    size,
+    tile(corner.x - 1, west, size.w),
+    tile(corner.y - 1, north, size.h),
+    0,
+    {}};
+  const Wide x = tile(corner.x + end, east, size.w);
+  const Wide y = tile(corner.y + end, south, size.h);
   made.across = Whole(x - made.x + 1);
-  for (Integer row = made.y; row <= y; ++row)
-    for (Integer at = made.x; at <= x; ++at)
+  for (Wide row = made.y; row <= y; ++row)
+    for (Wide at = made.x; at <= x; ++at)
       made.tiles.push_back(
         target(before, Whole(row) * across(size) + Whole(at)));
   return made;
 }
 
-auto lane(const Source &source, Integer x, Integer y) -> Lane {
-  constexpr Integer SIDE = PICTURE::SIDE;
+auto lane(const Source &source, Wide x, Wide y) -> Lane {
+  constexpr Wide SIDE = PICTURE::SIDE;
   x = ::held(x, source.size.w);
   y = ::held(y, source.size.h);
   const Whole row = Whole(y / SIDE - source.y), at = Whole(x / SIDE - source.x);
@@ -63,7 +66,7 @@ auto lane(const Source &source, Integer x, Integer y) -> Lane {
 auto between(const Source &source, Float x, Float y) -> Lane {
   const Float left = std::floor(x), top = std::floor(y);
   const Float east = x - left, south = y - top;
-  const Integer i = Integer(left), j = Integer(top);
+  const Wide i = Wide(left), j = Wide(top);
   const Lane a = ::lane(source, i, j), b = ::lane(source, i + 1, j);
   const Lane c = ::lane(source, i, j + 1), d = ::lane(source, i + 1, j + 1);
   const Lane north = a + (b - a) * east;
@@ -85,8 +88,8 @@ auto PHOTO::TOOLS::LIQUIFY::drawn(
   const Source source = ::source(before, corner, from);
   Pixels made{};
   for (Whole at = 0; at < made.size(); ++at) {
-    const Float x = Float(corner.x + Integer(at % SIDE)) + from.x[at];
-    const Float y = Float(corner.y + Integer(at / SIDE)) + from.y[at];
+    const Float x = Float(corner.x + Wide(at % SIDE)) + from.x[at];
+    const Float y = Float(corner.y + Wide(at / SIDE)) + from.y[at];
     Lane sum = ::between(source, x, y);
     if (veiled) sum += (::RED - sum) * (from.frozen[at] * ::VEIL);
     made[at] = ::colour(sum);

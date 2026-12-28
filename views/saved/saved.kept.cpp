@@ -40,7 +40,7 @@ auto PHOTO::VIEWS::SAVED::removed(
   const Picture &picture, Whole place, const String &act) -> Edit {
   Picture after = picture;
   if (place < after.saved.size())
-    after.saved.erase(after.saved.begin() + Integer(place));
+    after.saved.erase(after.saved.begin() + Wide(place));
   return PICTURE::edit(PICTURE::NOTED, picture, std::move(after), act);
 }
 

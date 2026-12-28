@@ -41,7 +41,7 @@ auto PHOTO::RECIPE::EDGE::WIDE::soft(
   const PICTURE::Window near = met(window, soft, lengths.side);
   const PICTURE::Window read =
     RECIPE::grown(near, lengths.brush + lengths.blur);
-  const Integer side = Integer{1} << lengths.times;
+  const Wide side = Wide{1} << lengths.times;
   const std::optional<Float> all = even(
     shape, {{read.from.x * side, read.from.y * side},
             {read.to.x * side, read.to.y * side}});

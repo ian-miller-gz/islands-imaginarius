@@ -25,7 +25,7 @@ auto encoded(double light) -> PALETTE::Channel {
   const double bent = held <= 0.0031308
                         ? 12.92 * held
                         : 1.055 * std::pow(held, 1.0 / 2.4) - 0.055;
-  return PALETTE::Channel(std::lround(bent * 255.0));
+  return PALETTE::Channel(std::llround(bent * 255.0));
 }
 
 }  // namespace

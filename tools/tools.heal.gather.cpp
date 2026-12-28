@@ -9,7 +9,7 @@ using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 using namespace PHOTO::TOOLS::HEAL;
 
-auto boxed(const Work &work, Integer more, Cell by) -> Window {
+auto boxed(const Work &work, Wide more, Cell by) -> Window {
   const auto [from, to] = box(work.cover);
   return {
     {from.x - more + by.x, from.y - more + by.y},
@@ -23,7 +23,7 @@ auto stated(const Work &work) -> Grid {
   const auto each = [&](auto act) {
     for (Whole y = 1; y + 1 < deep; ++y)
       for (Whole x = 1; x + 1 < wide; ++x)
-        act(y * wide + x, Cell{from.x + Integer(x), from.y + Integer(y)});
+        act(y * wide + x, Cell{from.x + Wide(x), from.y + Wide(y)});
   };
   each([&](Whole at, Cell cell) {
     if (coverage(work.cover, cell) != 0) grid.states[at] = FREE;

@@ -9,7 +9,7 @@
 #include "session.file.holder.hpp"
 #include "session.file.hpp"
 
-namespace PHOTO::SESSION::FILE {
+namespace PHOTO::SESSION::FILING {
 
 struct Known {
   Whole document = 0;
@@ -63,4 +63,4 @@ auto created(const Asked &asked) -> std::shared_ptr<Saving>;
 
 auto turn(Saving &saving) -> Flag;
 
-}  // namespace PHOTO::SESSION::FILE
+}  // namespace PHOTO::SESSION::FILING

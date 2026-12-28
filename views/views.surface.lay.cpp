@@ -51,15 +51,15 @@ auto PHOTO::VIEWS::SURFACE::offer(const Over &over) -> Flag {
 }
 
 auto PHOTO::VIEWS::SURFACE::viewed(
-  const Look &look, PICTURE::Size size, Whole level, Integer more)
+  const Look &look, PICTURE::Size size, Whole level, Wide more)
   -> Vector<Whole> {
   const auto &[west, north, east, south] = ::bounded(look);
   const Float scale = look.scale * Float(Whole{1} << level);
   const auto low = [&](Float at) {
-    return Integer(std::floor(at / scale)) - more;
+    return Wide(std::floor(at / scale)) - more;
   };
   const auto high = [&](Float at) {
-    return Integer(std::ceil(at / scale)) + more;
+    return Wide(std::ceil(at / scale)) + more;
   };
   return PICTURE::met(
     size, {{low(west), low(north)}, {high(east), high(south)}});

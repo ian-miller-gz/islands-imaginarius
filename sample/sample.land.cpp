@@ -15,8 +15,8 @@ constexpr Light EARTH = {28, 42, 48};
 constexpr Float DEEP = 0.13f, THICK = 0.60f, HEAD = 0.55f;
 
 auto column(const Scene &scene, Float x) -> Whole {
-  const Integer at = Integer(x * Float(scene.size.h));
-  return Whole(std::clamp<Integer>(at, 0, Integer(scene.size.w) - 1));
+  const Wide at = Wide(x * Float(scene.size.h));
+  return Whole(std::clamp<Wide>(at, 0, Wide(scene.size.w) - 1));
 }
 
 auto over(const Light &light, Light upper, Float part) -> Light {

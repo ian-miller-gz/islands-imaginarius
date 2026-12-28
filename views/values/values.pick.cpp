@@ -61,7 +61,7 @@ auto PHOTO::VIEWS::VALUES::SAMPLE::range(PICTURE::Colour colour) -> Whole {
   const RECIPE::TONE::Hue hue =
     RECIPE::TONE::hue({red / ::FULL, green / ::FULL, blue / ::FULL});
   if (hue.chroma < ::HUED) return 0;
-  return Whole(std::lround(hue.sixth)) % ::RANGES + 1;
+  return Whole(std::llround(hue.sixth)) % ::RANGES + 1;
 }
 
 auto PHOTO::VIEWS::VALUES::SAMPLE::tone(PICTURE::Colour colour, Whole channel)

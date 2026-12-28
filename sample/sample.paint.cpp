@@ -47,7 +47,7 @@ auto PHOTO::SAMPLE::sky(const Scene &scene, Point at) -> Light {
   Light light = ::graded(y);
   if (y < SHORE) light = mixed(light, ::LIT, 0.75f * ::clouded(at));
   const Float high = Float(scene.size.h);
-  const Float even = chance(Integer(x * high), Integer(y * high)) - 0.5f;
+  const Float even = chance(Wide(x * high), Wide(y * high)) - 0.5f;
   light.red += even, light.green += even, light.blue += even;
   return light;
 }

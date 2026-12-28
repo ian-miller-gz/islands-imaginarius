@@ -13,8 +13,8 @@ auto piece() -> PICTURE::Piece {
   if (state().taking == TOOLS::POSE::LOOSE) return *before.piece;
   return {
     .mask = before.selection,
-    .x = Integer(before.size.w),
-    .y = Integer(before.size.h)};
+    .x = Wide(before.size.w),
+    .y = Wide(before.size.h)};
 }
 
 }  // namespace

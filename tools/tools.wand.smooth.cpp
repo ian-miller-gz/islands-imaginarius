@@ -9,7 +9,7 @@ using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
 constexpr Whole WIDE = SIDE + 2;
-constexpr Integer ABOUT = 3;
+constexpr Wide ABOUT = 3;
 constexpr Whole NEAR = 9, LEAST = 4, STEEP = 8, HALF = 128;
 
 using Around = std::array<Rows, NEAR>;
@@ -19,10 +19,10 @@ enum Lie { EMPTY, MIXED, WHOLE };
 
 auto gathered(const Mask &mask, Whole tile, Around &around) -> Lie {
   const Cell at = corner(mask.size, tile);
-  const Integer side = Integer(SIDE);
+  const Wide side = Wide(SIDE);
   Flag empty = true, whole = true;
   for (Whole n = 0; n < NEAR; ++n) {
-    const Integer x = Integer(n) % ABOUT - 1, y = Integer(n) / ABOUT - 1;
+    const Wide x = Wide(n) % ABOUT - 1, y = Wide(n) / ABOUT - 1;
     const Whole near = seat(mask.size, {at.x + x * side, at.y + y * side});
     if (near == PHOTO::NONE) continue;
     around[n] = rows(mask, near);
@@ -34,17 +34,15 @@ auto gathered(const Mask &mask, Whole tile, Around &around) -> Lie {
 
 auto spread(const Mask &mask, Whole tile, const Around &around) -> Grid {
   const Cell at = corner(mask.size, tile);
-  const auto held = [](Integer place, Integer from, Whole all) {
+  const auto held = [](Wide place, Wide from, Whole all) {
     return Whole(
-      std::clamp(place - 1 + from, 0l, Integer(all) - 1) - from +
-      Integer(SIDE));
+      std::clamp(place - 1 + from, Wide{0}, Wide(all) - 1) - from + Wide(SIDE));
   };
   std::array<Whole, WIDE> across;
-  for (Whole x = 0; x < WIDE; ++x)
-    across[x] = held(Integer(x), at.x, mask.size.w);
+  for (Whole x = 0; x < WIDE; ++x) across[x] = held(Wide(x), at.x, mask.size.w);
   Grid grid;
   for (Whole y = 0; y < WIDE; ++y) {
-    const Whole down = held(Integer(y), at.y, mask.size.h);
+    const Whole down = held(Wide(y), at.y, mask.size.h);
     const Rows *line = &around[down / SIDE * Whole(ABOUT)];
     for (Whole x = 0; x < WIDE; ++x)
       grid[y * WIDE + x] =

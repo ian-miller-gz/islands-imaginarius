@@ -46,9 +46,9 @@ void landed(Whole document, Made &made) {
 auto large(const Made &made) -> Flag {
   const auto &[tiles, mask, from, size, whole, facts] = made.work.clip;
   if (!mask) return false;
-  const PICTURE::Cell to{from.x + Integer(size.w), from.y + Integer(size.h)};
-  return (from.x % Integer(PICTURE::SIDE) != 0 ||
-          from.y % Integer(PICTURE::SIDE) != 0) &&
+  const PICTURE::Cell to{from.x + Wide(size.w), from.y + Wide(size.h)};
+  return (from.x % Wide(PICTURE::SIDE) != 0 ||
+          from.y % Wide(PICTURE::SIDE) != 0) &&
          PICTURE::met(made.picture.size, {from, to}).size() > ::LIVE;
 }
 

@@ -8,9 +8,9 @@ namespace {
 using namespace PHOTO;
 using PICTURE::FRAME::FAR;
 
-auto placed(Integer from, Whole was, Whole now, Whole place) -> Integer {
-  const Integer room = Integer(was) - Integer(now);
-  return std::clamp(from + Integer(place) * room / 2, -::FAR, ::FAR);
+auto placed(Wide from, Whole was, Whole now, Whole place) -> Wide {
+  const Wide room = Wide(was) - Wide(now);
+  return std::clamp(from + Wide(place) * room / 2, -::FAR, ::FAR);
 }
 
 }  // namespace

@@ -11,7 +11,7 @@ using PICTURE::Spot;
 constexpr double STEEP = 0.41421356237309503;
 
 auto celled(Spot at) -> Cell {
-  return {Integer(std::floor(at.x)), Integer(std::floor(at.y))};
+  return {Wide(std::floor(at.x)), Wide(std::floor(at.y))};
 }
 
 }  // namespace

@@ -42,7 +42,7 @@ void turned() {
   const Whole region = ::under();
   const Flag tabs = INPUT::DROP::GET::chord().control || region == NONE;
   if (tabs || ::taker == nullptr) {
-    for (const String &path : paths) SESSION::FILE::open(path);
+    for (const String &path : paths) SESSION::FILING::open(path);
     return;
   }
   const INPUT::Pointer &pointer = INPUT::GET::pointer();

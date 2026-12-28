@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
-#include <common.hpp>
 #include <cstdint>
 #include <string_view>
+
+#include "../cartridge.hpp"
 
 namespace PHOTO::PSD {
 
@@ -24,7 +25,7 @@ auto raw(Body &body, Whole count) -> const Byte *;
 auto part(Body &body, Whole count) -> Body;
 
 auto whole(Body &body, Whole count) -> Whole;
-auto integer(Body &body, Whole count) -> Integer;
+auto integer(Body &body, Whole count) -> Wide;
 
 auto real(Body &body) -> double;
 

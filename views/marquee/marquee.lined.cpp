@@ -8,7 +8,7 @@ using namespace PHOTO;
 using namespace PHOTO::VIEWS;
 using MARQUEE::SELECT::held;
 
-auto kept(Integer from, Integer to, Float way) -> Integer {
+auto kept(Wide from, Wide to, Float way) -> Wide {
   return way * Float(to - from) < 0.0f ? from : to;
 }
 
@@ -42,8 +42,7 @@ void PHOTO::VIEWS::MARQUEE::lined(Act &now, const PRESS::Pull &pull) {
   const VIEWPORT::Point from{
     pull.from.x + Float(now.by.x), pull.from.y + Float(now.by.y)};
   now.from = held({x + now.by.x, y + now.by.y}, size());
-  const PICTURE::Cell to =
-    held(SNAP::cell(pull.region, pull.to, from), size());
+  const PICTURE::Cell to = held(SNAP::cell(pull.region, pull.to, from), size());
   now.to = {
     ::kept(now.from.x, to.x, pull.to.x - from.x),
     ::kept(now.from.y, to.y, pull.to.y - from.y)};

@@ -19,8 +19,8 @@ struct Making {
 auto lies(const Stroke &stroke, Whole tile) -> Flag {
   const auto &[from, to] = stroke.seen;
   const Cell at = corner(stroke.before.size, tile);
-  return at.x < to.x && at.x + Integer(SIDE) > from.x && at.y < to.y &&
-         at.y + Integer(SIDE) > from.y;
+  return at.x < to.x && at.x + Wide(SIDE) > from.x && at.y < to.y &&
+         at.y + Wide(SIDE) > from.y;
 }
 
 auto taken(Stroke &stroke) -> Vector<Making> {

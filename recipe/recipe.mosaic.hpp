@@ -9,16 +9,16 @@ struct Axis {
 };
 
 struct Run {
-  Integer first = 0;
+  Wide first = 0;
   Vector<Float> parts;
 };
 
 struct Line {
-  Integer first = 0, from = 0, to = 0;
+  Wide first = 0, from = 0, to = 0;
   Vector<Run> runs;
   Vector<Whole> places;
 };
 
-auto line(const Axis &axis, Integer from, Integer to, double step) -> Line;
+auto line(const Axis &axis, Wide from, Wide to, double step) -> Line;
 
 }  // namespace PHOTO::RECIPE::MOSAIC

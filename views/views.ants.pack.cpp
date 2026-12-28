@@ -61,9 +61,9 @@ void written(GFX::Handle texture, const Mask &mask, const Block &block) {
       const Whole top = (down - block.north) * PICTURE::SIDE;
       for (Whole row = 0; row < PICTURE::SIDE && top + row < h; ++row)
         std::copy_n(
-          packed.begin() + Integer(row * SELECT::BYTES),
+          packed.begin() + Wide(row * SELECT::BYTES),
           std::min(SELECT::BYTES, wide - left),
-          rows.begin() + Integer((top + row) * wide + left));
+          rows.begin() + Wide((top + row) * wide + left));
     }
   GFX::TEXTURES::write(texture, rows.data(), x, y, w, h);
 }

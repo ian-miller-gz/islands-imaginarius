@@ -16,8 +16,8 @@ auto sized(const Window &window) -> Size {
 auto around(const Corners &corners) -> Window {
   const auto [west, east] = std::ranges::minmax(corners, {}, &Spot::x);
   const auto [north, south] = std::ranges::minmax(corners, {}, &Spot::y);
-  const auto least = [](double at) { return Integer(std::floor(at + 1e-6)); };
-  const auto most = [](double at) { return Integer(std::ceil(at - 1e-6)); };
+  const auto least = [](double at) { return Wide(std::floor(at + 1e-6)); };
+  const auto most = [](double at) { return Wide(std::ceil(at - 1e-6)); };
   return {{least(west.x), least(north.y)}, {most(east.x), most(south.y)}};
 }
 

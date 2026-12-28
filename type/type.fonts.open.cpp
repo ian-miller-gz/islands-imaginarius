@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include <algorithm>
-#include <atomic>
 #include <format>
+#include <mutex>
 
 #include "type.internal.hpp"
 
@@ -19,9 +19,19 @@ struct Record {
 using Records = Vector<Record>;
 using Held = std::shared_ptr<const Records>;
 
-auto shelf() -> std::atomic<Held> & {
-  static std::atomic<Held> shelf{std::make_shared<const Records>()};
+struct Shelf {
+  std::mutex guard;
+  Held records = std::make_shared<const Records>();
+};
+
+auto shelf() -> Shelf & {
+  static Shelf shelf;
   return shelf;
+}
+
+auto standing() -> Held {
+  const std::scoped_lock held(::shelf().guard);
+  return ::shelf().records;
 }
 
 auto same(const Face &one, const Face &other) -> Flag {
@@ -35,14 +45,12 @@ auto agreed(const Face &face) -> Flag {
 }
 
 void keep(const Record &record) {
-  Held old = ::shelf().load();
-  for (;;) {
-    auto next = std::make_shared<Records>(Records{record});
-    for (const Record &one : *old)
-      if (next->size() < ::KEPT && !::same(one.face, record.face))
-        next->push_back(one);
-    if (::shelf().compare_exchange_weak(old, Held(next))) return;
-  }
+  const std::scoped_lock held(::shelf().guard);
+  auto next = std::make_shared<Records>(Records{record});
+  for (const Record &one : *::shelf().records)
+    if (next->size() < ::KEPT && !::same(one.face, record.face))
+      next->push_back(one);
+  ::shelf().records = std::move(next);
 }
 
 auto within(const String &path) -> Flag {
@@ -64,7 +72,7 @@ auto placed(const String &family, const String &style, const String &place)
 }  // namespace
 
 auto PHOTO::FONTS::font(const Face &face) -> std::shared_ptr<const Font> {
-  const Held held = ::shelf().load();
+  const Held held = ::standing();
   for (const Record &one : *held)
     if (::same(one.face, face)) return one.font;
   const Record made{face, ::agreed(face) ? opened(face) : nullptr};

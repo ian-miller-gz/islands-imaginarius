@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
-#include <common.hpp>
+#include "../cartridge.hpp"
 
 namespace PHOTO::PSD {
 
 constexpr STRING::Hot SIGN = "8BPS", MARK = "8BIM";
 
-constexpr Integer ALPHA = -1, VEIL = -2;
+constexpr Wide ALPHA = -1, VEIL = -2;
 constexpr Whole COLOURS = 3;
 
 enum Mode { GREY = 1, INDEXED = 2, RGB = 3, CMYK = 4 };

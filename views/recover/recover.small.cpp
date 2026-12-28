@@ -26,7 +26,7 @@ void written(Whole place, const Entry &one) {
   if (::store.files[place] == file) return;
   ::store.files[place] = file;
   PLATE::write(
-    ::store.plate, {0, Integer(place * ::SIDE)}, {::SIDE, ::SIDE},
+    ::store.plate, {0, Wide(place * ::SIDE)}, {::SIDE, ::SIDE},
     file.empty() ? Vector<Byte>(::SIDE * ::SIDE * ::BYTES) : one.small);
 }
 

@@ -8,7 +8,7 @@ using namespace PHOTO::VIEWS;
 
 auto PHOTO::VIEWS::POSED::tiled(const PICTURE::Window &window)
   -> PICTURE::Window {
-  const Integer side = PICTURE::SIDE;
+  const Wide side = PICTURE::SIDE;
   return {
     {window.from.x / side * side, window.from.y / side * side},
     {(window.to.x + side - 1) / side * side,
@@ -23,7 +23,7 @@ auto PHOTO::VIEWS::POSED::holds(
 
 auto PHOTO::VIEWS::POSED::seen(const SURFACE::Sight &sight, Whole level)
   -> PICTURE::Window {
-  const Integer block = Integer(1) << (level - sight.level);
+  const Wide block = Wide(1) << (level - sight.level);
   const auto &[from, to] = sight.window;
   return tiled(
     {{from.x / block, from.y / block},
@@ -31,8 +31,8 @@ auto PHOTO::VIEWS::POSED::seen(const SURFACE::Sight &sight, Whole level)
 }
 
 auto PHOTO::VIEWS::POSED::tiles(const PICTURE::Window &window) -> Whole {
-  const Integer side = PICTURE::SIDE;
-  const Integer across = (window.to.x - window.from.x) / side;
-  const Integer down = (window.to.y - window.from.y) / side;
-  return Whole(std::max(across * down, Integer{1}));
+  const Wide side = PICTURE::SIDE;
+  const Wide across = (window.to.x - window.from.x) / side;
+  const Wide down = (window.to.y - window.from.y) / side;
+  return Whole(std::max(across * down, Wide{1}));
 }

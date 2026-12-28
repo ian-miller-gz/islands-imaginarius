@@ -12,10 +12,10 @@ using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
 auto drawn(const Pixels &tile) -> Window {
-  Integer west = SIDE, north = SIDE, east = 0, south = 0;
-  for (Integer y = 0; y < Integer(SIDE); ++y) {
+  Wide west = SIDE, north = SIDE, east = 0, south = 0;
+  for (Wide y = 0; y < Wide(SIDE); ++y) {
     const Colour *row = tile.data() + Whole(y) * SIDE;
-    Integer first = 0, last = SIDE;
+    Wide first = 0, last = SIDE;
     while (first < last && row[first].alpha == 0) ++first;
     while (last > first && row[last - 1].alpha == 0) --last;
     if (first == last) continue;

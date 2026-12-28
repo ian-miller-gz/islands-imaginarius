@@ -41,9 +41,9 @@ auto masked(const Field &field, Size size) -> Mask {
   for (const Whole tile : met(size, field.window)) {
     const Cell at = corner(size, tile);
     Rows rows{};
-    for (Integer place = 0; place < Integer(SIDE * SIDE); ++place) {
-      const Integer over = place % Integer(SIDE), down = place / Integer(SIDE);
-      const Integer x = at.x + over, y = at.y + down;
+    for (Wide place = 0; place < Wide(SIDE * SIDE); ++place) {
+      const Wide over = place % Wide(SIDE), down = place / Wide(SIDE);
+      const Wide x = at.x + over, y = at.y + down;
       if (x < from.x || y < from.y || x >= to.x || y >= to.y) continue;
       const Whole cell = Whole(y - from.y) * field.wide + Whole(x - from.x);
       rows[Whole(down)] |= Row(field.found[cell]) << Whole(over);

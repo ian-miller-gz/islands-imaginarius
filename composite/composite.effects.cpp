@@ -20,12 +20,12 @@ auto shaded(const Layer &layer, Whole tile) -> Shade {
 
 void gathered(
   const Picture &picture, const Layer &layer, Whole tile, Source &source) {
-  const Integer wide = Integer(across(picture.size));
-  const Integer high = Integer(tiles(picture.size)) / wide;
-  const Integer x = Integer(tile) % wide, y = Integer(tile) / wide;
-  const Integer far = Integer(source.reach);
-  for (Integer row = y - far; row <= y + far; ++row)
-    for (Integer at = x - far; at <= x + far; ++at) {
+  const Wide wide = Wide(across(picture.size));
+  const Wide high = Wide(tiles(picture.size)) / wide;
+  const Wide x = Wide(tile) % wide, y = Wide(tile) / wide;
+  const Wide far = Wide(source.reach);
+  for (Wide row = y - far; row <= y + far; ++row)
+    for (Wide at = x - far; at <= x + far; ++at) {
       const Flag in = at >= 0 && row >= 0 && at < wide && row < high;
       const Whole one = Whole(row * wide + at);
       source.tiles.push_back(

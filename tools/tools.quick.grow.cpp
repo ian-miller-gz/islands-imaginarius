@@ -21,7 +21,7 @@ constexpr Float FINE = 4096;
 constexpr Float SLANT = 1.41421356f;
 
 struct Step {
-  Integer x = 0, y = 0;
+  Wide x = 0, y = 0;
   Float long_ = 1;
 };
 constexpr Step STEPS[] = {{1, 0, 1},      {-1, 0, 1},     {0, 1, 1},
@@ -52,13 +52,13 @@ auto steep(int change) -> Float {
 }
 
 void walked(Queue &queue, const Field &field, Whole at, Flag taken) {
-  const Integer x = Integer(at % field.wide), y = Integer(at / field.wide);
+  const Wide x = Wide(at % field.wide), y = Wide(at / field.wide);
   const Float before = Float(queue.costs[at]) / ::FINE;
   for (const auto &[across, down, far] : ::STEPS) {
-    const Integer east = x + across, south = y + down;
+    const Wide east = x + across, south = y + down;
     if (
-      east < 0 || south < 0 || east >= Integer(field.wide) ||
-      south >= Integer(field.high))
+      east < 0 || south < 0 || east >= Wide(field.wide) ||
+      south >= Wide(field.high))
       continue;
     const Whole to = Whole(south) * field.wide + Whole(east);
     const Byte lie = field.lies[to];

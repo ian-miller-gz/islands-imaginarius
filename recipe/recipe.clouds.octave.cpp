@@ -30,7 +30,7 @@ struct Column {
 };
 
 struct Line {
-  Integer first = 0;
+  Wide first = 0;
   Vector<Column> columns;
 };
 
@@ -38,9 +38,8 @@ auto eased(Float t) -> Float {
   return t * t * t * (t * (t * 6.0f - 15.0f) + 10.0f);
 }
 
-auto way(const Octave &octave, Integer x, Integer y)
-  -> const std::array<Float, 2> & {
-  const auto held = [](Integer at, Integer many) {
+auto way(const Octave &octave, Wide x, Wide y) -> const std::array<Float, 2> & {
+  const auto held = [](Wide at, Wide many) {
     return std::uint32_t(many == 0 ? at : (at % many + many) % many);
   };
   const std::uint32_t drawn =
@@ -48,10 +47,10 @@ auto way(const Octave &octave, Integer x, Integer y)
   return ::WAYS[drawn % ::WAYS.size()];
 }
 
-auto line(const Octave &octave, Integer from, Integer to) -> Line {
+auto line(const Octave &octave, Wide from, Wide to) -> Line {
   const Float first = std::floor((Float(from) + 0.5f) * octave.scale);
-  Line made{Integer(first), {}};
-  for (Integer x = from; x < to; ++x) {
+  Line made{Wide(first), {}};
+  for (Wide x = from; x < to; ++x) {
     const Float at = (Float(x) + 0.5f) * octave.scale, west = std::floor(at);
     made.columns.push_back(
       {Whole(west - first), at - west, ::eased(at - west)});
@@ -59,14 +58,14 @@ auto line(const Octave &octave, Integer from, Integer to) -> Line {
   return made;
 }
 
-auto knots(const Octave &octave, const Line &line, Integer y) -> Vector<Knot> {
+auto knots(const Octave &octave, const Line &line, Wide y) -> Vector<Knot> {
   const Float at = (Float(y) + 0.5f) * octave.scale, north = std::floor(at);
   const Float part = at - north, lower = ::eased(part);
   Vector<Knot> made(line.columns.back().knot + 2);
-  Integer x = line.first;
+  Wide x = line.first;
   for (Knot &one : made) {
-    const auto &up = ::way(octave, x, Integer(north));
-    const auto &down = ::way(octave, x, Integer(north) + 1);
+    const auto &up = ::way(octave, x, Wide(north));
+    const auto &down = ::way(octave, x, Wide(north) + 1);
     const Float rest = up[1] * part;
     one = {
       up[0] + (down[0] - up[0]) * lower,
@@ -83,7 +82,7 @@ void PHOTO::RECIPE::CLOUDS::add(
   const ::Line line = ::line(octave, window.from.x, window.to.x);
   if (line.columns.empty()) return;
   Float *next = to.data();
-  for (Integer y = window.from.y; y < window.to.y; ++y) {
+  for (Wide y = window.from.y; y < window.to.y; ++y) {
     const Vector<Knot> knots = ::knots(octave, line, y);
     for (const Column &one : line.columns) {
       const Knot &west = knots[one.knot], &east = knots[one.knot + 1];

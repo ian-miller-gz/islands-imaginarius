@@ -72,10 +72,8 @@ void PHOTO::RESAMPLE::look(
   look.level = ::suited(reach, levels);
   const Float half = Float(Whole{1} << look.level);
   const Float wide = std::clamp(reach.most / half, 1.0f, Float(SPREAD));
-  const Integer room = Integer(std::ceil(wide * 2)) + 2;
-  const auto seat = [&](Float value) {
-    return Integer(std::floor(value / half));
-  };
+  const Wide room = Wide(std::ceil(wide * 2)) + 2;
+  const auto seat = [&](Float value) { return Wide(std::floor(value / half)); };
   look.window = {
     {seat(reach.west) - room, seat(reach.north) - room},
     {seat(reach.east) + room + 1, seat(reach.south) + room + 1}};

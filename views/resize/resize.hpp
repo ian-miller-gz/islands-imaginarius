@@ -27,7 +27,7 @@ void begin(Whole document, Make make);
 struct Standing {
   Whole document = 0;
   PICTURE::Size size;
-  Integer dots = 72;
+  Wide dots = 72;
   Flag linked = true, percent = false;
   PICTURE::Reading reading = PICTURE::BICUBIC;
 };
@@ -50,8 +50,7 @@ void choose(
   for (Whole one = 0; one < COUNT; ++one)
     if (GUI::GET::clicked(page, words[one])) chosen = one;
   for (Whole one = 0; one < COUNT; ++one)
-    GUI::set(
-      page, words[one], GUI::Style{one == chosen ? "selected" : "word"});
+    GUI::set(page, words[one], GUI::Style{one == chosen ? "selected" : "word"});
 }
 
 auto weighed(PICTURE::Size size) -> String;

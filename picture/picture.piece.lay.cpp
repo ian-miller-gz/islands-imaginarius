@@ -11,9 +11,9 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer STEP = SIDE;
+constexpr Wide STEP = SIDE;
 struct Way {
-  Integer column = 0, row = 0;
+  Wide column = 0, row = 0;
 };
 struct Turn {
   Way across, down;
@@ -21,22 +21,22 @@ struct Turn {
 constexpr Turn TURNS[] = {
   {{1, 0}, {0, 1}}, {{0, 1}, {-1, 0}}, {{-1, 0}, {0, -1}}, {{0, -1}, {1, 0}}};
 
-auto led(const Way &way, Cell cell, Whole side) -> Integer {
-  const Integer start = way.column + way.row < 0 ? Integer(side) - 1 : 0;
+auto led(const Way &way, Cell cell, Whole side) -> Wide {
+  const Wide start = way.column + way.row < 0 ? Wide(side) - 1 : 0;
   return start + way.column * cell.x + way.row * cell.y;
 }
 
 template <typename Each>
 void walked(const Piece &piece, Cell from, Each each) {
   const Size taken = piece.mask->size, lying = PIECE::size(piece);
-  const Integer scale = Integer(piece.scale);
-  const Integer w = Integer(lying.w), h = Integer(lying.h);
+  const Wide scale = Wide(piece.scale);
+  const Wide w = Wide(lying.w), h = Wide(lying.h);
   Turn turn = ::TURNS[piece.quarters % std::size(::TURNS)];
   if (piece.flipped) turn.across = {-turn.across.column, -turn.across.row};
-  for (Integer y = std::max<Integer>(0, -from.y);
-       y < std::min(::STEP, h - from.y); ++y)
-    for (Integer x = std::max<Integer>(0, -from.x);
-         x < std::min(::STEP, w - from.x); ++x) {
+  for (Wide y = std::max<Wide>(0, -from.y); y < std::min(::STEP, h - from.y);
+       ++y)
+    for (Wide x = std::max<Wide>(0, -from.x); x < std::min(::STEP, w - from.x);
+         ++x) {
       const Cell cell{(from.x + x) / scale, (from.y + y) / scale};
       each(
         Whole(y * ::STEP + x),

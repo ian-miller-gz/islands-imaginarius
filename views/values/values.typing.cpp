@@ -11,13 +11,13 @@ namespace NATIVE = INPUT::KEYS;
 
 constexpr STRING::Hot NAME = "values";
 
-constexpr std::pair<NATIVE::Action, Integer> TURNS[] = {
+constexpr std::pair<NATIVE::Action, Wide> TURNS[] = {
   {NATIVE::UP, 1},
   {NATIVE::DOWN, -1},
   {NATIVE::PRIOR, 10},
   {NATIVE::NEXT, -10}};
 
-constexpr Integer TENFOLD = 10;
+constexpr Wide TENFOLD = 10;
 
 auto heard(const KEYS::Chord &struck, Flag) -> HEARING::Answer {
   if (VALUES::typing().id.empty()) return HEARING::PASSED;

@@ -10,12 +10,12 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer STEP = SIDE;
+constexpr Wide STEP = SIDE;
 
 auto nearest(Size size, Cell cell) -> Cell {
   return {
-    std::clamp<Integer>(cell.x, 0, Integer(size.w) - 1),
-    std::clamp<Integer>(cell.y, 0, Integer(size.h) - 1)};
+    std::clamp<Wide>(cell.x, 0, Wide(size.w) - 1),
+    std::clamp<Wide>(cell.y, 0, Wide(size.h) - 1)};
 }
 
 auto edged(const Cover &known, Cell cell) -> Shade {

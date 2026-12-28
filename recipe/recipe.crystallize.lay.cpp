@@ -17,12 +17,12 @@ using RECIPE::Squares;
 
 constexpr Float STRAY = 0.8f;
 
-auto strayed(Integer x, Integer y, std::uint32_t seed) -> Float {
+auto strayed(Wide x, Wide y, std::uint32_t seed) -> Float {
   const Float chance = RECIPE::chance(std::uint32_t(x), std::uint32_t(y), seed);
   return 0.5f + ::STRAY * (chance - 0.5f);
 }
 
-auto point(Reader &from, Float cell, std::uint32_t seed, Integer x, Integer y)
+auto point(Reader &from, Float cell, std::uint32_t seed, Wide x, Wide y)
   -> Point {
   const Float wide = (Float(x) + ::strayed(x, y, 2 * seed)) * cell;
   const Float deep = (Float(y) + ::strayed(x, y, 2 * seed + 1)) * cell;
@@ -39,11 +39,11 @@ auto listed(
     RECIPE::square(window.from.y, cell) - RECIPE::REACH,
     0,
     {}};
-  const Integer east = RECIPE::square(window.to.x - 1, cell) + RECIPE::REACH;
-  const Integer south = RECIPE::square(window.to.y - 1, cell) + RECIPE::REACH;
+  const Wide east = RECIPE::square(window.to.x - 1, cell) + RECIPE::REACH;
+  const Wide south = RECIPE::square(window.to.y - 1, cell) + RECIPE::REACH;
   made.wide = Whole(east - made.west + 1);
-  for (Integer y = made.north; y <= south; ++y)
-    for (Integer x = made.west; x <= east; ++x)
+  for (Wide y = made.north; y <= south; ++y)
+    for (Wide x = made.west; x <= east; ++x)
       made.points.push_back(::point(from, cell, seed, x, y));
   return made;
 }
@@ -52,7 +52,7 @@ void laid(Reader &from, Float cell, std::uint32_t seed, Field &to) {
   if (to.red.empty()) return;
   const Squares all = ::listed(from, cell, seed, to.window);
   RECIPE::swept(
-    to, [&](Integer x, Integer y) { return RECIPE::nearest(all, cell, x, y); });
+    to, [&](Wide x, Wide y) { return RECIPE::nearest(all, cell, x, y); });
 }
 
 }  // namespace

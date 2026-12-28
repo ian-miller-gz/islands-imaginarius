@@ -39,7 +39,7 @@ auto rasterized(const Picture &picture, Whole layer) -> Edit;
 
 auto alone(const Picture &picture, Whole layer) -> Vector<Change>;
 
-auto beside(const Picture &picture, Whole layer, Integer up) -> Whole;
+auto beside(const Picture &picture, Whole layer, Wide up) -> Whole;
 
 auto row(const Picture &picture, Whole layer) -> Whole;
 auto layer(const Picture &picture, Whole row) -> Whole;

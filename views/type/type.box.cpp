@@ -40,8 +40,7 @@ void boxed(PATH::Point from, PATH::Point to) {
   ::put(RECIPE::VECTOR::with(rule, "wide", {Float(wide)}));
 }
 
-void widened(
-  const PICTURE::Rule &start, Integer side, PATH::Point by) {
+void widened(const PICTURE::Rule &start, Wide side, PATH::Point by) {
   const PATH::Turn turn = LETTERS::turn(*start);
   const double before = double(RECIPE::VECTOR::number(*start, "wide"));
   const double along = by.x * turn.a + by.y * turn.b;
@@ -49,12 +48,10 @@ void widened(
     std::round(std::max(before + along * double(side), ::LEAST));
   const PICTURE::Rule made =
     LETTERS::said(start, LETTERS::TEXT, act().edit.now.words);
-  const PICTURE::Rule sized =
-    RECIPE::VECTOR::with(made, "wide", {Float(wide)});
+  const PICTURE::Rule sized = RECIPE::VECTOR::with(made, "wide", {Float(wide)});
   if (side > 0) return ::put(sized);
   const double off = before - wide;
-  ::put(RECIPE::VECTOR::moved(
-    sized, Float(off * turn.a), Float(off * turn.b)));
+  ::put(RECIPE::VECTOR::moved(sized, Float(off * turn.a), Float(off * turn.b)));
 }
 
 }  // namespace
@@ -70,7 +67,7 @@ auto PHOTO::VIEWS::TYPING::corners() -> Vector<PATH::Point> {
     turned(turn, {0, south})};
 }
 
-auto PHOTO::VIEWS::TYPING::side(PATH::Point at, double around) -> Integer {
+auto PHOTO::VIEWS::TYPING::side(PATH::Point at, double around) -> Wide {
   const Vector<PATH::Point> box = corners();
   if (box.empty()) return 0;
   if (::away(at, ::between(box[0], box[3])) <= around) return -1;

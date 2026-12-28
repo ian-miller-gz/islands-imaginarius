@@ -39,7 +39,7 @@ void each(Field &field, const std::function<void(Plane &plane)> &act);
 auto grown(const PICTURE::Window &window, Whole times, Whole halo)
   -> PICTURE::Window;
 
-auto grain(Integer x, Integer y) -> Float;
+auto grain(Wide x, Wide y) -> Float;
 
 void grained(Field &field);
 

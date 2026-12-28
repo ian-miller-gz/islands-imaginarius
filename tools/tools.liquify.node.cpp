@@ -29,11 +29,16 @@ auto pulled(const Work &work, Point way, Float weight) -> Point {
   const Float turn = work.dab.turn * weight * side;
   const Point by = {work.dab.by.x * weight, work.dab.by.y * weight};
   switch (work.tip.way) {
-    case WARP: return {-by.x, -by.y};
-    case PUSH: return {-by.y * side, by.x * side};
-    case PUCKER: return {way.x * turn, way.y * turn};
-    case BLOAT: return {-way.x * turn, -way.y * turn};
-    default: break;
+    case WARP:
+      return {-by.x, -by.y};
+    case PUSH:
+      return {-by.y * side, by.x * side};
+    case PUCKER:
+      return {way.x * turn, way.y * turn};
+    case BLOAT:
+      return {-way.x * turn, -way.y * turn};
+    default:
+      break;
   }
   const Float along = std::cos(turn) - 1.0f, over = std::sin(turn);
   return {way.x * along + way.y * over, way.y * along - way.x * over};
@@ -73,10 +78,10 @@ auto PHOTO::TOOLS::LIQUIFY::moved(
   Flag met = false;
   for (Whole at = 0; at < nodes.x.size(); ++at) {
     const PICTURE::Cell node = {
-      first.x + Integer(at % KNOTS), first.y + Integer(at / KNOTS)};
+      first.x + Wide(at % KNOTS), first.y + Wide(at / KNOTS)};
     const Point way = {
-      Float(node.x * Integer(PITCH)) - work.dab.at.x,
-      Float(node.y * Integer(PITCH)) - work.dab.at.y};
+      Float(node.x * Wide(PITCH)) - work.dab.at.x,
+      Float(node.y * Wide(PITCH)) - work.dab.at.y};
     const Float square = (way.x * way.x + way.y * way.y) * part;
     if (square >= 1.0f) continue;
     met = true;

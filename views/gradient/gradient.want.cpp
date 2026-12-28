@@ -26,5 +26,5 @@ auto PHOTO::VIEWS::GRADIENT::wanted(const Act &now) -> BAKE::Want {
     .rule = RECIPE::made(RECIPE::GRADIENT::NAME, std::move(values)),
     .blend = now.blend,
     .opacity =
-      PICTURE::Channel(std::lround(part * Float(PHOTO::PALETTE::WHOLE)))};
+      PICTURE::Channel(std::llround(part * Float(PHOTO::PALETTE::WHOLE)))};
 }

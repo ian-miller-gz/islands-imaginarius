@@ -11,7 +11,7 @@
 namespace {
 using namespace PHOTO;
 using namespace PHOTO::SESSION;
-using namespace PHOTO::SESSION::FILE;
+using namespace PHOTO::SESSION::FILING;
 
 auto stood(Opening &opening) -> Whole {
   const Whole number = opening.image ? 0 : lasting(opening.number);
@@ -43,16 +43,16 @@ void landed(Opening &opening) {
 
 }  // namespace
 
-auto PHOTO::SESSION::FILE::holder(const String &path) -> Whole {
+auto PHOTO::SESSION::FILING::holder(const String &path) -> Whole {
   const String own = DISK::followed(path);
   for (const Whole document : DOCUMENTS::GET::all()) {
-    const String other = FILE::GET::path(document);
+    const String other = FILING::GET::path(document);
     if (!other.empty() && DISK::followed(other) == own) return document;
   }
   return 0;
 }
 
-auto PHOTO::SESSION::FILE::lasting(Whole number) -> Whole {
+auto PHOTO::SESSION::FILING::lasting(Whole number) -> Whole {
   const Vector<Whole> all = DOCUMENTS::GET::all();
   const Flag borne = std::ranges::any_of(all, [number](Whole document) {
     return DOCUMENTS::GET::document(document).origin.number == number;
@@ -60,14 +60,14 @@ auto PHOTO::SESSION::FILE::lasting(Whole number) -> Whole {
   return borne ? 0 : number;
 }
 
-void PHOTO::SESSION::FILE::open(const String &path) {
+void PHOTO::SESSION::FILING::open(const String &path) {
   begin(OPENED);
   const auto opening = std::make_shared<Opening>();
   opening->path = path;
   if (holder(path) != 0) return ::landed(*opening);
   opening->name = std::filesystem::path(path).stem().string();
   WORK::SAVES::ask(
-    {.turn = [opening] { return FILE::turn(*opening); },
+    {.turn = [opening] { return FILING::turn(*opening); },
      .land = [opening] { ::landed(*opening); },
      .drop = nullptr,
      .spare = true});

@@ -6,16 +6,16 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::SESSION;
 
-auto answered(PSD::Fault fault) -> FILE::Answer {
+auto answered(PSD::Fault fault) -> FILING::Answer {
   switch (fault) {
     case PSD::GOOD:
-      return FILE::DONE;
+      return FILING::DONE;
     case PSD::LARGE:
-      return FILE::LARGE;
+      return FILING::LARGE;
     case PSD::STRANGE:
-      return FILE::ALIEN;
+      return FILING::ALIEN;
     default:
-      return FILE::DAMAGED;
+      return FILING::DAMAGED;
   }
 }
 

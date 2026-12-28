@@ -11,7 +11,7 @@ using namespace PHOTO;
 using namespace PHOTO::PATH;
 
 void add(Vector<Edge> &edges, Point from, Point to) {
-  const Integer way = from.y < to.y ? 1 : -1;
+  const Wide way = from.y < to.y ? 1 : -1;
   if (way < 0) std::swap(from, to);
   const double slope = (to.x - from.x) / (to.y - from.y);
   if (!std::isfinite(slope) || !std::isfinite(from.x)) return;
@@ -20,12 +20,12 @@ void add(Vector<Edge> &edges, Point from, Point to) {
   edges.push_back({from.x + slope * (top - from.y), top, slope, end, way});
 }
 
-auto rows(const Edge &edge) -> std::pair<Integer, Integer> {
-  return {Integer(std::floor(edge.y)), Integer(std::ceil(edge.end))};
+auto rows(const Edge &edge) -> std::pair<Wide, Wide> {
+  return {Wide(std::floor(edge.y)), Wide(std::ceil(edge.end))};
 }
 
 void count(Edges &all) {
-  Integer top = Integer(FAR), end = -Integer(FAR);
+  Wide top = Wide(FAR), end = -Wide(FAR);
   for (const Edge &edge : all.edges) {
     const auto [from, to] = ::rows(edge);
     top = std::min(top, from);
@@ -35,7 +35,7 @@ void count(Edges &all) {
   all.first.assign(Whole(end - top) + 1, 0);
   for (const Edge &edge : all.edges) {
     const auto [from, to] = ::rows(edge);
-    for (Integer row = from; row < to; ++row) ++all.first[Whole(row - top) + 1];
+    for (Wide row = from; row < to; ++row) ++all.first[Whole(row - top) + 1];
   }
   for (Whole row = 1; row < all.first.size(); ++row)
     all.first[row] += all.first[row - 1];
@@ -47,7 +47,7 @@ void seat(Edges &all) {
   Vector<Whole> next = all.first;
   for (Whole place = 0; place < all.edges.size(); ++place) {
     const auto [from, to] = ::rows(all.edges[place]);
-    for (Integer row = from; row < to; ++row)
+    for (Wide row = from; row < to; ++row)
       all.seats[next[Whole(row - all.top)]++] = place;
   }
 }

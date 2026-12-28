@@ -8,22 +8,20 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 
-constexpr Integer STEP = SIDE;
+constexpr Wide STEP = SIDE;
 
 auto empty(const Window &window) -> Flag {
   return window.to.x <= window.from.x || window.to.y <= window.from.y;
 }
 
-auto tiled(const Window &window, Integer far, Size size) -> Window {
-  const auto down = [](Integer value) {
-    return floored(value, ::STEP) * ::STEP;
+auto tiled(const Window &window, Wide far, Size size) -> Window {
+  const auto down = [](Wide value) { return floored(value, ::STEP) * ::STEP; };
+  const auto from = [&](Wide value) {
+    return std::clamp<Wide>(down(value), down(-far), 0);
   };
-  const auto from = [&](Integer value) {
-    return std::clamp<Integer>(down(value), down(-far), 0);
-  };
-  const auto to = [&](Integer value, Whole side) {
-    const Integer all = -down(-Integer(side));
-    return std::clamp<Integer>(-down(-value), all, all - down(-far));
+  const auto to = [&](Wide value, Whole side) {
+    const Wide all = -down(-Wide(side));
+    return std::clamp<Wide>(-down(-value), all, all - down(-far));
   };
   return {
     {from(window.from.x), from(window.from.y)},
@@ -41,7 +39,7 @@ auto PHOTO::PICTURE::BEYOND::window(const Layer &layer) -> Window {
   if (!layer.beyond) return PICTURE::window(layer.tiles.size);
   const auto &[from, tiles, mask] = *layer.beyond;
   const auto &[w, h] = tiles.size;
-  return {from, {from.x + Integer(w), from.y + Integer(h)}};
+  return {from, {from.x + Wide(w), from.y + Wide(h)}};
 }
 
 auto PHOTO::PICTURE::BEYOND::joined(const Window &one, const Window &other)
@@ -56,7 +54,7 @@ auto PHOTO::PICTURE::BEYOND::joined(const Window &one, const Window &other)
 auto PHOTO::PICTURE::BEYOND::room(const Window &wanted, Size size) -> Window {
   const Window all = joined(wanted, PICTURE::window(size));
   if (all.from == Cell{} && sized(all) == size) return all;
-  Integer far = MOST;
+  Wide far = MOST;
   Window made = ::tiled(all, far, size);
   while (far > 0 && !fits(sized(made)))
     made = ::tiled(all, far = far * 7 / 8, size);

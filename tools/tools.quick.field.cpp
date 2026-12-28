@@ -23,14 +23,12 @@ auto scaled(const Stroke &stroke, Whole level) -> Vector<Spot> {
   return spots;
 }
 
-auto held(double least, double most, Whole size)
-  -> std::pair<Integer, Integer> {
-  const Integer all = Integer(size);
-  const Integer from = Integer(std::floor(least)), to = Integer(most) + 1;
-  const Integer air =
-    std::max<Integer>((Integer(LONGEST) - (to - from)) / 2, 0);
-  const Integer first = std::clamp<Integer>(from - air, 0, all - 1);
-  return {first, std::clamp<Integer>(to + air, first + 1, all)};
+auto held(double least, double most, Whole size) -> std::pair<Wide, Wide> {
+  const Wide all = Wide(size);
+  const Wide from = Wide(std::floor(least)), to = Wide(most) + 1;
+  const Wide air = std::max<Wide>((Wide(LONGEST) - (to - from)) / 2, 0);
+  const Wide first = std::clamp<Wide>(from - air, 0, all - 1);
+  return {first, std::clamp<Wide>(to + air, first + 1, all)};
 }
 
 auto about(const Vector<Spot> &spots, double reach, Size size) -> Window {
@@ -54,10 +52,10 @@ auto PHOTO::TOOLS::QUICK::field(
   made.high = Whole(made.window.to.y - made.window.from.y);
   tell(made, spots, stroke.firm, share);
   if (!standing) return made;
-  const Integer times = Integer{1} << level;
+  const Wide times = Wide{1} << level;
   for (Whole at = 0; at < made.lies.size(); ++at) {
-    const Integer x = made.window.from.x + Integer(at % made.wide);
-    const Integer y = made.window.from.y + Integer(at / made.wide);
+    const Wide x = made.window.from.x + Wide(at % made.wide);
+    const Wide y = made.window.from.y + Wide(at / made.wide);
     if (chosen(*standing, {x * times, y * times})) made.lies[at] |= HELD;
   }
   return made;

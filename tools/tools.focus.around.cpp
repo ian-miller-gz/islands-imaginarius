@@ -8,7 +8,7 @@ using namespace PHOTO::PICTURE;
 
 constexpr Float FULL = PALETTE::WHOLE;
 
-auto held(Integer at, Whole side) -> Whole {
+auto held(Wide at, Whole side) -> Whole {
   if (at < 0) return 0;
   return Whole(at) < side ? Whole(at) : side - 1;
 }
@@ -44,7 +44,7 @@ auto PHOTO::TOOLS::FOCUS::around(
   const SEARCH::Reader &reader, Size size, Whole tile, Whole margin)
   -> RECIPE::Field {
   const auto [x, y] = corner(size, tile);
-  const Integer more = Integer(margin), side = Integer(SIDE);
+  const Wide more = Wide(margin), side = Wide(SIDE);
   RECIPE::Field made;
   made.window = {{x - more, y - more}, {x + side + more, y + side + more}};
   const Whole wide = SIDE + 2 * margin;
@@ -52,8 +52,8 @@ auto PHOTO::TOOLS::FOCUS::around(
     plane->resize(wide * wide);
   const ::Read read = ::taken(reader, size, made.window);
   Whole at = 0;
-  for (Integer down = made.window.from.y; down < made.window.to.y; ++down)
-    for (Integer over = made.window.from.x; over < made.window.to.x; ++over) {
+  for (Wide down = made.window.from.y; down < made.window.to.y; ++down)
+    for (Wide over = made.window.from.x; over < made.window.to.x; ++over) {
       const Colour one = read.at(::held(over, size.w), ::held(down, size.h));
       const Float alpha = Float(one.alpha) / ::FULL, part = alpha / ::FULL;
       made.red[at] = Float(one.red) * part;

@@ -26,7 +26,7 @@ struct Making {
   Coding coding;
   std::shared_ptr<const Vector<Byte>> file;
   DISK::Beside beside;
-  FILE::Answer answer = FILE::DONE;
+  FILING::Answer answer = FILING::DONE;
 };
 using Held = std::shared_ptr<Making>;
 

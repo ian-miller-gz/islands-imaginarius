@@ -23,8 +23,8 @@ auto rings(Size size) -> Vector<Whole> {
 
 auto differing(const Tile &pixels, Colour rim, Cell from, Cell to) -> Window {
   Window box{to, from};
-  for (Integer y = from.y; y < to.y; ++y)
-    for (Integer x = from.x; x < to.x; ++x) {
+  for (Wide y = from.y; y < to.y; ++y)
+    for (Wide x = from.x; x < to.x; ++x) {
       const Whole place = Whole(y - from.y) * SIDE + Whole(x - from.x);
       if ((pixels ? (*pixels)[place] : Colour{}) == rim) continue;
       box.from = {std::min(box.from.x, x), std::min(box.from.y, y)};
@@ -38,7 +38,7 @@ auto found(Size size, const Shown &shown, Colour rim) -> std::optional<Window> {
   const Cell most = window(size).to;
   for (const Whole tile : ::rings(size)) {
     const Cell from = corner(size, tile);
-    const Integer step = SIDE;
+    const Wide step = SIDE;
     const Cell to{
       std::min(from.x + step, most.x), std::min(from.y + step, most.y)};
     if (

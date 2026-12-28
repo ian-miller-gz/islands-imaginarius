@@ -28,14 +28,13 @@ auto PHOTO::VIEWS::SHAPE::worn(const PICTURE::Recipe &recipe, STRING::Hot field)
 auto PHOTO::VIEWS::SHAPE::part(const SHEET::Values &values, Whole field)
   -> SHEET::Values {
   const SHEET::Sheet &own = sheet(hand());
-  const auto from =
-    values.begin() + Integer(SHEET::place(own, field, 0, values));
+  const auto from = values.begin() + Wide(SHEET::place(own, field, 0, values));
   const Whole count = own.fields[field].kind == SHEET::COLOUR ? ::PARTS : 1;
-  return {from, from + Integer(count)};
+  return {from, from + Wide(count)};
 }
 
 void PHOTO::VIEWS::SHAPE::lay(
   SHEET::Values &values, Whole field, const SHEET::Values &part) {
   const Whole at = SHEET::place(sheet(hand()), field, 0, values);
-  std::ranges::copy(part, values.begin() + Integer(at));
+  std::ranges::copy(part, values.begin() + Wide(at));
 }

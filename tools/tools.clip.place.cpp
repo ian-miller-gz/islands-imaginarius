@@ -23,7 +23,7 @@ auto meets(const Window &one, const Window &other) -> Flag {
 
 auto PHOTO::TOOLS::CLIP::placed(
   const Clip &clip, Size picture, const Window &seen) -> Cell {
-  const Integer w = Integer(clip.size.w), h = Integer(clip.size.h);
+  const Wide w = Wide(clip.size.w), h = Wide(clip.size.h);
   const Window whole = window(picture);
   const auto &[from, to] = ::empty(seen) ? whole : seen;
   const Window old{clip.from, {clip.from.x + w, clip.from.y + h}};
@@ -34,14 +34,14 @@ auto PHOTO::TOOLS::CLIP::placed(
 
 auto PHOTO::TOOLS::CLIP::centred(const Clip &clip, const Window &box) -> Cell {
   return {
-    floored(box.from.x + box.to.x - Integer(clip.size.w), 2),
-    floored(box.from.y + box.to.y - Integer(clip.size.h), 2)};
+    floored(box.from.x + box.to.x - Wide(clip.size.w), 2),
+    floored(box.from.y + box.to.y - Wide(clip.size.h), 2)};
 }
 
 auto PHOTO::TOOLS::CLIP::piece(const Clip &clip, Cell at) -> Piece {
   return {
     .tiles = clip.tiles,
     .mask = clip.mask,
-    .x = 2 * at.x + Integer(clip.size.w),
-    .y = 2 * at.y + Integer(clip.size.h)};
+    .x = 2 * at.x + Wide(clip.size.w),
+    .y = 2 * at.y + Wide(clip.size.h)};
 }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include <algorithm>
 #include <array>
-#include <atomic>
+#include <mutex>
 #include <tuple>
 
 #include "type.fonts.internal.hpp"
@@ -33,8 +33,13 @@ constexpr std::array<STRING::Hot, 6> PLAIN = {"Noto Sans",       "DejaVu Sans",
                                               "Arial",           "Helvetica"};
 constexpr Whole USUAL = 5;
 
-auto shelf() -> std::atomic<Held> & {
-  static std::atomic<Held> shelf{std::make_shared<const Book>()};
+struct Shelf {
+  std::mutex guard;
+  Held book = std::make_shared<const Book>();
+};
+
+auto shelf() -> Shelf & {
+  static Shelf shelf;
   return shelf;
 }
 
@@ -61,11 +66,14 @@ auto PHOTO::FONTS::kind(const String &style) -> Kind {
 }
 
 void PHOTO::FONTS::publish(std::shared_ptr<const Book> book) {
-  if (book != nullptr) ::shelf().store(std::move(book));
+  if (book == nullptr) return;
+  const std::scoped_lock held(::shelf().guard);
+  ::shelf().book.swap(book);
 }
 
 auto PHOTO::FONTS::book() -> std::shared_ptr<const Book> {
-  return ::shelf().load();
+  const std::scoped_lock held(::shelf().guard);
+  return ::shelf().book;
 }
 
 auto PHOTO::FONTS::families(const Book &book) -> Vector<String> {

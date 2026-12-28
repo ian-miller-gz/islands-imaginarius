@@ -24,7 +24,7 @@ auto down(const Frame &frame) -> Span {
   return {Float(frame.y), Float(frame.y) + Float(frame.h)};
 }
 
-auto met(const Span &span, Float at, Float unit) -> std::pair<Flag, Integer> {
+auto met(const Span &span, Float at, Float unit) -> std::pair<Flag, Wide> {
   const Float reach = FRAME::REACH * unit;
   if (at < span.from - reach || at > span.to + reach) return {false, 0};
   const Flag narrow = span.to - span.from < FRAME::NARROW * unit;
@@ -61,5 +61,5 @@ auto PHOTO::VIEWPORT::FRAME::dimmed(const Frame &frame, Size picture)
 }
 
 auto PHOTO::VIEWPORT::FRAME::nearest(Point at) -> Cell {
-  return {Integer(std::lround(at.x)), Integer(std::lround(at.y))};
+  return {Wide(std::llround(at.x)), Wide(std::llround(at.y))};
 }

@@ -12,10 +12,10 @@ void spread(Flood &flood, Whole tile, const Rows &fresh) {
   const auto halo = FLOOD::halo(fresh, flood.corners);
   for (Whole place = 0; place < halo.size(); ++place) {
     if (halo[place] == Rows{}) continue;
-    const Integer x = Integer(place % FLOOD::ABOUT) - 1;
-    const Integer y = Integer(place / FLOOD::ABOUT) - 1;
+    const Wide x = Wide(place % FLOOD::ABOUT) - 1;
+    const Wide y = Wide(place / FLOOD::ABOUT) - 1;
     const Whole near =
-      seat(flood.size, {at.x + x * Integer(SIDE), at.y + y * Integer(SIDE)});
+      seat(flood.size, {at.x + x * Wide(SIDE), at.y + y * Wide(SIDE)});
     if (near != tile && near != NONE) FLOOD::reach(flood, near, halo[place]);
   }
 }

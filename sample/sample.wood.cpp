@@ -10,7 +10,7 @@ using namespace PHOTO::SAMPLE;
 
 struct Row {
   Float bank = 0, pace = 0, low = 0, spread = 0, tall = 0;
-  Integer seed = 0;
+  Wide seed = 0;
 };
 constexpr Row FAR = {0, 0.0065f, 0.004f, 0.012f, 0, 31};
 constexpr Row STOOD[] = {
@@ -32,7 +32,7 @@ auto bank(const Row &row, Float x, Float wide) -> Float {
   return row.bank + rough + ::SUNK * eased(0.75f, 0.10f, near(x, wide));
 }
 
-auto grown(const Row &row, Integer number, Float wide) -> Tree {
+auto grown(const Row &row, Wide number, Float wide) -> Tree {
   const Float x = (Float(number) + chance(number, row.seed)) * row.pace;
   const Float more = std::pow(near(x, wide), 2.4f) *
                      (0.35f + 0.65f * chance(row.seed + 2, number));
@@ -55,9 +55,9 @@ void shadowed(Vector<Float> &tops, const Tree &tree, Float high) {
 }  // namespace
 
 auto PHOTO::SAMPLE::wooded(Float x, Float wide) -> Float {
-  const Integer near = Integer(std::floor(x / ::FAR.pace));
+  const Wide near = Wide(std::floor(x / ::FAR.pace));
   Float tall = 0.0f;
-  for (Integer one = near - REACH; one <= near + REACH; ++one) {
+  for (Wide one = near - REACH; one <= near + REACH; ++one) {
     const Tree tree = ::grown(::FAR, one, wide);
     tall = std::max(tall, tree.tall - std::abs(x - tree.x) / SLIM);
   }
@@ -72,8 +72,8 @@ auto PHOTO::SAMPLE::wood(Whole row, PICTURE::Size size) -> Wood {
   for (Whole x = 0; x < size.w; ++x)
     wood.banks[x] = ::bank(one, (Float(x) + 0.5f) / high, wide);
   wood.tops = wood.banks;
-  const Integer last = Integer(wide / one.pace) + REACH;
-  for (Integer number = -REACH; number <= last; ++number) {
+  const Wide last = Wide(wide / one.pace) + REACH;
+  for (Wide number = -REACH; number <= last; ++number) {
     Tree tree = ::grown(one, number, wide);
     tree.y += ::bank(one, tree.x, wide);
     ::shadowed(wood.tops, tree, high);

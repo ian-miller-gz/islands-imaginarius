@@ -25,8 +25,8 @@ void across(Plane &plane, const Ends &ends) {
   for (Whole y = 0; y < plane.h; ++y) {
     Float *to = plane.cells.data() + y * wide;
     std::fill_n(line.begin(), reach, to[0]);
-    std::copy_n(to, wide, line.begin() + Integer(reach));
-    std::fill_n(line.end() - Integer(reach), reach, to[wide - 1]);
+    std::copy_n(to, wide, line.begin() + Wide(reach));
+    std::fill_n(line.end() - Wide(reach), reach, to[wide - 1]);
     for (Whole at = 0; at < line.size(); ++at)
       sums[at + 1] = sums[at] + double(line[at]);
     for (Whole x = 0; x < wide; ++x) {
@@ -38,16 +38,16 @@ void across(Plane &plane, const Ends &ends) {
 }
 
 void down(Plane &plane, const Ends &ends) {
-  const Integer reach = Integer(ends.whole);
+  const Wide reach = Wide(ends.whole);
   const Vector<Float> from = plane.cells;
-  const auto row = [&](Integer y) {
-    const Integer held = std::clamp<Integer>(y, 0, Integer(plane.h) - 1);
+  const auto row = [&](Wide y) {
+    const Wide held = std::clamp<Wide>(y, 0, Wide(plane.h) - 1);
     return from.data() + Whole(held) * plane.w;
   };
   Vector<double> sums(plane.w);
-  for (Integer y = -reach; y <= reach; ++y)
+  for (Wide y = -reach; y <= reach; ++y)
     for (Whole x = 0; x < plane.w; ++x) sums[x] += double(row(y)[x]);
-  for (Integer y = 0; y < Integer(plane.h); ++y) {
+  for (Wide y = 0; y < Wide(plane.h); ++y) {
     Float *to = plane.cells.data() + Whole(y) * plane.w;
     const Float *north = row(y - reach - 1), *gone = row(y - reach);
     const Float *south = row(y + reach + 1);

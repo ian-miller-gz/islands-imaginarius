@@ -13,7 +13,7 @@ using HEAL::mending;
 using Made = std::shared_ptr<TOOLS::HEAL::Work>;
 
 constexpr STRING::Hot HEALING = "note.healing", NOWHERE = "note.nowhere";
-constexpr Integer SMALL = 160;
+constexpr Wide SMALL = 160;
 
 void landed(Whole document, const Made &work) {
   const HEAL::Mending last = std::exchange(mending(), {});

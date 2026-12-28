@@ -17,7 +17,7 @@ struct Found {
 
 auto held(const Found &found, Whole tile) -> Flag {
   const Cell from = corner(found.size, tile), to = window(found.size).to;
-  const Integer step = SIDE;
+  const Wide step = SIDE;
   const auto &[least, most] = found.box;
   return found.any && from.x >= least.x && from.y >= least.y &&
          std::min(from.x + step, to.x) <= most.x &&

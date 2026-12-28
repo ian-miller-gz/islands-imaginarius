@@ -12,20 +12,20 @@ using namespace PHOTO::TOOLS::SMUDGE;
 namespace STROKE = TOOLS::STROKE;
 
 auto within(const Window &box, Size size) -> Flag {
-  return box.from.x >= 0 && box.from.y >= 0 && box.to.x <= Integer(size.w) &&
-         box.to.y <= Integer(size.h);
+  return box.from.x >= 0 && box.from.y >= 0 && box.to.x <= Wide(size.w) &&
+         box.to.y <= Wide(size.h);
 }
 
 void edged(Smudge &smudge, const Window &box) {
   const Size size = smudge.before.size;
-  const Integer wide = Integer(size.w), deep = Integer(size.h);
+  const Wide wide = Wide(size.w), deep = Wide(size.h);
   const Float kept = smudge.begun ? smudge.kept : 0.0f;
   Lane *carried = smudge.carried.data();
-  for (Integer y = box.from.y; y < box.to.y; ++y)
-    for (Integer x = box.from.x; x < box.to.x; ++x, ++carried) {
+  for (Wide y = box.from.y; y < box.to.y; ++y)
+    for (Wide x = box.from.x; x < box.to.x; ++x, ++carried) {
       if (x >= 0 && y >= 0 && x < wide && y < deep) continue;
-      const Whole over = Whole(std::clamp<Integer>(x, 0, wide - 1));
-      const Whole down = Whole(std::clamp<Integer>(y, 0, deep - 1));
+      const Whole over = Whole(std::clamp<Wide>(x, 0, wide - 1));
+      const Whole down = Whole(std::clamp<Wide>(y, 0, deep - 1));
       const Whole tile = down / SIDE * across(size) + over / SIDE;
       const Lane &here =
         smudge.wets.at(tile)->lanes[down % SIDE * SIDE + over % SIDE];
@@ -53,9 +53,9 @@ auto wetted(Smudge &smudge, const Window &box, const WORK::Share &share)
 auto PHOTO::TOOLS::SMUDGE::box(const Smudge &smudge, const STROKE::Place &at)
   -> Window {
   const Float half = Float(smudge.side) / 2.0f;
-  const Integer side = Integer(smudge.side);
-  const Integer x = Integer(std::floor(at.x - half + 0.5f));
-  const Integer y = Integer(std::floor(at.y - half + 0.5f));
+  const Wide side = Wide(smudge.side);
+  const Wide x = Wide(std::floor(at.x - half + 0.5f));
+  const Wide y = Wide(std::floor(at.y - half + 0.5f));
   return {{x, y}, {x + side, y + side}};
 }
 

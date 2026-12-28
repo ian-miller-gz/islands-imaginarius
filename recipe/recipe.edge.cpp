@@ -10,14 +10,14 @@ using namespace PHOTO::PICTURE;
 using RECIPE::EDGE::Plane;
 using RECIPE::EDGE::Shape;
 
-constexpr Integer STEP = Integer(SIDE);
+constexpr Wide STEP = Wide(SIDE);
 constexpr Float FULL = 255.0f;
 
 template <typename Each>
 auto walked(const Window &part, Size size, Each each) -> Flag {
   if (part.from.x >= part.to.x) return true;
-  for (Integer y = part.from.y; y < part.to.y; y = (y / STEP + 1) * STEP)
-    for (Integer x = part.from.x; x < part.to.x; x = (x / STEP + 1) * STEP)
+  for (Wide y = part.from.y; y < part.to.y; y = (y / STEP + 1) * STEP)
+    for (Wide x = part.from.x; x < part.to.x; x = (x / STEP + 1) * STEP)
       if (!each(seat(size, {x, y}), Cell{x, y})) return false;
   return true;
 }
@@ -33,9 +33,8 @@ void row(const Channel *from, Float *to, Whole count, Flag turned) {
 
 auto PHOTO::RECIPE::EDGE::held(const Window &window, Size size) -> Window {
   return {
-    {std::max<Integer>(window.from.x, 0), std::max<Integer>(window.from.y, 0)},
-    {std::min(window.to.x, Integer(size.w)),
-     std::min(window.to.y, Integer(size.h))}};
+    {std::max<Wide>(window.from.x, 0), std::max<Wide>(window.from.y, 0)},
+    {std::min(window.to.x, Wide(size.w)), std::min(window.to.y, Wide(size.h))}};
 }
 
 auto PHOTO::RECIPE::EDGE::cut(const Shape &shape, const Window &window)
@@ -48,9 +47,9 @@ auto PHOTO::RECIPE::EDGE::cut(const Shape &shape, const Window &window)
   static_cast<void>(::walked(part, shape.size, [&](Whole tile, Cell from) {
     const Shade held = shape.at(tile);
     if (!held) return true;
-    const Integer east = std::min(part.to.x, (from.x / ::STEP + 1) * ::STEP);
-    const Integer south = std::min(part.to.y, (from.y / ::STEP + 1) * ::STEP);
-    for (Integer y = from.y; y < south; ++y)
+    const Wide east = std::min(part.to.x, (from.x / ::STEP + 1) * ::STEP);
+    const Wide south = std::min(part.to.y, (from.y / ::STEP + 1) * ::STEP);
+    for (Wide y = from.y; y < south; ++y)
       ::row(
         held->data() + Whole(y % ::STEP * ::STEP + from.x % ::STEP),
         made.cells.data() + Whole(y - window.from.y) * wide +

@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-#include <cstdlib>
 #include <filesystem>
 
 #include <island/gui/tip.hpp>
@@ -19,12 +18,12 @@ constexpr Float DROP = 5.0f;
 
 auto folder(const String &path, Float room) -> String {
   const std::filesystem::path whole = std::filesystem::path(path).parent_path();
-  const Char *home = std::getenv("HOME");
+  const std::filesystem::path home = SESSION::PLACES::GET::home();
   String told = whole.string();
   if (
-    home != nullptr && *home != '\0' &&
-    (told + "/").starts_with(String(home) + "/"))
-    told = "~" + told.substr(String(home).size());
+    !home.empty() &&
+    (whole.generic_string() + "/").starts_with(home.generic_string() + "/"))
+    told = "~" + told.substr(home.string().size());
   if (ROOM::wide(told, ::SMALL) <= room) return told;
   return ROOM::cut(whole.filename().string(), ::SMALL, room);
 }

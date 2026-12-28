@@ -24,10 +24,9 @@ Drawn tips, sample;
 auto unit() -> Float { return ROOM::placed({0.0f, 0.0f, 1.0f, 1.0f}).w; }
 
 auto ink() -> Colour {
-  const GFX::Color ink =
-    GUI::GET::style(RAISED::GET::page(), "ink").color;
+  const GFX::Color ink = GUI::GET::style(RAISED::GET::page(), "ink").color;
   const auto part = [](Float one) {
-    return PHOTO::PALETTE::Channel(std::lround(one * 255.0f));
+    return PHOTO::PALETTE::Channel(std::llround(one * 255.0f));
   };
   return {part(ink.r), part(ink.g), part(ink.b), PHOTO::PALETTE::WHOLE};
 }
@@ -39,8 +38,14 @@ void laid(
     Whole(std::max(std::round(place.w), 1.0f)),
     Whole(std::max(std::round(place.h), 1.0f))};
   const Vector<Float> made = {
-    tip.size, tip.hardness, tip.spacing, tip.angle, tip.roundness,
-    Float(tip.hard), Float(FACE::GET::turns()), Float(ink().red)};
+    tip.size,
+    tip.hardness,
+    tip.spacing,
+    tip.angle,
+    tip.roundness,
+    Float(tip.hard),
+    Float(FACE::GET::turns()),
+    Float(ink().red)};
   if (size != drawn.size) {
     PLATE::destroy(drawn.plate);
     drawn = {.plate = PLATE::create(size), .size = size};
@@ -51,7 +56,8 @@ void laid(
     PLATE::write(drawn.plate, {0, 0}, size, rows);
   }
   const Float w = Float(size.w), h = Float(size.h);
-  const SURFACE::Rectangle to = {std::round(place.x), std::round(place.y), w, h};
+  const SURFACE::Rectangle to = {
+    std::round(place.x), std::round(place.y), w, h};
   PLATE::lay(drawn.plate, {.from = {0, 0, w, h}, .to = to, .crop = to}, pass);
 }
 

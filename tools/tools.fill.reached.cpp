@@ -9,10 +9,11 @@ using namespace PHOTO::PICTURE;
 
 constexpr Whole LAST = SIDE - 1;
 
-void touched(const Mask &region, Whole tile, const Rows &rows, Vector<Whole> &to) {
+void touched(
+  const Mask &region, Whole tile, const Rows &rows, Vector<Whole> &to) {
   const auto [x, y] = corner(region.size, tile);
-  const Integer side = Integer(SIDE);
-  const auto add = [&](Flag stands, Integer left, Integer top) {
+  const Wide side = Wide(SIDE);
+  const auto add = [&](Flag stands, Wide left, Wide top) {
     const Whole other = seat(region.size, {left, top});
     if (stands && other != NONE) to.push_back(other);
   };

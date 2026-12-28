@@ -34,7 +34,7 @@ auto PHOTO::SESSION::VALUES::offer(const Row &row) -> Flag {
 
 auto PHOTO::SESSION::VALUES::place() -> String {
   const String folder = PLACES::GET::state();
-  return folder.empty() ? folder : folder + "/" + FILE;
+  return folder.empty() ? folder : folder + "/" + LEAF;
 }
 
 void PHOTO::SESSION::VALUES::read() {

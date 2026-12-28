@@ -22,7 +22,7 @@ auto PHOTO::JOURNAL::PARTS::size(BYTES::Body &body) -> Size {
 
 auto PHOTO::JOURNAL::PARTS::name(BYTES::Body &body) -> String {
   const String name = BYTES::text(body, PALETTE::LETTERS * LIMIT::WIDE);
-  if (std::ranges::count_if(name, BYTES::lead) > Integer(PALETTE::LETTERS))
+  if (std::ranges::count_if(name, BYTES::lead) > Wide(PALETTE::LETTERS))
     BYTES::refuse(body);
   return name;
 }
@@ -53,8 +53,8 @@ auto PHOTO::JOURNAL::PARTS::piece(Taking &taking)
   if (BYTES::whole(body, 0, 1) == 0) return nullptr;
   Piece piece;
   piece.layer = BYTES::whole(body, 0, LIMIT::NUMBER);
-  piece.x = BYTES::integer(body, LIMIT::FAR);
-  piece.y = BYTES::integer(body, LIMIT::FAR);
+  piece.x = Wide(BYTES::integer(body, LIMIT::FAR));
+  piece.y = Wide(BYTES::integer(body, LIMIT::FAR));
   const Whole marks = BYTES::whole(body, 0, FLIPPED | COVER | CHOSEN | MOVED);
   piece.flipped = ::marked(marks, FLIPPED);
   piece.cover = ::marked(marks, COVER);

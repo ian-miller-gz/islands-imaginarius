@@ -20,9 +20,9 @@ struct Search {
 
   void ask(Whole source) {
     if (source >= plate.sources.size() || plate.sources[source] == 0) return;
-    const Integer wide = Integer(plate.grid.wide);
-    const Integer x = Integer(source) % wide - Integer(aim) % wide;
-    const Integer y = Integer(source) / wide - Integer(aim) / wide;
+    const Wide wide = Wide(plate.grid.wide);
+    const Wide x = Wide(source) % wide - Wide(aim) % wide;
+    const Wide y = Wide(source) / wide - Wide(aim) / wide;
     const Float way = Float(x * x + y * y) / Float(wide * wide) * FAR;
     if (way >= cost) return;
     const Float made = way + apart(plate, aim, source, cost - way);
@@ -31,14 +31,13 @@ struct Search {
 
   void wander(Whole round) {
     const Whole wide = plate.grid.wide, deep = plate.grid.deep;
-    Integer far = Integer(std::max(wide, deep));
+    Wide far = Wide(std::max(wide, deep));
     for (Whole each = 0; each < CHANCES && far > 0; ++each, far /= 3) {
       const Whole drawn = chance(aim, round * CHANCES + each);
       const Whole span = Whole(2 * far + 1);
-      const Integer x = Integer(from % wide) + Integer(drawn % span) - far;
-      const Integer y =
-        Integer(from / wide) + Integer(drawn / span % span) - far;
-      if (x < 0 || y < 0 || x >= Integer(wide) || y >= Integer(deep)) continue;
+      const Wide x = Wide(from % wide) + Wide(drawn % span) - far;
+      const Wide y = Wide(from / wide) + Wide(drawn / span % span) - far;
+      if (x < 0 || y < 0 || x >= Wide(wide) || y >= Wide(deep)) continue;
       ask(Whole(y) * wide + Whole(x));
     }
   }

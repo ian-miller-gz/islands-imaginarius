@@ -13,16 +13,16 @@ constexpr Float FULL = PALETTE::WHOLE;
 constexpr Float DEEP = 65535.0f * FULL;
 
 struct Part {
-  Integer west = 0, east = 0, north = 0, south = 0;
+  Wide west = 0, east = 0, north = 0, south = 0;
 };
 
 auto shared(const Window &box, Cell corner, Size size) -> Part {
-  constexpr Integer LAST = SIDE;
+  constexpr Wide LAST = SIDE;
   return {
-    std::max<Integer>(box.from.x - corner.x, 0),
-    std::min({box.to.x - corner.x, LAST, Integer(size.w) - corner.x}),
-    std::max<Integer>(box.from.y - corner.y, 0),
-    std::min({box.to.y - corner.y, LAST, Integer(size.h) - corner.y})};
+    std::max<Wide>(box.from.x - corner.x, 0),
+    std::min({box.to.x - corner.x, LAST, Wide(size.w) - corner.x}),
+    std::max<Wide>(box.from.y - corner.y, 0),
+    std::min({box.to.y - corner.y, LAST, Wide(size.h) - corner.y})};
 }
 
 auto byte(Float value) -> Channel {
@@ -56,11 +56,11 @@ void PHOTO::TOOLS::SMUDGE::rub(
   STROKE::Plane plane{};
   press(plane, smudge.form, {at.x, at.y, at.x, at.y, 1, false}, corner);
   const Float kept = smudge.begun ? smudge.kept : 0.0f, taken = 1.0f - kept;
-  for (Integer y = north; y < south; ++y) {
+  for (Wide y = north; y < south; ++y) {
     Lane *carried = smudge.carried.data() +
-                    (corner.y + y - box.from.y) * Integer(smudge.side) +
-                    corner.x + west - box.from.x;
-    for (Integer x = west; x < east; ++x, ++carried) {
+                    (corner.y + y - box.from.y) * Wide(smudge.side) + corner.x +
+                    west - box.from.x;
+    for (Wide x = west; x < east; ++x, ++carried) {
       const Whole each = Whole(y) * SIDE + Whole(x);
       Lane &here = wet.lanes[each];
       *carried = kept * *carried + taken * here;

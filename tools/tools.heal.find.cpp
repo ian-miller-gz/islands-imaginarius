@@ -9,14 +9,13 @@ using namespace PHOTO;
 using namespace PHOTO::PICTURE;
 using namespace PHOTO::TOOLS::HEAL;
 
-constexpr Integer NEAR = 64, FAR = 320;
+constexpr Wide NEAR = 64, FAR = 320;
 
 auto boxed(const Work &work) -> Window {
   const auto [from, to] = box(work.cover);
-  const Integer least = std::min(to.x - from.x, to.y - from.y);
-  const Integer more = std::clamp(2 * least, ::NEAR, ::FAR);
-  return {
-    {from.x - more, from.y - more}, {to.x + more, to.y + more}};
+  const Wide least = std::min(to.x - from.x, to.y - from.y);
+  const Wide more = std::clamp(2 * least, ::NEAR, ::FAR);
+  return {{from.x - more, from.y - more}, {to.x + more, to.y + more}};
 }
 
 void put(const Work &work, Plate &plate, Whole at, Cell cell) {
@@ -29,14 +28,14 @@ void put(const Work &work, Plate &plate, Whole at, Cell cell) {
 }
 
 auto plated(const Work &work, const Window &window) -> Plate {
-  const Integer wide = window.to.x - window.from.x;
-  const Integer deep = window.to.y - window.from.y;
+  const Wide wide = window.to.x - window.from.x;
+  const Wide deep = window.to.y - window.from.y;
   Plate plate;
   plate.grid = {Whole(wide), Whole(deep), {}};
   plate.grid.states.resize(Whole(wide * deep), OUT);
   plate.colours.resize(Whole(wide * deep) * 4);
-  for (Integer y = REACH; y < deep - REACH; ++y)
-    for (Integer x = REACH; x < wide - REACH; ++x) {
+  for (Wide y = REACH; y < deep - REACH; ++y)
+    for (Wide x = REACH; x < wide - REACH; ++x) {
       const Cell cell = {window.from.x + x, window.from.y + y};
       if (seat(work.own.size, cell) != NONE)
         ::put(work, plate, Whole(y * wide + x), cell);

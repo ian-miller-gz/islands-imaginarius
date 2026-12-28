@@ -31,7 +31,7 @@ auto paths() -> STRING::Hot {
 
 auto mixed(Channel under, Channel top, Float part) -> Channel {
   return Channel(
-    std::lround(Float(under) + (Float(top) - Float(under)) * part));
+    std::llround(Float(under) + (Float(top) - Float(under)) * part));
 }
 
 void marked(Image &image, Whole x, Whole y, Whole side, Colour ink) {

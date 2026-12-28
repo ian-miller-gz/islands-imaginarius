@@ -43,9 +43,9 @@ void PHOTO::TOOLS::QUICK::tell(
     std::max(std::min(::AWAY * double(field.tip), part), half);
   field.lies.resize(field.wide * field.high);
   static_cast<void>(share(field.high, [&](Whole y) {
-    const double down = double(field.window.from.y + Integer(y)) + 0.5;
+    const double down = double(field.window.from.y + Wide(y)) + 0.5;
     for (Whole x = 0; x < field.wide; ++x) {
-      const double over = double(field.window.from.x + Integer(x)) + 0.5;
+      const double over = double(field.window.from.x + Wide(x)) + 0.5;
       const double far = ::nearest({over, down}, spots);
       field.lies[y * field.wide + x] = Byte(
         (far <= core ? CORE : 0) | (far <= half ? TIP : 0) |

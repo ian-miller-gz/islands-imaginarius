@@ -23,7 +23,7 @@ auto stride(Float size, Flag up) -> Float {
 
 }  // namespace
 
-auto PHOTO::SHEET::sized(Float size, Integer turns) -> Float {
+auto PHOTO::SHEET::sized(Float size, Wide turns) -> Float {
   for (; turns > 0; --turns) {
     const Float by = ::stride(size, true);
     size = (std::floor(size / by) + 1) * by;

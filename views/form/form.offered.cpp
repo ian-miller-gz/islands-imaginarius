@@ -71,9 +71,8 @@ auto PHOTO::VIEWS::FORM::offer(const Press &press) -> Flag {
 auto PHOTO::VIEWS::FORM::forms() -> const Vector<Form> & { return ::listed(); }
 
 auto PHOTO::VIEWS::FORM::found(const String &name) -> const Form * {
-  const auto at = std::ranges::find(::listed(), name, [](const Form &one) {
-    return String(one.sheet.name);
-  });
+  const auto at = std::ranges::find(
+    ::listed(), name, [](const Form &one) { return String(one.sheet.name); });
   return at == ::listed().end() ? nullptr : &*at;
 }
 
@@ -89,6 +88,6 @@ auto PHOTO::VIEWS::FORM::pressed(const SHEET::Sheet &sheet, Whole field)
 auto PHOTO::VIEWS::FORM::heard(const SHEET::Sheet &sheet) -> SHEET::Sheet {
   SHEET::Sheet made = shown(sheet);
   for (Whole at = made.fields.size(); at-- > 0;)
-    if (::mute(made, at)) made.fields.erase(made.fields.begin() + Integer(at));
+    if (::mute(made, at)) made.fields.erase(made.fields.begin() + Wide(at));
   return made;
 }

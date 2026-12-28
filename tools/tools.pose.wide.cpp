@@ -18,8 +18,8 @@ auto apart(const Window &window, Cell by) -> Window {
 }
 
 auto veil(const Layer &layer, Cell by) -> Window {
-  const Integer w = Integer(layer.tiles.size.w);
-  const Integer h = Integer(layer.tiles.size.h);
+  const Wide w = Wide(layer.tiles.size.w);
+  const Wide h = Wide(layer.tiles.size.h);
   const auto &[from, to] = ::apart(BEYOND::window(layer), by);
   return {
     {std::max(from.x, -w), std::max(from.y, -h)},

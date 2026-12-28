@@ -15,18 +15,18 @@ constexpr Float HUNDRED = 100.0f;
 constexpr Float PATIENT = 0.25f;
 
 struct Kind {
-  SESSION::FILE::Kind kind = SESSION::FILE::OPENED;
+  SESSION::FILING::Kind kind = SESSION::FILING::OPENED;
   STRING::Hot note = "";
 };
 constexpr Kind KINDS[] = {
-  {SESSION::FILE::OPENED, "note.opening"},
-  {SESSION::FILE::SAVED, "note.saving"},
-  {SESSION::FILE::EXPORTED, "note.exporting"}};
+  {SESSION::FILING::OPENED, "note.opening"},
+  {SESSION::FILING::SAVED, "note.saving"},
+  {SESSION::FILING::EXPORTED, "note.exporting"}};
 
-auto parts(SESSION::FILE::Kind kind) -> Vector<String> {
-  if (kind == SESSION::FILE::SAVED) return {};
-  const Float way = kind == SESSION::FILE::OPENED
-                      ? SESSION::FILE::GET::opening()
+auto parts(SESSION::FILING::Kind kind) -> Vector<String> {
+  if (kind == SESSION::FILING::SAVED) return {};
+  const Float way = kind == SESSION::FILING::OPENED
+                      ? SESSION::FILING::GET::opening()
                       : SESSION::EXPORT::GET::done();
   const Float done = std::clamp(way, 0.0f, 1.0f);
   return {std::to_string(Whole(done * ::HUNDRED))};
@@ -36,22 +36,23 @@ Float since = 0.0f;
 Flag noted = false;
 
 void turned() {
-  FILE::chosen();
-  FILE::landed();
-  FILE::working();
+  FILING::chosen();
+  FILING::landed();
+  FILING::working();
 }
 
 const Flag filed =
   VIEWS::offer(
-    Turn{.name = FILE::NAME, .stage = HEAD, .turn = SESSION::FILE::turn}) &&
+    Turn{.name = FILING::NAME, .stage = HEAD, .turn = SESSION::FILING::turn}) &&
   VIEWS::offer(
-    Turn{.name = FILE::NAME, .stage = TURN, .rank = ::SHOWN, .turn = ::turned});
+    Turn{
+      .name = FILING::NAME, .stage = TURN, .rank = ::SHOWN, .turn = ::turned});
 
 }  // namespace
 
-void PHOTO::VIEWS::FILE::working() {
+void PHOTO::VIEWS::FILING::working() {
   const auto *at = std::ranges::find_if(::KINDS, [](const Kind &one) {
-    return SESSION::FILE::GET::working(one.kind) > 0;
+    return SESSION::FILING::GET::working(one.kind) > 0;
   });
   const Flag idle = at == std::end(::KINDS) || *WORK::ACTS::GET::note() != '\0';
   ::since = idle ? 0.0f : ::since + VIEWS::GET::seconds();

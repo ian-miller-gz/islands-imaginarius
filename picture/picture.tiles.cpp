@@ -18,8 +18,8 @@ auto taken(Size size, const Vector<Colour> &colours, Whole tile) -> Tile {
   auto made = std::make_shared<Pixels>();
   for (Whole row = 0; row < std::min(SIDE, size.h - y); ++row)
     std::copy_n(
-      colours.begin() + Integer((y + row) * size.w + x), wide,
-      made->begin() + Integer(row * SIDE));
+      colours.begin() + Wide((y + row) * size.w + x), wide,
+      made->begin() + Wide(row * SIDE));
   return PICTURE::tile(*made);
 }
 

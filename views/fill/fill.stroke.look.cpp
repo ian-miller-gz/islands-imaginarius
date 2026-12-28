@@ -8,7 +8,7 @@ using namespace PHOTO;
 auto PHOTO::VIEWS::FILL::EDGE::look(const SHEET::Values &values) -> Look {
   enum Place { WIDTH, RED, GREEN, BLUE, ALPHA, SIDE, MODE, OPACITY };
   const auto byte = [&values](Whole at) {
-    return PICTURE::Channel(std::lround(values[at]));
+    return PICTURE::Channel(std::llround(values[at]));
   };
   return {
     .width = values[WIDTH],

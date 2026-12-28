@@ -77,7 +77,7 @@ auto worded(const Row &row, Whole now) -> Whole {
 
 auto PHOTO::VIEWS::VALUES::chosen(const Row &row) -> Told {
   Float &now = value(row);
-  const Whole before = Whole(std::lround(now)), then = ::worded(row, before);
+  const Whole before = Whole(std::llround(now)), then = ::worded(row, before);
   now = Float(then);
   return then == before ? STILL : SET;
 }

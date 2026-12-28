@@ -10,7 +10,7 @@ namespace {
 using namespace PHOTO;
 using namespace PHOTO::VIEWS;
 using Path = std::filesystem::path;
-namespace KEPT = SESSION::FILE;
+namespace KEPT = SESSION::FILING;
 
 auto apart(Whole document, const String &path, const String &type) -> String {
   const Path image(KEPT::GET::image(document)), whole(path);

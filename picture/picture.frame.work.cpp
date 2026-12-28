@@ -27,13 +27,13 @@ void laid(FRAME::Work &work) {
 }
 
 auto kept(const FRAME::Work &work) -> Window {
-  constexpr Integer FAR = 2 * Integer(MOST);
+  constexpr Wide FAR = 2 * Wide(MOST);
   const auto &[x, y, w, h] = work.frame;
-  const Integer east = x + Integer(w), south = y + Integer(h);
+  const Wide east = x + Wide(w), south = y + Wide(h);
   const auto &[wide, deep] = work.before.size;
   return {
     {x > 0 ? x : -FAR, y > 0 ? y : -FAR},
-    {east < Integer(wide) ? east : FAR, south < Integer(deep) ? south : FAR}};
+    {east < Wide(wide) ? east : FAR, south < Wide(deep) ? south : FAR}};
 }
 
 void shifted(const FRAME::Work &work, Selection &held) {

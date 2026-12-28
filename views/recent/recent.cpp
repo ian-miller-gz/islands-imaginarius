@@ -20,7 +20,7 @@ auto made() -> Vector<MENU::Item> {
 
 void taken(Whole item) {
   const Vector<String> paths = KEPT::GET::paths();
-  if (item < paths.size()) SESSION::FILE::open(paths[item]);
+  if (item < paths.size()) SESSION::FILING::open(paths[item]);
 }
 
 const Flag filed =

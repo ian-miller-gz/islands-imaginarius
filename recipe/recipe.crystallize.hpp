@@ -6,7 +6,7 @@
 
 namespace PHOTO::RECIPE {
 
-constexpr Integer REACH = 2;
+constexpr Wide REACH = 2;
 
 struct Point {
   Float x = 0, y = 0;
@@ -14,15 +14,15 @@ struct Point {
 };
 
 struct Squares {
-  Integer west = 0, north = 0;
+  Wide west = 0, north = 0;
   Whole wide = 0;
   Vector<Point> points;
 };
 
-inline auto square(Integer at, Float cell) -> Integer {
-  return Integer(std::floor((Float(at) + 0.5f) / cell));
+inline auto square(Wide at, Float cell) -> Wide {
+  return Wide(std::floor((Float(at) + 0.5f) / cell));
 }
 
-auto nearest(const Squares &all, Float cell, Integer x, Integer y) -> Lane;
+auto nearest(const Squares &all, Float cell, Wide x, Wide y) -> Lane;
 
 }  // namespace PHOTO::RECIPE
