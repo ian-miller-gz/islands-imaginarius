@@ -5,7 +5,7 @@ splash: true
 size: 1280x800
 version: 5
 islands: 0.4.27
-release: 0.1.0
+release: 0.1.1
 gui:
   tip: true
   stroke: true
@@ -14,5 +14,6 @@ gui:
   seat: true
   dialog: true
 summary: Photo and image editor
+author: Intermodal Software LLC
 engine:
   platform: [posix]
